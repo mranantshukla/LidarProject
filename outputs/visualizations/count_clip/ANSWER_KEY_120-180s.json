@@ -1,0 +1,20 @@
+{
+  "window_s": [
+    120.0,
+    180.0
+  ],
+  "frames": 600,
+  "video": "E:\\BTPwork\\lidar_tailgating\\outputs\\visualizations\\count_clip\\count_clip_120-180s.mp4",
+  "pipeline_counts": {
+    "A": {
+      "motor_vehicle": 5
+    },
+    "B": {
+      "motor_vehicle": 17,
+      "unknown": 10,
+      "non_motorized": 5
+    }
+  },
+  "pipeline_total": 37,
+  "note": "Open only after counting the clip yourself."
+}
