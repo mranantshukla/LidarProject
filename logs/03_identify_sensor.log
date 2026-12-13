@@ -1,0 +1,11 @@
+2026-12-13 13:00:25,531 INFO 03_identify_sensor: log file: E:\BTPwork\lidar_tailgating\logs\03_identify_sensor.log
+2026-12-13 13:00:26,657 INFO 03_identify_sensor: direction stability: 99.9th pct deviation 0.00000 deg over 100 frames
+2026-12-13 13:00:26,659 INFO 03_identify_sensor: fixed pixel grid confirmed -> saved per-pixel direction table
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: points_per_frame: 27648
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: frames_used: 100
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: azimuth_range_deg: [-70.0645523071289, 70.8637466430664]
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: elevation_range_deg: [-44.24449920654297, 44.49576950073242]
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: valid_return_fraction: 0.8501432291666666
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: time_offset_us_range: [0.0, 2376.0]
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: approx_row_length_pixels: 192.0
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: signature hits: {'Velodyne (HDL/VLP) data': 0, 'Hesai Pandar (v4.x)': 0, 'RoboSense mechanical (RS16/32/Helios/Bpearl)': 0, 'RoboSense M1/M2 (MEMS)': 0, 'RoboSense E1/E1R (flash)': 29097, 'Ouster OS (legacy lidar packet)': 0, 'Livox (SDK protocol)': 0}

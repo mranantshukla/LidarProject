@@ -1,0 +1,18 @@
+# Input capture (read-only). Relative to project root; the original stays in BTPwork/.
+input_pcap: ../e1r_20261013_173500.pcap
+
+# Decoder (RoboSense E1R; values verified against capture in scripts 01/03)
+msop_port: 6699
+difop_port: 7788
+sensor_ip: 192.168.1.200
+pkts_per_frame: 288
+blocks_per_pkt: 96
+distance_resolution_m: 0.005
+max_range_m: 200.0
+# A frame is kept for analysis if it has at least this many of the 288 packets
+min_packets_per_frame: 280
+
+# Filled by 03_identify_sensor.py / 08_ground_segmentation.py (do not edit by hand)
+derived_files:
+  pixel_directions: data/extracted/pixel_dirs.npy
+  ground_calibration: data/processed/ground_calibration.json

@@ -1,0 +1,183 @@
+{
+  "intervals": [
+    {
+      "id": "I1",
+      "t_start_s": 20.0,
+      "t_end_s": 50.0,
+      "frames": [
+        201,
+        500
+      ],
+      "images": [
+        "outputs/visualizations/views/manual/I1_timespace_A.png",
+        "outputs/visualizations/views/manual/I1_timespace_B.png",
+        "outputs/visualizations/views/manual/I1_sheet.png"
+      ]
+    },
+    {
+      "id": "I2",
+      "t_start_s": 95.0,
+      "t_end_s": 125.0,
+      "frames": [
+        951,
+        1250
+      ],
+      "images": [
+        "outputs/visualizations/views/manual/I2_timespace_A.png",
+        "outputs/visualizations/views/manual/I2_timespace_B.png",
+        "outputs/visualizations/views/manual/I2_sheet.png"
+      ]
+    },
+    {
+      "id": "I3",
+      "t_start_s": 170.0,
+      "t_end_s": 200.0,
+      "frames": [
+        1701,
+        2000
+      ],
+      "images": [
+        "outputs/visualizations/views/manual/I3_timespace_A.png",
+        "outputs/visualizations/views/manual/I3_timespace_B.png",
+        "outputs/visualizations/views/manual/I3_sheet.png"
+      ]
+    },
+    {
+      "id": "I4",
+      "t_start_s": 245.0,
+      "t_end_s": 275.0,
+      "frames": [
+        2451,
+        2750
+      ],
+      "images": [
+        "outputs/visualizations/views/manual/I4_timespace_A.png",
+        "outputs/visualizations/views/manual/I4_timespace_B.png",
+        "outputs/visualizations/views/manual/I4_sheet.png"
+      ]
+    }
+  ],
+  "road_model_used": {
+    "axis": [
+      0.3519183475857769,
+      -0.9360307028257654
+    ],
+    "lateral": [
+      0.9360307028257654,
+      0.3519183475857769
+    ],
+    "origin": [
+      6.584472551361682,
+      -5.1099465480171995
+    ],
+    "counting_line_s": -6.5,
+    "lanes": [
+      {
+        "id": "B1",
+        "direction": "B",
+        "d_min": -4.132590557043546,
+        "d_max": 0.6966205896070565,
+        "d_center": -1.1937750828372977,
+        "d_sd": 0.8780464581749011,
+        "n_tracks": 124
+      },
+      {
+        "id": "A1",
+        "direction": "A",
+        "d_min": 1.3466361273529017,
+        "d_max": 5.1791932859790615,
+        "d_center": 3.175923301524156,
+        "d_sd": 0.7757987030492487,
+        "n_tracks": 36
+      }
+    ],
+    "direction_labels": {
+      "A": "A: left -> right as seen from the sensor (toward -y), while moving away from the sensor; heading -69 deg in level XY",
+      "B": "B: right -> left as seen from the sensor (toward +y), while approaching the sensor; heading +111 deg in level XY"
+    },
+    "observation_zone": {
+      "s_min": -12.0,
+      "s_max": 12.0,
+      "d_min": -4.132590557043546,
+      "d_max": 5.1791932859790615
+    },
+    "counting_line_xy": [
+      [
+        0.42877164845354043,
+        -0.4800814197330747
+      ],
+      [
+        9.144887223599598,
+        2.7969061633793766
+      ]
+    ],
+    "axis_heading_deg": -69.39530520562019,
+    "axis_concentration_R": 0.9933612561858245,
+    "n_tracks_used": 160,
+    "counting_line_excluded_s": [
+      -14.5,
+      -13.5,
+      -12.5,
+      -1.5
+    ],
+    "method": "weighted doubled-angle mean of net displacement of moving confirmed tracks; GMM/BIC lanes on per-track median lateral offset; counting line at centre of max-coverage s region",
+    "zones": {
+      "observation": {
+        "s_min": -12.0,
+        "s_max": 12.0,
+        "d_min": -4.132590557043546,
+        "d_max": 5.1791932859790615,
+        "source": "data",
+        "method": "contiguous s-range with >= zone_cov_frac of peak track coverage"
+      },
+      "counting_line_s": {
+        "s": -6.5,
+        "source": "data",
+        "method": "centre of max-coverage plateau, dwell-anomaly bins excluded"
+      },
+      "approach_A": {
+        "s_min": -12.0,
+        "s_max": -6.5,
+        "d_min": 1.3466361273529017,
+        "d_max": 5.1791932859790615,
+        "source": "data",
+        "method": "observation zone upstream of the counting line for A (+s travel)"
+      },
+      "approach_B": {
+        "s_min": -6.5,
+        "s_max": 12.0,
+        "d_min": -4.132590557043546,
+        "d_max": 0.6966205896070565,
+        "source": "data",
+        "method": "observation zone upstream of the counting line for B (-s travel)"
+      },
+      "gate": {
+        "s_min": null,
+        "s_max": null,
+        "d_min": null,
+        "d_max": null,
+        "source": "unavailable"
+      }
+    },
+    "entry_exit": {
+      "entry_direction": null,
+      "exit_direction": null,
+      "gate_side": null,
+      "status": "unconfirmed",
+      "source": "unavailable",
+      "evidence": [
+        "static structure spanning >= 60% of the carriageway width: none (max span 21% at s = 11.5)",
+        "1 of 165 directional tracks stop (windowed speed < 0.5 m/s) at s = [-1.2]",
+        "traversal speed A along s: [-12,-9]=5.8, [-9,-6]=6.5, [-6,-3]=6.6, [-3,0]=6.8, [0,3]=6.9, [3,6]=6.9, [6,9]=7.2, [9,12]=7.3 m/s",
+        "traversal speed B along s: [-12,-9]=6.3, [-9,-6]=6.0, [-6,-3]=5.9, [-3,0]=6.1, [0,3]=6.3, [3,6]=6.6, [6,9]=7.3, [9,12]=7.7 m/s",
+        "no gate evidence: no static structure across the road and no consistent stopping location",
+        "sensor projects to s = -7.1 m, d = -4.4 m (beside the B lane); the user note 'sensor on the campus side of the gate' does not by itself fix whether the gate is at the +s or -s end, so it is not used as evidence"
+      ],
+      "rule": "toward the gate = EXIT, away from the gate = ENTRY"
+    },
+    "direction_display": {
+      "A": "Direction A (entry/exit mapping unconfirmed)",
+      "B": "Direction B (entry/exit mapping unconfirmed)"
+    }
+  }
+}

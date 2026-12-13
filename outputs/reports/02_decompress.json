@@ -1,0 +1,5 @@
+{
+  "input": "E:\\BTPwork\\e1r_20261013_173500.pcap",
+  "detected_format": "pcap",
+  "action": "none; decoders read the original read-only"
+}

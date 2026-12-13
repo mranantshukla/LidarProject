@@ -1,0 +1,8 @@
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 03:36:23,174 INFO 04_decode_packets: log file: E:\BTPwork\lidar_tailgating\logs\04_decode_packets.log
+2026-12-13 03:36:23,309 INFO 04_decode_packets: sample: 30 frames, 29 complete
+2026-12-13 03:36:26,163 INFO 04_decode_packets: stage A took 3.0 s
+2026-12-13 03:36:26,324 INFO 04_decode_packets: frames by seq rewind: 3001; group step 2667.0 us; start-time residual max 8.0 us
+2026-12-13 03:36:53,416 INFO 04_decode_packets: stage B took 27.3 s
+2026-12-13 03:36:53,495 INFO 04_decode_packets: {'frames': 3001, 'complete_frames': 2977, 'usable_frames': 2999, 'packets_missing': 327, 'duplicates': 0, 'direction_mismatch_packets': 0, 'toff_mismatch_packets': 0, 'incomplete_frames': [{'frame': 0, 'n_packets': 8}, {'frame': 3000, 'n_packets': 263}], 'valid_points_per_frame': {'min': 22994, 'mean': 23511.690896965654, 'max': 23700}, 'total_valid_points': 70534063, 'frame_rate_hz': 10.000000002328306, 'storage': {'frame_meta.csv': 316943, 'intensity_u8.npy': 82971776, 'pixel_dirs_raw.npy': 166016, 'pixel_toff_us.npy': 55424, 'pkt_mask.npy': 864416, 'pkt_ts.npy': 6914432, 'range_u16.npy': 165943424}}
+exit=0

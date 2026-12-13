@@ -1,0 +1,3 @@
+2026-12-13 13:02:04,699 INFO 09_detect_objects.py: log file: E:\BTPwork\lidar_tailgating\logs\09_detect_objects.py.log
+2026-12-13 13:02:04,780 INFO 09_detect_objects.py: detection loop: 2999 frames in 0.0 s
+2026-12-13 13:02:13,078 INFO 09_detect_objects.py: report: {"frames_processed": 2999, "detections_total": 8894, "frames_with_detections": 2842, "by_class": {"two_wheeler": 4239, "pedestrian": 4022, "unknown": 383, "car": 194, "large_vehicle": 56}}

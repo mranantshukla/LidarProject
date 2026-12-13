@@ -1,0 +1,22 @@
+2026-12-13 13:02:33,958 INFO 12_vehicle_classification.py: log file: E:\BTPwork\lidar_tailgating\logs\12_vehicle_classification.py.log
+2026-12-13 13:02:34,003 INFO 12_vehicle_classification.py: joined 8894 detections for frame-quality info
+2026-12-13 13:02:35,299 INFO 12_vehicle_classification.py: dimension quantiles (moving tracks):
+      l_used  w_used  h_used  n_good  speed_med
+0.05    0.72    0.42    1.44     2.6       1.31
+0.10    1.54    0.50    1.45    13.0       2.62
+0.25    1.63    0.57    1.49    20.0       4.64
+0.50    1.77    0.63    1.53    25.0       6.06
+0.75    1.85    0.67    1.58    31.0       7.21
+0.90    1.95    0.74    1.64    39.0       8.13
+0.95    2.43    1.40    1.69    49.4       8.67
+2026-12-13 13:02:35,535 INFO 12_vehicle_classification.py: categories (moving tracks):
+confidence   high  low  medium  none
+category                            
+Bicycle         0    7       0     0
+Car             2    4       2     0
+Other-motor     0    5       0     0
+Pedestrian      0    0      10     0
+Truck           0    1       0     0
+Two-wheeler    47    3      58     0
+Uncertain       0    0       0    26
+2026-12-13 13:02:35,554 INFO 12_vehicle_classification.py: agreement with A4 group_hint: 66.1%

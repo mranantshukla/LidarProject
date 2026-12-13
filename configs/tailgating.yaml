@@ -1,0 +1,111 @@
+# Phase 14 — headway & tailgating analysis (agent A6).
+# MEASUREMENT parameters (how gaps/headways are computed) are kept separate from the
+# EVENT thresholds (what is flagged). Changing `events:` never changes measurements.
+
+inputs:
+  track_states: outputs/tracking/track_states.csv
+  tracks_summary: outputs/tracking/tracks_summary.csv
+  road_model: outputs/traffic_analytics/road_model.json
+  track_direction: outputs/traffic_analytics/track_direction.csv
+  vehicle_classes: outputs/traffic_analytics/vehicle_classes.csv
+  crossing_events: outputs/traffic_analytics/crossing_events.csv
+  queue_timeseries: outputs/traffic_analytics/queue_timeseries.csv   # optional (A5)
+  queue_events: outputs/traffic_analytics/queue_events.csv           # optional (A5)
+  detections: outputs/detections/detections.csv        # optional (truncated flag per det_id)
+  frame_meta: data/extracted/frames/frame_meta.csv     # sensor clock -> wall clock
+
+# Site scope (Gate 5, IIT Roorkee). Values in configs/site_gate5.yaml (`tailgating_scope`, `queue`,
+# `zones.gate`, `road_user_groups`) take precedence; these are fallbacks only.
+scope:
+  site_config: site_gate5
+  road_user_group: motor_vehicle         # pairs/headway/tailgating: motor vehicles only
+  context_leader_categories: [Bicycle]   # reported separately as context ("motor vehicle close behind a bicycle")
+  exclude_in_gate_zone: true
+  exclude_when_queued: true
+  slow_speed_mps: 2.0                    # queued/crawling below this (leader or follower)
+  min_follower_speed_mps: 3.0
+
+measurement:
+  require_confirmed: true          # only tracks with tracks_summary.confirmed
+  directions: [A, B]               # stationary/uncertain tracks are ignored
+  min_track_observations: 5        # detected (non-coasting) states needed per track
+  grid_dt_s: 0.1                   # common time grid for pairing (per-object timestamps are interpolated onto it)
+  max_interp_gap_s: 0.35           # never interpolate across larger gaps between a track's states
+  include_coasted: true            # coasted states are used for interpolation but lower confidence
+  # front reference point (along travel direction):
+  #   observed_edge : box centre + sigma * (along-road box extent of that frame)/2  (default)
+  #   centre_plus_length : box centre + sigma * L_robust/2
+  front_reference: observed_edge
+  # robust per-track length = this percentile of the along-road box extent over
+  # non-truncated detected states (LiDAR sees only the near side -> extents are lower bounds)
+  length_percentile: 80
+  length_min_obs: 3
+  # classification-aware sanity bounds [min, max] m on the length used for gaps.
+  # Category names from vehicle_classes.csv are matched case-insensitively by keyword.
+  length_bounds:
+    two_wheeler: [1.5, 2.5]
+    bicycle: [1.4, 2.0]
+    pedestrian: [0.3, 1.0]
+    suv_muv: [4.0, 5.5]
+    suv: [4.0, 5.5]
+    other_motor: [1.5, 18.0]
+    motorcycle: [1.5, 2.5]
+    bike: [1.5, 2.5]
+    auto: [2.5, 3.5]
+    three_wheeler: [2.5, 3.5]
+    car: [3.4, 5.5]
+    small: [1.5, 5.0]
+    medium: [4.0, 8.0]
+    van: [4.0, 7.0]
+    lcv: [4.0, 8.0]
+    truck: [6.0, 18.0]
+    bus: [8.0, 15.0]
+    heavy: [6.0, 18.0]
+    large: [6.0, 18.0]
+    default: [2.0, 18.0]
+  # SAME-LANE RULE (two-wheelers ride side by side / staggered inside one wide lane):
+  # a vehicle ahead is a leader only if it is in the same lane id AND its lateral offset differs
+  # by at most same_lane_lateral_tol_m. Followers skip vehicles ahead that are laterally further away
+  # (they ride in a parallel "sub-lane") and pair with the nearest vehicle ahead within tolerance.
+  same_lane_lateral_tol_m: 0.8
+  # within tolerance but laterally offset more than this -> configuration "staggered"
+  stagger_lateral_min_m: 0.5
+  lane_margin_m: 1.0               # a state outside every lane but within this margin goes to the nearest lane of its direction
+  lane_change_min_s: 0.5           # new lane must persist this long to count as a lane change
+  ttc_min_closing_mps: 0.5         # TTC only when closing speed exceeds this ...
+  ttc_max_s: 30.0                  # ... and is reported only below this
+  min_speed_for_timegap_mps: 1.0   # time gap undefined below this follower speed
+  occlusion_overlap_frac: 0.3      # follower considered (partially) occluded by the leader above this angular overlap
+  sequential_max_headway_s: 60.0   # consecutive crossings further apart are not a pair
+  headway_hist_edges: [0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 15.0, 20.0, 30.0, 60.0]
+
+events:
+  time_gap_threshold_s: 1.0        # flag when bumper-to-bumper time gap below this ...
+  min_duration_s: 1.0              # ... sustained this long (never a single frame)
+  min_samples: 8                   # grid samples inside the run (grid_dt 0.1 s)
+  min_observed_frac: 0.6           # fraction of run samples where BOTH vehicles were actually detected (not coasting)
+  merge_gap_s: 0.3                 # runs separated by at most this are merged
+  min_follower_speed_mps: 3.0      # overridden by site tailgating_scope.min_follower_speed_mps
+  exclude_traffic_states: [queued, gate_zone]   # never flagged (still measured & reported)
+  # staggered (laterally offset within tolerance) pairs: "tag" = flag but mark + confidence x0.7;
+  # "exclude" = never flag. Side-by-side (longitudinal overlap, gap < 0) is never flagged.
+  staggered_policy: tag
+  require_both_confirmed: true
+  severity:                        # time-gap upper bounds (s), checked in order
+    critical: 0.5
+    high: 0.7
+    moderate: 1.0
+  # crossing-only (vehicles never simultaneously visible): time gap at the reference line
+  # is a single inferred value (constant-speed assumption) -> reported only as CANDIDATES,
+  # never counted as verified events.
+  crossing_candidates: true
+  crossing_candidate_max_confidence: 0.4
+  min_confidence: 0.0
+
+sensitivity:
+  length_deltas_m: [-0.5, 0.5, 1.0, 1.5]
+  thresholds_s: [0.5, 0.75, 1.0, 1.5, 2.0]
+  min_durations_s: [0.5, 1.0, 1.5, 2.0]
+
+plots:
+  top_pairs: 6

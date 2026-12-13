@@ -1,0 +1,47 @@
+{
+  "frame": 1500,
+  "wall_time": "2026-10-13 17:37:29.909528",
+  "sensor_ts": 946574.000227499,
+  "points_valid": 23366,
+  "pixels": 27648,
+  "valid_fraction": 0.8451244212962963,
+  "nan_or_inf": false,
+  "xyz_min": [
+    0.9700393676757812,
+    -45.124351501464844,
+    -2.3042540550231934
+  ],
+  "xyz_max": [
+    57.94224548339844,
+    36.1229362487793,
+    25.11205291748047
+  ],
+  "range_m": {
+    "min": 1.2249802350997925,
+    "p50": 7.5898895263671875,
+    "max": 67.12339782714844
+  },
+  "intensity": {
+    "min": 1,
+    "p50": 10.0,
+    "max": 255
+  },
+  "time_range_ms": 95.73399997316301,
+  "correspondence_vs_independent_pcap_decode": {
+    "same_valid_pixel_set": true,
+    "max_xyz_diff_m": 0.0,
+    "intensity_identical": true,
+    "max_time_diff_s": 0.0
+  },
+  "ground_plane": {
+    "normal": [
+      -0.35745328044317953,
+      0.01409628066808497,
+      0.9338246340570248
+    ],
+    "height_m": 2.665791250353595,
+    "pitch_deg": 20.960921435053876,
+    "inlier_fraction": 0.564024651202602
+  },
+  "points_above_ground_0p3_to_4m": 4725
+}

@@ -1,0 +1,286 @@
+{
+  "input": {
+    "detections_file": "outputs\\detections\\detections.csv",
+    "rows": 8894,
+    "kept": 8894,
+    "non_finite_dropped": 0,
+    "frames_with_detections": 2842,
+    "frames_processed": 2999
+  },
+  "method": {
+    "filter": "constant-velocity Kalman (x,y,vx,vy) on reference point; z EMA; sizes as sample lists (median/p90)",
+    "dt": "per-detection acquisition time t (sensor clock); coasting uses frame sensor_ts + mid-readout offset",
+    "reference_point": "size_compensated",
+    "association": "Hungarian on Mahalanobis^2 + size term; Mahalanobis chi2 gate and max-speed gate (gate_base + v_max*dt)",
+    "params": {
+      "kalman": {
+        "sigma_accel": 3.0,
+        "sigma_meas": 0.35,
+        "sigma_meas_trunc": 0.8,
+        "sigma_v0": 15.0,
+        "z_alpha": 0.3
+      },
+      "reference_point": {
+        "mode": "size_compensated",
+        "min_hits_for_size": 3,
+        "max_shift_m": 2.5,
+        "sensor_xy": [
+          0.0,
+          0.0
+        ]
+      },
+      "association": {
+        "max_speed_mps": 40.0,
+        "gate_base_m": 1.5,
+        "maha_gate": 13.8,
+        "size_weight": 0.5,
+        "size_scale_m": 0.6,
+        "tentative_size_gate_m": 1.6,
+        "min_dt_s": 0.005
+      },
+      "management": {
+        "confirm_hits": 3,
+        "confirm_window": 5,
+        "max_coast_frames": 12,
+        "tentative_max_misses": 1,
+        "max_coast_frames_stationary": 30,
+        "stationary_speed_mps": 0.5,
+        "trim_trailing_coast": true
+      },
+      "class_params": {
+        "pedestrian": {
+          "sigma_accel": 3.0,
+          "max_speed_mps": 12.0,
+          "gate_base_m": 1.0
+        },
+        "two_wheeler": {
+          "sigma_accel": 3.5,
+          "max_speed_mps": 30.0,
+          "gate_base_m": 1.2
+        },
+        "car": {
+          "sigma_accel": 3.0,
+          "max_speed_mps": 40.0
+        },
+        "large_vehicle": {
+          "sigma_accel": 2.0,
+          "max_speed_mps": 30.0
+        },
+        "unknown": {}
+      },
+      "class_gate": {
+        "min_votes": 3,
+        "min_share": 0.6,
+        "incompatible": [
+          [
+            "pedestrian",
+            "car"
+          ],
+          [
+            "pedestrian",
+            "large_vehicle"
+          ]
+        ]
+      },
+      "group_hint": {
+        "min_share": 0.6
+      }
+    }
+  },
+  "runtime_s": 7.25,
+  "tracks_total": 193,
+  "tracks_confirmed": 180,
+  "confirmed_moving": 168,
+  "confirmed_stationary": 12,
+  "detections_in_confirmed_tracks_frac": 0.9984,
+  "state_rows": 9205,
+  "coasted_rows": 311,
+  "speed_moving_median_mps": {
+    "median": 6.038306962298669,
+    "p10": 2.8219652274772176,
+    "p90": 8.102962197941295,
+    "max": 10.825139150481757
+  },
+  "duration_confirmed_s": {
+    "median": 3.7830500000272878,
+    "p90": 8.721059999999124
+  },
+  "hits_confirmed": {
+    "median": 39.0,
+    "p90": 82.29999999999998
+  },
+  "frac_confirmed_states_over_vmax": 0.0,
+  "stability": {
+    "region_cells": 289,
+    "interior_margin_m": 4.0,
+    "confirmed": 180,
+    "mid_fov_starts": 4,
+    "mid_fov_ends": 0,
+    "frac_mid_fov_starts": 0.022222222222222223,
+    "frac_mid_fov_ends": 0.0,
+    "fragment_pairs": 8,
+    "fragment_pair_examples": [
+      {
+        "track_end": 109,
+        "track_start": 117,
+        "gap_s": 0.101,
+        "dist_m": 1.73
+      },
+      {
+        "track_end": 27,
+        "track_start": 31,
+        "gap_s": 0.101,
+        "dist_m": 2.52
+      },
+      {
+        "track_end": 123,
+        "track_start": 126,
+        "gap_s": 0.101,
+        "dist_m": 2.75
+      },
+      {
+        "track_end": 181,
+        "track_start": 185,
+        "gap_s": 0.101,
+        "dist_m": 2.99
+      },
+      {
+        "track_end": 93,
+        "track_start": 100,
+        "gap_s": 0.113,
+        "dist_m": 3.1
+      },
+      {
+        "track_end": 188,
+        "track_start": 192,
+        "gap_s": 0.101,
+        "dist_m": 3.49
+      },
+      {
+        "track_end": 84,
+        "track_start": 88,
+        "gap_s": 1.0,
+        "dist_m": 3.51
+      },
+      {
+        "track_end": 71,
+        "track_start": 73,
+        "gap_s": 0.011,
+        "dist_m": 3.51
+      }
+    ],
+    "duplicate_track_pairs": 13,
+    "duplicate_examples": [
+      {
+        "a": 7,
+        "b": 9,
+        "frames": 27
+      },
+      {
+        "a": 24,
+        "b": 28,
+        "frames": 11
+      },
+      {
+        "a": 43,
+        "b": 49,
+        "frames": 5
+      },
+      {
+        "a": 78,
+        "b": 79,
+        "frames": 10
+      },
+      {
+        "a": 106,
+        "b": 108,
+        "frames": 18
+      },
+      {
+        "a": 109,
+        "b": 115,
+        "frames": 6
+      },
+      {
+        "a": 112,
+        "b": 116,
+        "frames": 14
+      },
+      {
+        "a": 119,
+        "b": 127,
+        "frames": 5
+      },
+      {
+        "a": 163,
+        "b": 164,
+        "frames": 21
+      },
+      {
+        "a": 161,
+        "b": 172,
+        "frames": 12
+      },
+      {
+        "a": 161,
+        "b": 180,
+        "frames": 26
+      },
+      {
+        "a": 189,
+        "b": 190,
+        "frames": 28
+      },
+      {
+        "a": 183,
+        "b": 187,
+        "frames": 13
+      }
+    ]
+  },
+  "group_hint_confirmed": {
+    "motor_vehicle": 100,
+    "unknown": 57,
+    "non_motorized": 23
+  },
+  "by_group_hint": {
+    "motor_vehicle": {
+      "tracks": 100,
+      "median_speed_mps": 6.286684708101822,
+      "p90_speed_mps": 8.206061432309134,
+      "median_duration_s": 3.643849999993108
+    },
+    "non_motorized": {
+      "tracks": 23,
+      "median_speed_mps": 1.3069944574881123,
+      "p90_speed_mps": 4.557729400065039,
+      "median_duration_s": 6.960300000035204
+    },
+    "unknown": {
+      "tracks": 57,
+      "median_speed_mps": 6.090007956932007,
+      "p90_speed_mps": 8.257439491969786,
+      "median_duration_s": 3.866800000076182
+    }
+  },
+  "detections_by_class": {
+    "two_wheeler": 4239,
+    "pedestrian": 4022,
+    "unknown": 383,
+    "car": 194,
+    "large_vehicle": 56
+  },
+  "detections_by_class_in_confirmed": {
+    "two_wheeler": 4237,
+    "pedestrian": 4015,
+    "unknown": 378,
+    "car": 194,
+    "large_vehicle": 56
+  },
+  "stationary_confirmed_rows": 613,
+  "rendered_frames": [
+    742,
+    2453,
+    2890
+  ]
+}

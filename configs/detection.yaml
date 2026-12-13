@@ -1,0 +1,63 @@
+# Phase 8 — classical 3D object detection for the static E1R flash LiDAR (owner: A3)
+# Every threshold used by scripts/09_detect_objects.py / lidartg/detect.py lives here.
+
+background:
+  frame_stride: 1          # use every n-th usable frame to build the per-pixel background
+  percentile: 70           # bg_range = p70 of the pixel's valid ranges (traffic sits in the low tail)
+  spread_dq: 30            # bg_spread = p70 - p40 (upper-half noise; vegetation/edge pixels)
+  min_valid_frac: 0.2      # pixel returns in < 20 % of frames -> "no-return background"
+  chunk_pixels: 3456
+
+foreground:
+  abs_margin_m: 0.6        # foreground if r < bg - max(abs, rel*bg, k_spread*spread)
+  rel_margin: 0.06
+  k_spread: 3.0
+  min_range_m: 1.0
+  max_range_m: 60.0
+  no_bg_pixels_foreground: true   # returns in pixels whose background is "no return" count as foreground
+
+height_filter:             # level frame (A2 ground calibration): keep min_z < z < max_z
+  min_z_m: 0.25
+  max_z_m: 5.0
+
+cluster:
+  grid_win: 2              # pixel-grid neighbourhood radius (pixels)
+  d_abs_m: 0.35            # grid edge if 3D dist < d_abs + d_rel * range * pixel_offset
+  d_rel: 0.035
+  merge_xy_m: 0.5          # also connect any fg points closer than this in level XY
+  min_points: 10
+
+box:
+  criterion: area          # area (min-area rect) | closeness (L-shape) | variance
+  yaw_step_deg: 1.0
+  top_z_percentile: 98     # box height = this percentile of cluster z (robust top)
+
+truncation:
+  occlusion_margin_m: 1.0  # neighbour pixel (above ground) nearer by this much -> occluded
+  edge_rows: 1
+  edge_cols: 1
+
+filter:                    # clusters failing these are rejected (not objects)
+  min_height_m: 0.5
+  max_zmin_m: 1.5          # lowest point must be near the ground (rejects foliage / overhead clutter)
+  max_l_m: 20.0
+  max_w_m: 4.0
+  max_h_m: 5.0
+
+classes:                   # heuristic, on visible (lower-bound) dimensions; first match wins
+  pedestrian:    {l_max: 1.2, w_max: 1.0, h_min: 1.0, h_max: 2.2}
+  two_wheeler:   {l_max: 2.6, w_max: 1.2, h_min: 0.9, h_max: 2.2}
+  car:           {l_min: 2.0, w_min: 1.0, h_min: 0.9, l_max: 6.0, w_max: 2.7, h_max: 2.4}
+  large_vehicle: {l_max: 20.0, w_max: 3.5, h_max: 5.0}
+
+score:                     # score = (1 - exp(-n_points/n_sat)) * penalties
+  n_sat: 60
+  truncated_factor: 0.8
+  unknown_factor: 0.5
+
+run:
+  batch_frames: 100
+  substantial_fg_points: 100   # check: frames with >= this many fg points should have detections
+  hotspot_cell_m: 1.0          # check: a 1 m cell occupied in > hotspot_frac of frames = static FP
+  hotspot_frac: 0.2
+  viz_frames: []               # empty -> chosen automatically

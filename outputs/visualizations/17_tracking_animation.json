@@ -1,0 +1,10 @@
+{
+  "file": "outputs/visualizations/17_tracking_animation.gif",
+  "frames": [
+    2407,
+    2605
+  ],
+  "n_frames": 100,
+  "window_s": 20.0,
+  "content": "tracks + gaps"
+}

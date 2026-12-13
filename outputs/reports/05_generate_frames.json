@@ -1,0 +1,177 @@
+{
+  "sets": {
+    "representative": 22,
+    "window_30s": 300
+  },
+  "unique_frames": 320,
+  "window_start_t_rel_s": 172.69999350095168,
+  "window_reason": "max vehicle-like clusters in any 30 s window (462)",
+  "sizes_mb": {
+    "pcd": 158.007091,
+    "ply": 157.998451,
+    "kitti_bin": 120.333936
+  },
+  "verification": [
+    {
+      "frame": 315,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23538,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 759,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23534,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1587,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23406,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1727,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23577,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1737,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23554,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1769,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23546,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1798,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23555,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1810,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23601,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1872,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23511,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1911,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23320,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1921,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23418,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1972,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23462,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 1976,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23563,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    },
+    {
+      "frame": 2006,
+      "pcd": 0.0,
+      "pcd_intensity_equal": true,
+      "pcd_open3d_npts": 23447,
+      "ply": 0.0,
+      "kitti_bin": 0.0,
+      "kitti_refl_range_ok": true
+    }
+  ],
+  "visualisations": [
+    "outputs\\visualizations\\05_export_check_pcd_f0095.png"
+  ],
+  "checks": [
+    {
+      "script": "05_generate_frames.py",
+      "name": "all selected frames exported",
+      "ok": true,
+      "detail": "320 frames"
+    },
+    {
+      "script": "05_generate_frames.py",
+      "name": "re-read exports match source (max |dxyz| < 1e-4 m)",
+      "ok": true,
+      "detail": "max 0.00e+00 m over 14 frames"
+    },
+    {
+      "script": "05_generate_frames.py",
+      "name": "PCD intensity preserved and readable by Open3D",
+      "ok": true,
+      "detail": "intensity arrays equal; Open3D point counts equal"
+    },
+    {
+      "script": "05_generate_frames.py",
+      "name": "KITTI reflectance in [0,1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "script": "05_generate_frames.py",
+      "name": "30 s window is contiguous",
+      "ok": true,
+      "detail": "300 frames"
+    }
+  ]
+}

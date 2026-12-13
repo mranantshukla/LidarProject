@@ -1,0 +1,5 @@
+group,Direction A,Direction B,Total
+motor_vehicle,25,90,115
+non_motorized,4,13,17
+unknown,3,21,24
+all,32,124,156

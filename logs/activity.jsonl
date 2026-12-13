@@ -1,0 +1,304 @@
+{"t": "2026-12-13T03:27:17+05:30", "level": "info", "msg": "Session record: inspected pcap header (classic libpcap, Ethernet), found UDP 6699/7788 flows from 192.168.1.200 (exploration done before tracker existed; re-verified by script 01)", "source": "claude-session"}
+{"t": "2026-12-13T03:27:17+05:30", "level": "info", "msg": "Session record: retrieved RoboSense rs_driver decoder source (decoder_RSE1.hpp, BSD-3) to confirm E1R packet layout", "source": "claude-session"}
+{"t": "2026-12-13T03:27:17+05:30", "level": "info", "msg": "Session record: exploratory RANSAC ground fit gave 20.8 deg pitch / 2.66 m height, consistent with DIFOP IMU (~20.5 deg); formalised later in script 08", "source": "claude-session"}
+{"t": "2026-12-13T03:27:17+05:30", "level": "info", "msg": "Started 01_inspect_data.py: Streaming pcap scan: file integrity, flows, packet statistics", "source": "01_inspect_data.py"}
+{"t": "2026-12-13T03:27:24+05:30", "level": "info", "msg": "Completed 01_inspect_data.py in 6.2 s", "source": "01_inspect_data.py"}
+{"t": "2026-12-13T03:27:24+05:30", "level": "info", "msg": "Started 02_decompress.py: Detect compression; decompress if needed (original untouched)", "source": "02_decompress.py"}
+{"t": "2026-12-13T03:27:24+05:30", "level": "info", "msg": "Completed 02_decompress.py in 0.0 s", "source": "02_decompress.py"}
+{"t": "2026-12-13T03:27:25+05:30", "level": "info", "msg": "Started 03_identify_sensor.py: Sensor identification from packet signatures; pixel-grid characterisation", "source": "03_identify_sensor.py"}
+{"t": "2026-12-13T03:27:27+05:30", "level": "info", "msg": "Identified sensor: RoboSense E1R solid-state flash LiDAR (E1 family; rs_driver decoder 'RSE1') (confidence high)", "source": "03_identify_sensor.py"}
+{"t": "2026-12-13T03:27:27+05:30", "level": "info", "msg": "Completed 03_identify_sensor.py in 2.2 s", "source": "03_identify_sensor.py"}
+{"t": "2026-12-13T03:33:31+05:30", "level": "info", "msg": "Started 04_decode_packets.py: Decoding RoboSense E1R MSOP packets into timestamped frames (sample validation only)", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:33:31+05:30", "level": "info", "msg": "Decoded first MSOP packet: seq=280, sensor_ts=946424.093579, return_mode=4, lidar_type=98, temp=53 C", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:33:31+05:30", "level": "error", "msg": "FAILED 04_decode_packets.py: IndexError: list index out of range", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:34:41+05:30", "level": "info", "msg": "Started 04_decode_packets.py: Decoding RoboSense E1R MSOP packets into timestamped frames (sample validation only)", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:34:41+05:30", "level": "info", "msg": "Decoded first MSOP packet: seq=280, sensor_ts=946424.093579, return_mode=4, lidar_type=98, temp=53 C", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:34:41+05:30", "level": "warning", "msg": "Validation check failed: per-point times non-decreasing in pixel order; frame span < 100 ms (span 95.73 ms)", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:34:45+05:30", "level": "info", "msg": "Generated first validated point-cloud frame (23514 pts) and Open3D render", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:34:45+05:30", "level": "error", "msg": "FAILED 04_decode_packets.py: RuntimeError: Stage A validation failed: per-point times non-decreasing in pixel order; frame span < 100 ms", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:06+05:30", "level": "info", "msg": "Started 04_decode_packets.py: Decoding RoboSense E1R MSOP packets into timestamped frames (sample validation only)", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:06+05:30", "level": "info", "msg": "Decoded first MSOP packet: seq=280, sensor_ts=946424.093579, return_mode=4, lidar_type=98, temp=53 C", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:06+05:30", "level": "warning", "msg": "Validation check failed: readout: times non-decreasing along each row, identical column pattern in every band, span < 100 ms (span 95.73 ms; 12 column time steps of 216 us)", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:09+05:30", "level": "info", "msg": "Generated first validated point-cloud frame (23514 pts) and Open3D render", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:09+05:30", "level": "error", "msg": "FAILED 04_decode_packets.py: RuntimeError: Stage A validation failed: readout: times non-decreasing along each row, identical column pattern in every band, span < 100 ms", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:27+05:30", "level": "info", "msg": "Started 04_decode_packets.py: Decoding RoboSense E1R MSOP packets into timestamped frames (sample validation only)", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:27+05:30", "level": "info", "msg": "Decoded first MSOP packet: seq=280, sensor_ts=946424.093579, return_mode=4, lidar_type=98, temp=53 C", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:30+05:30", "level": "info", "msg": "Generated first validated point-cloud frame (23514 pts) and Open3D render", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:35:30+05:30", "level": "info", "msg": "04_decode_packets.py finished a partial run in 2.6 s: Stage A sample validation passed; full decode (stage B) not yet run", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:36:23+05:30", "level": "info", "msg": "Started 04_decode_packets.py: Decoding RoboSense E1R MSOP packets into timestamped frames", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:36:23+05:30", "level": "info", "msg": "Decoded first MSOP packet: seq=280, sensor_ts=946424.093579, return_mode=4, lidar_type=98, temp=53 C", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:36:26+05:30", "level": "info", "msg": "Generated first validated point-cloud frame (23514 pts) and Open3D render", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:36:26+05:30", "level": "info", "msg": "Full decode started: 863,961 MSOP packets -> 3001 frames", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:36:27+05:30", "level": "info", "msg": "Full decode: first 20,000 packets written to frame store", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:36:53+05:30", "level": "info", "msg": "Decoded 3001 frames (2999 usable, 2977 complete); 70,534,063 valid points", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:36:53+05:30", "level": "info", "msg": "Completed 04_decode_packets.py in 30.3 s", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T03:38:20+05:30", "level": "info", "msg": "Started 01_inspect_data.py: Streaming pcap scan: file integrity, flows, packet statistics", "source": "01_inspect_data.py"}
+{"t": "2026-12-13T03:38:26+05:30", "level": "info", "msg": "Completed 01_inspect_data.py in 6.1 s", "source": "01_inspect_data.py"}
+{"t": "2026-12-13T03:38:29+05:30", "level": "info", "msg": "Started 04a_decoder_debug.py: Decoder debug record: timestamp model over all frames; independent re-decode of frame 1500", "source": "04a_decoder_debug.py"}
+{"t": "2026-12-13T03:38:33+05:30", "level": "info", "msg": "Decoder debug record saved; timestamp model holds in 2977/2977 frames; frame 1500 matches independent pcap decode", "source": "04a_decoder_debug.py"}
+{"t": "2026-12-13T03:38:33+05:30", "level": "info", "msg": "Completed 04a_decoder_debug.py in 3.7 s", "source": "04a_decoder_debug.py"}
+{"t": "2026-12-13T03:43:36+05:30", "level": "info", "msg": "[A4] task T09 -> IN_PROGRESS: Multi-object tracking (10_track_objects.py) (Building AB3DMOT-style CV-Kalman tracker; synthetic tests first, then wait for detections.csv)", "source": "agent A4"}
+{"t": "2026-12-13T03:43:37+05:30", "level": "info", "msg": "[A3] task T08a -> IN_PROGRESS: Detector survey: OpenPCDet/PointPillars compatibility report (detector survey: checking spconv/OpenPCDet availability)", "source": "agent A3"}
+{"t": "2026-12-13T03:43:38+05:30", "level": "info", "msg": "[A2] task T07 -> IN_PROGRESS: Ground segmentation + level-frame calibration (08_ground_segmentation.py) [PRIORITY] (Starting ground calibration (multi-frame background + RANSAC consensus))", "source": "agent A2"}
+{"t": "2026-12-13T03:43:38+05:30", "level": "info", "msg": "[A6] task T14 -> IN_PROGRESS: Headway & tailgating analysis (14_tailgating_analysis.py) (building tailgating module + synthetic tests; will wait for A4/A5 outputs)", "source": "agent A6"}
+{"t": "2026-12-13T03:43:40+05:30", "level": "info", "msg": "[A7] task T17 -> IN_PROGRESS: Visualization tools: Open3D viewer, box/track renders (view_frames.py etc.) (building view_frames.py + report_viz.py on decoded frames)", "source": "agent A7"}
+{"t": "2026-12-13T03:43:41+05:30", "level": "info", "msg": "[A5] task T10 -> IN_PROGRESS: Road model + direction classification (11_direction_classification.py) (Building road model/direction module + synthetic tests; T11-T13 modules next; will wait for A4 tracks)", "source": "agent A5"}
+{"t": "2026-12-13T03:43:41+05:30", "level": "info", "msg": "[A5] task T11 -> IN_PROGRESS: Vehicle size classification (12_vehicle_classification.py) (building classify module (synthetic tests first))", "source": "agent A5"}
+{"t": "2026-12-13T03:43:49+05:30", "level": "info", "msg": "[ORCH] task T18 -> IN_PROGRESS: End-to-end pipeline runner + README/requirements + final integration run (writing run_pipeline.py (checkpoint/resume), README, requirements while A2-A7 work)", "source": "agent ORCH"}
+{"t": "2026-12-13T03:48:02+05:30", "level": "info", "msg": "Started 08_ground_segmentation.py: Ground-plane calibration + ground segmentation", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T03:48:02+05:30", "level": "info", "msg": "Background model: 300 frames, 23611 pixels with stable returns", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T03:48:06+05:30", "level": "info", "msg": "Ground calibration written: h=2.633 m pitch=20.62 roll=1.04 rmse=3.5 cm", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T03:48:06+05:30", "level": "info", "msg": "Ground height grid saved (819 observed 0.5 m cells, z -0.09..0.11 m wrt plane); single plane adequate=True (max bin bias 4.4 cm)", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T03:48:17+05:30", "level": "info", "msg": "Completed 08_ground_segmentation.py in 14.9 s", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T03:48:21+05:30", "level": "info", "msg": "[A2] ground_calibration.json WRITTEN & validated: h=2.633 m, pitch=20.62 deg (IMU 20.49), roll=1.04 deg, rmse~cm; method=bg median + area-balanced plane. Also data/processed/ground_height_grid.npz (lidartg.ground.GroundGrid.load().lookup(x,y)); segment_ground params in calibration report.", "source": "agent A2"}
+{"t": "2026-12-13T03:49:04+05:30", "level": "info", "msg": "[A2] task T07 -> COMPLETED: Ground segmentation + level-frame calibration (08_ground_segmentation.py) [PRIORITY]", "source": "agent A2"}
+{"t": "2026-12-13T03:49:04+05:30", "level": "info", "msg": "[A2] task T05 -> IN_PROGRESS: Representative frame & data-quality analysis (06_analyze_frames.py) (Representative frames + data quality)", "source": "agent A2"}
+{"t": "2026-12-13T03:52:10+05:30", "level": "info", "msg": "Started 06_analyze_frames.py: Data-quality analysis + representative frame selection", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:52:11+05:30", "level": "info", "msg": "Background model from 300 frames saved (23611 stable pixels)", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:52:21+05:30", "level": "info", "msg": "[A6] T14 code + 16 synthetic tests pass (known gap, lane change, closing/TTC, per-object timestamps, dir B, end-to-end). Waiting for A5 road_model/vehicle_classes/crossing_events.", "source": "agent A6"}
+{"t": "2026-12-13T03:52:23+05:30", "level": "info", "msg": "Preliminary road axis -69.5 deg from +x (level frame), 2570 motion vectors", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:52:23+05:30", "level": "warning", "msg": "Validation check failed: all categories represented (['entering_leaving_fov', 'large_vehicle', 'multiple_vehicles', 'near_field_vehicle', 'single_vehicle'])", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:52:40+05:30", "level": "error", "msg": "FAILED 06_analyze_frames.py: validation failed: all categories represented", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:53:02+05:30", "level": "info", "msg": "[A5] T10-T13 code + 19 synthetic unit tests passing (road/classify/counting/analytics); full 11->13b pipeline dry-run OK on synthetic data. Waiting for A4 tracks (outputs/tracking/*).", "source": "agent A5"}
+{"t": "2026-12-13T03:53:02+05:30", "level": "info", "msg": "[A5] task T12 -> IN_PROGRESS: Direction-wise & size-wise counting (13_vehicle_counting.py) (counting module ready; waiting for tracks)", "source": "agent A5"}
+{"t": "2026-12-13T03:53:03+05:30", "level": "info", "msg": "[A5] task T13 -> IN_PROGRESS: Traffic analytics (13b_traffic_analytics.py) (analytics module ready; waiting for tracks)", "source": "agent A5"}
+{"t": "2026-12-13T03:53:05+05:30", "level": "info", "msg": "[A3] T08a: spconv-cu126 2.3.8 cp313 win wheel exists; OpenPCDet ops need local build (nvcc 12.2 vs torch cu126, VS2019 BT present); domain gap large -> classical primary. T08: pipeline implemented, testing on 100 frames", "source": "agent A3"}
+{"t": "2026-12-13T03:53:06+05:30", "level": "info", "msg": "Started 06_analyze_frames.py: Data-quality analysis + representative frame selection", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:53:07+05:30", "level": "info", "msg": "Background model from 300 frames saved (23611 stable pixels)", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:53:08+05:30", "level": "info", "msg": "[A3] task T08 -> IN_PROGRESS: 3D detection on all frames (09_detect_objects.py) (classical detector: background subtraction + grid clustering)", "source": "agent A3"}
+{"t": "2026-12-13T03:53:11+05:30", "level": "info", "msg": "[A4] T09 tracker + script + tests done (9 synthetic tests pass; dry run on synthetic 2.7k frames OK, resume verified). Waiting for outputs/detections/detections.csv", "source": "agent A4"}
+{"t": "2026-12-13T03:53:13+05:30", "level": "info", "msg": "Started 09_detect_objects.py: Classical 3D object detection (background subtraction)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:53:13+05:30", "level": "info", "msg": "Ground calibration: h=2.633 m pitch=20.62 deg (08_ground_segmentation.py)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:53:18+05:30", "level": "info", "msg": "Built per-pixel background model from 2999 frames (4.8 s)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:53:18+05:30", "level": "info", "msg": "Preliminary road axis -69.5 deg from +x (level frame), 2570 motion vectors", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:53:20+05:30", "level": "info", "msg": "Detection done: 617 detections in 200 frames", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:53:20+05:30", "level": "info", "msg": "09_detect_objects.py finished a partial run in 7.3 s: partial run: first 200 usable frames only", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:53:37+05:30", "level": "info", "msg": "Completed 06_analyze_frames.py in 31.4 s", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:53:50+05:30", "level": "info", "msg": "Started 09_detect_objects.py: Classical 3D object detection (background subtraction)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:53:50+05:30", "level": "info", "msg": "Ground calibration: h=2.633 m pitch=20.62 deg (08_ground_segmentation.py)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:53:50+05:30", "level": "info", "msg": "Loaded cached per-pixel background model", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:54:16+05:30", "level": "info", "msg": "Started 06_analyze_frames.py: Data-quality analysis + representative frame selection", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:54:16+05:30", "level": "info", "msg": "Background model from 300 frames saved (23611 stable pixels)", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:54:27+05:30", "level": "info", "msg": "Preliminary road axis -69.5 deg from +x (level frame), 2570 motion vectors", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:54:28+05:30", "level": "info", "msg": "Detection done: 8894 detections in 2999 frames", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:54:28+05:30", "level": "info", "msg": "Rendering visualisations for frames [737, 1460, 1526, 1915, 2575, 2810]", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:54:40+05:30", "level": "info", "msg": "Completed 09_detect_objects.py in 50.1 s", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:54:45+05:30", "level": "info", "msg": "Completed 06_analyze_frames.py in 29.4 s", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:54:47+05:30", "level": "info", "msg": "[A7] T17 tools built (view_frames.py --render works, report_viz views/animation); 16_validate.py and 15_generate_report.py degrade gracefully; waiting for A3-A6 outputs", "source": "agent A7"}
+{"t": "2026-12-13T03:55:06+05:30", "level": "info", "msg": "[A4] detections.csv ready (8894 dets); running tracker on real data", "source": "agent A4"}
+{"t": "2026-12-13T03:55:08+05:30", "level": "info", "msg": "Started 10_track_objects.py: Multi-object tracking (CV Kalman + Hungarian, level frame)", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:55:08+05:30", "level": "info", "msg": "Loaded 8894 detections (2842 frames) from detections.csv", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:55:15+05:30", "level": "info", "msg": "Started 06_analyze_frames.py: Data-quality analysis + representative frame selection", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:55:16+05:30", "level": "info", "msg": "Started 09_detect_objects.py: Classical 3D object detection (background subtraction)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:16+05:30", "level": "info", "msg": "Ground calibration: h=2.633 m pitch=20.62 deg (08_ground_segmentation.py)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:16+05:30", "level": "info", "msg": "Loaded cached per-pixel background model", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:16+05:30", "level": "info", "msg": "Detection done: 8894 detections in 2999 frames", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:16+05:30", "level": "info", "msg": "Tracking done in 7.6 s: 196 tracks, 186 confirmed", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:55:16+05:30", "level": "info", "msg": "Background model from 300 frames saved (23611 stable pixels)", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:55:16+05:30", "level": "info", "msg": "Rendering visualisations for frames [737, 1460, 1526, 1915, 2575, 2810]", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:16+05:30", "level": "info", "msg": "99.9 % of detections are assigned to confirmed tracks", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:55:21+05:30", "level": "info", "msg": "Completed 10_track_objects.py in 13.2 s", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:55:26+05:30", "level": "info", "msg": "Completed 09_detect_objects.py in 10.3 s", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:26+05:30", "level": "info", "msg": "Preliminary road axis -69.5 deg from +x (level frame), 2567 motion vectors", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:55:40+05:30", "level": "info", "msg": "Completed 06_analyze_frames.py in 25.0 s", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:55:51+05:30", "level": "info", "msg": "Started 09_detect_objects.py: Classical 3D object detection (background subtraction)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:51+05:30", "level": "info", "msg": "Ground calibration: h=2.633 m pitch=20.62 deg (08_ground_segmentation.py)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:51+05:30", "level": "info", "msg": "Loaded cached per-pixel background model", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:51+05:30", "level": "info", "msg": "Detection done: 8894 detections in 2999 frames", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:51+05:30", "level": "info", "msg": "Rendering visualisations for frames [737, 1460, 1526, 1915, 2575, 2810]", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:55:57+05:30", "level": "info", "msg": "Started 11_direction_classification.py: Deriving road axis/lanes and classifying track directions", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T03:56:00+05:30", "level": "info", "msg": "Completed 09_detect_objects.py in 8.9 s", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T03:56:00+05:30", "level": "info", "msg": "Road axis heading -69.3 deg (R=0.99, 161 tracks); 2 lanes; counting line s0=-3.0 m", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T03:56:02+05:30", "level": "info", "msg": "Completed 11_direction_classification.py in 5.2 s", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T03:56:15+05:30", "level": "info", "msg": "Started 06_analyze_frames.py: Data-quality analysis + representative frame selection", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:56:16+05:30", "level": "info", "msg": "Background model from 300 frames saved (23611 stable pixels)", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:56:22+05:30", "level": "info", "msg": "Started 11_direction_classification.py: Deriving road axis/lanes and classifying track directions", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T03:56:25+05:30", "level": "info", "msg": "Road axis heading -69.3 deg (R=0.99, 161 tracks); 2 lanes; counting line s0=-3.0 m", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T03:56:26+05:30", "level": "info", "msg": "Preliminary road axis -69.5 deg from +x (level frame), 2567 motion vectors", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:56:27+05:30", "level": "info", "msg": "Completed 11_direction_classification.py in 4.8 s", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T03:56:29+05:30", "level": "info", "msg": "Started 12_vehicle_classification.py: Heuristic vehicle size classification from track dims", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T03:56:30+05:30", "level": "info", "msg": "12_vehicle_classification.py finished a partial run in 1.6 s: explore run (plots only)", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T03:56:41+05:30", "level": "info", "msg": "Completed 06_analyze_frames.py in 26.0 s", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:56:47+05:30", "level": "info", "msg": "[A3] task T08a -> COMPLETED: Detector survey: OpenPCDet/PointPillars compatibility report", "source": "agent A3"}
+{"t": "2026-12-13T03:56:47+05:30", "level": "info", "msg": "[A3] task T08 -> COMPLETED: 3D detection on all frames (09_detect_objects.py)", "source": "agent A3"}
+{"t": "2026-12-13T03:56:49+05:30", "level": "info", "msg": "Started 10_track_objects.py: Multi-object tracking (CV Kalman + Hungarian, level frame)", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:56:49+05:30", "level": "info", "msg": "Loaded 8894 detections (2842 frames) from detections.csv", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:56:56+05:30", "level": "info", "msg": "Tracking done in 7.2 s: 187 tracks, 180 confirmed", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:56:56+05:30", "level": "info", "msg": "99.9 % of detections are assigned to confirmed tracks", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:57:00+05:30", "level": "info", "msg": "Completed 10_track_objects.py in 11.5 s", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:57:02+05:30", "level": "info", "msg": "[A7] task T15 -> IN_PROGRESS: Validation & manual count verification (16_validate.py) (rendering manual-verification images (4x30 s) for blind manual counting)", "source": "agent A7"}
+{"t": "2026-12-13T03:57:09+05:30", "level": "info", "msg": "Started 10_track_objects.py: Multi-object tracking (CV Kalman + Hungarian, level frame)", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:57:09+05:30", "level": "info", "msg": "Loaded 8894 detections (2842 frames) from detections.csv", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:57:10+05:30", "level": "info", "msg": "Started 06_analyze_frames.py: Data-quality analysis + representative frame selection", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:57:10+05:30", "level": "info", "msg": "Background model from 300 frames saved (23611 stable pixels)", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:57:17+05:30", "level": "info", "msg": "Tracking done in 8.3 s: 187 tracks, 180 confirmed", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:57:17+05:30", "level": "info", "msg": "99.9 % of detections are assigned to confirmed tracks", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:57:20+05:30", "level": "info", "msg": "Preliminary road axis -69.5 deg from +x (level frame), 2567 motion vectors", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:57:22+05:30", "level": "info", "msg": "Completed 10_track_objects.py in 13.3 s", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:57:34+05:30", "level": "info", "msg": "Completed 06_analyze_frames.py in 24.8 s", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T03:57:35+05:30", "level": "info", "msg": "[A2] task T05 -> COMPLETED: Representative frame & data-quality analysis (06_analyze_frames.py)", "source": "agent A2"}
+{"t": "2026-12-13T03:57:35+05:30", "level": "info", "msg": "[A2] Prelim road (level frame): axis [0.351,-0.936] (-69.5 deg from +x); near lane d~3.3 m moves -axis, far lane d~7.1 m moves +axis; see outputs/reports/06_representative_frames.md. Per-pixel bg model: data/processed/background_range_median.npy", "source": "agent A2"}
+{"t": "2026-12-13T03:57:36+05:30", "level": "info", "msg": "[A2] task T06 -> IN_PROGRESS: Preprocessing pipeline + stats (07_preprocess.py) (preprocessing pipeline)", "source": "agent A2"}
+{"t": "2026-12-13T03:58:10+05:30", "level": "info", "msg": "Started 10_track_objects.py: Multi-object tracking (CV Kalman + Hungarian, level frame)", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:58:10+05:30", "level": "info", "msg": "Loaded 8894 detections (2842 frames) from detections.csv", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:58:17+05:30", "level": "info", "msg": "Tracking done in 7.1 s: 192 tracks, 179 confirmed", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:58:17+05:30", "level": "info", "msg": "99.8 % of detections are assigned to confirmed tracks", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:58:21+05:30", "level": "info", "msg": "Started 12_vehicle_classification.py: Heuristic vehicle size classification from track dims", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T03:58:21+05:30", "level": "info", "msg": "Completed 10_track_objects.py in 11.5 s", "source": "10_track_objects.py"}
+{"t": "2026-12-13T03:58:23+05:30", "level": "info", "msg": "Completed 12_vehicle_classification.py in 1.7 s", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T03:59:53+05:30", "level": "info", "msg": "Started 07_preprocess.py: Point-cloud preprocessing (all usable frames)", "source": "07_preprocess.py"}
+{"t": "2026-12-13T04:00:26+05:30", "level": "info", "msg": "[A2] task T04 -> IN_PROGRESS: Point-cloud exports PCD/PLY/KITTI-BIN in batches (05_generate_frames.py) (PCD/PLY/KITTI exports for representative frames + 30 s window)", "source": "agent A2"}
+{"t": "2026-12-13T04:03:36+05:30", "level": "info", "msg": "Completed 07_preprocess.py in 222.6 s", "source": "07_preprocess.py"}
+{"t": "2026-12-13T12:46:42+05:30", "level": "info", "msg": "[ORCH] All agents hit the API usage limit (reset 08:10 IST); resumed A2, A4, A5, A6, A7 at 12:47 with dependency gates T09 -> T10-T13 -> T14 -> report; full forced re-run (run_pipeline.py --force) follows once every stage exists", "source": "agent ORCH"}
+{"t": "2026-12-13T12:46:54+05:30", "level": "info", "msg": "[A2] task T06 -> COMPLETED: Preprocessing pipeline + stats (07_preprocess.py)", "source": "agent A2"}
+{"t": "2026-12-13T12:47:36+05:30", "level": "info", "msg": "Started 10_track_objects.py: Multi-object tracking (CV Kalman + Hungarian, level frame)", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:47:36+05:30", "level": "info", "msg": "Loaded 8894 detections (2842 frames) from detections.csv", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:47:44+05:30", "level": "info", "msg": "Tracking done in 7.9 s: 193 tracks, 180 confirmed", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:47:44+05:30", "level": "info", "msg": "99.8 % of detections are assigned to confirmed tracks", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:47:45+05:30", "level": "info", "msg": "Started 05_generate_frames.py: Exporting frames to PCD/PLY/KITTI-bin (level frame)", "source": "05_generate_frames.py"}
+{"t": "2026-12-13T12:47:45+05:30", "level": "info", "msg": "Export: 22 representative + 300 window frames (t=172.7-202.7 s, max vehicle-like clusters in any 30 s window (462)) -> 320 unique frames", "source": "05_generate_frames.py"}
+{"t": "2026-12-13T12:47:48+05:30", "level": "info", "msg": "Completed 05_generate_frames.py in 3.8 s", "source": "05_generate_frames.py"}
+{"t": "2026-12-13T12:47:49+05:30", "level": "info", "msg": "Completed 10_track_objects.py in 12.6 s", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:47:50+05:30", "level": "info", "msg": "Started 11_direction_classification.py: Deriving road axis/lanes and classifying track directions", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T12:47:53+05:30", "level": "info", "msg": "Road axis heading -69.4 deg (R=0.99, 160 tracks); 2 lanes; counting line s0=-6.5 m", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T12:47:53+05:30", "level": "info", "msg": "Gate zone: unavailable; entry/exit mapping unconfirmed", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T12:47:55+05:30", "level": "info", "msg": "Completed 11_direction_classification.py in 4.8 s", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T12:47:56+05:30", "level": "info", "msg": "[A2] task T04 -> COMPLETED: Point-cloud exports PCD/PLY/KITTI-BIN in batches (05_generate_frames.py)", "source": "agent A2"}
+{"t": "2026-12-13T12:48:01+05:30", "level": "info", "msg": "Started 10_track_objects.py: Multi-object tracking (CV Kalman + Hungarian, level frame)", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:48:01+05:30", "level": "info", "msg": "Loaded 8894 detections (2842 frames) from detections.csv", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:48:01+05:30", "level": "info", "msg": "Resuming from checkpoint at frame 2500", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:48:04+05:30", "level": "info", "msg": "Tracking done in 2.3 s: 193 tracks, 180 confirmed", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:48:04+05:30", "level": "info", "msg": "99.8 % of detections are assigned to confirmed tracks", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:48:08+05:30", "level": "info", "msg": "Completed 10_track_objects.py in 7.1 s", "source": "10_track_objects.py"}
+{"t": "2026-12-13T12:48:18+05:30", "level": "info", "msg": "[A4] task T09 -> COMPLETED: Multi-object tracking (10_track_objects.py) (193 tracks, 180 confirmed (168 moving); 99.8% of dets in confirmed tracks; all checks pass; cls_votes+group_hint added (Gate 5))", "source": "agent A4"}
+{"t": "2026-12-13T12:49:17+05:30", "level": "info", "msg": "Started 12_vehicle_classification.py: Heuristic vehicle size classification from track dims", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:49:18+05:30", "level": "info", "msg": "Final group agrees with tracker group_hint for 66% of tracks", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:49:18+05:30", "level": "info", "msg": "Completed 12_vehicle_classification.py in 1.6 s", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:49:20+05:30", "level": "info", "msg": "Started 13_vehicle_counting.py: Counting vehicles crossing the counting line by direction/category", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:49:20+05:30", "level": "info", "msg": "Counted 156 vehicles: A=32, B=124", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:49:20+05:30", "level": "info", "msg": "Completed 13_vehicle_counting.py in 0.8 s", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:49:50+05:30", "level": "info", "msg": "Started 12_vehicle_classification.py: Heuristic vehicle size classification from track dims", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:49:52+05:30", "level": "info", "msg": "Final group agrees with tracker group_hint for 66% of tracks", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:49:52+05:30", "level": "info", "msg": "Completed 12_vehicle_classification.py in 1.6 s", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:49:53+05:30", "level": "info", "msg": "Started 13_vehicle_counting.py: Counting vehicles crossing the counting line by direction/category", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:49:54+05:30", "level": "info", "msg": "Counted 156 vehicles: A=32, B=124", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:49:54+05:30", "level": "info", "msg": "Completed 13_vehicle_counting.py in 0.8 s", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:50:16+05:30", "level": "info", "msg": "[A6] T14 site update implemented (motor only, queue/gate tags, lateral same-lane tolerance + staggered tagging, entry/exit labels); dry run on current A4/A5 inputs OK (118 motor vehicles, 19 sustained events, preliminary). Waiting for T10-T13 COMPLETED for final run.", "source": "agent A6"}
+{"t": "2026-12-13T12:51:36+05:30", "level": "info", "msg": "Started 13b_traffic_analytics.py: Traffic analytics by direction and road-user group", "source": "13b_traffic_analytics.py"}
+{"t": "2026-12-13T12:51:44+05:30", "level": "info", "msg": "Completed 13b_traffic_analytics.py in 8.1 s", "source": "13b_traffic_analytics.py"}
+{"t": "2026-12-13T12:51:55+05:30", "level": "info", "msg": "[A7] task T17 -> COMPLETED: Visualization tools: Open3D viewer, box/track renders (view_frames.py etc.) (viewer (interactive + --render), BEV/O3D views 00-08, tracking GIF; view 09 re-rendered after A6 outputs)", "source": "agent A7"}
+{"t": "2026-12-13T12:52:23+05:30", "level": "info", "msg": "Started 11_direction_classification.py: Deriving road axis/lanes and classifying track directions", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T12:52:26+05:30", "level": "info", "msg": "Road axis heading -69.4 deg (R=0.99, 160 tracks); 2 lanes; counting line s0=-6.5 m", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T12:52:26+05:30", "level": "info", "msg": "Gate zone: unavailable; entry/exit mapping unconfirmed", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T12:52:28+05:30", "level": "info", "msg": "Completed 11_direction_classification.py in 5.1 s", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T12:52:30+05:30", "level": "info", "msg": "Started 12_vehicle_classification.py: Heuristic vehicle size classification from track dims", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:52:31+05:30", "level": "info", "msg": "Final group agrees with tracker group_hint for 66% of tracks", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:52:31+05:30", "level": "info", "msg": "Completed 12_vehicle_classification.py in 1.8 s", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T12:52:33+05:30", "level": "info", "msg": "Started 13_vehicle_counting.py: Counting vehicles crossing the counting line by direction/category", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:52:34+05:30", "level": "info", "msg": "Counted 156 vehicles: A=32, B=124", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:52:34+05:30", "level": "info", "msg": "Completed 13_vehicle_counting.py in 0.9 s", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T12:52:35+05:30", "level": "info", "msg": "Started 13b_traffic_analytics.py: Traffic analytics by direction and road-user group", "source": "13b_traffic_analytics.py"}
+{"t": "2026-12-13T12:52:43+05:30", "level": "info", "msg": "Completed 13b_traffic_analytics.py in 7.9 s", "source": "13b_traffic_analytics.py"}
+{"t": "2026-12-13T12:52:51+05:30", "level": "info", "msg": "[A5] task T10 -> COMPLETED: Road model + direction classification (11_direction_classification.py) (axis heading -69 deg (R=0.99), 1 lane/direction, line s0=-6.5 m; gate unavailable; entry/exit unconfirmed)", "source": "agent A5"}
+{"t": "2026-12-13T12:52:51+05:30", "level": "info", "msg": "[A5] task T11 -> COMPLETED: Vehicle size classification (12_vehicle_classification.py) (heuristic size+speed classes with group column)", "source": "agent A5"}
+{"t": "2026-12-13T12:52:52+05:30", "level": "info", "msg": "[A5] task T12 -> COMPLETED: Direction-wise & size-wise counting (13_vehicle_counting.py) (156 crossings: A=32, B=124)", "source": "agent A5"}
+{"t": "2026-12-13T12:52:52+05:30", "level": "info", "msg": "[A5] task T13 -> COMPLETED: Traffic analytics (13b_traffic_analytics.py) (analytics by direction/group; 0 queue events)", "source": "agent A5"}
+{"t": "2026-12-13T12:53:17+05:30", "level": "info", "msg": "Started 14_tailgating_analysis.py: Headway & tailgating analysis (preliminary)", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:17+05:30", "level": "info", "msg": "Scope: motor_vehicle only; gate zone: unavailable (no gate zone in road_model or site config) -> gate-zone exclusion inactive; queue intervals for 0 tracks; slow < 2.0 m/s = queued; {'A': 'Direction A (entry/exit mapping unconfirmed)', 'B': 'Direction B (entry/exit mapping unconfirmed)'}", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:17+05:30", "level": "info", "msg": "Loaded 9205 track states, 193 tracks; road axis [0.352, -0.936], 2 lanes", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:17+05:30", "level": "info", "msg": "Directional confirmed tracks by group: {'motor_vehicle': 122, 'unknown': 26, 'non_motorized': 17}; 122 motor vehicles analysed for headway", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:18+05:30", "level": "info", "msg": "122 vehicles in road coordinates, 4552 grid states, 1142 pair samples, 0 lane changes", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:22+05:30", "level": "info", "msg": "Tailgating (preliminary): 138 pairs (81 simultaneous, 115 sequential), 21 sustained events, 0 crossing-only candidates", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:22+05:30", "level": "info", "msg": "Completed 14_tailgating_analysis.py in 4.5 s", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:40+05:30", "level": "info", "msg": "Started 14_tailgating_analysis.py: Headway & tailgating analysis (preliminary)", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:40+05:30", "level": "info", "msg": "Scope: motor_vehicle only; gate zone: unavailable (no gate zone in road_model or site config) -> gate-zone exclusion inactive; queue intervals for 0 tracks; slow < 2.0 m/s = queued; {'A': 'Direction A (entry/exit mapping unconfirmed)', 'B': 'Direction B (entry/exit mapping unconfirmed)'}", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:40+05:30", "level": "info", "msg": "Loaded 9205 track states, 193 tracks; road axis [0.352, -0.936], 2 lanes", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:40+05:30", "level": "info", "msg": "Directional confirmed tracks by group: {'motor_vehicle': 122, 'unknown': 26, 'non_motorized': 17}; 122 motor vehicles analysed for headway", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:41+05:30", "level": "info", "msg": "122 vehicles in road coordinates, 4552 grid states, 1142 pair samples, 0 lane changes", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:44+05:30", "level": "info", "msg": "Tailgating (preliminary): 138 pairs (81 simultaneous, 115 sequential), 21 sustained events, 0 crossing-only candidates", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:53:44+05:30", "level": "info", "msg": "Completed 14_tailgating_analysis.py in 4.5 s", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:55:27+05:30", "level": "info", "msg": "Started 14_tailgating_analysis.py: Headway & tailgating analysis (preliminary)", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:55:27+05:30", "level": "info", "msg": "Scope: motor_vehicle only; gate zone: unavailable (no gate zone in road_model or site config) -> gate-zone exclusion inactive; queue intervals for 0 tracks; slow < 2.0 m/s = queued; {'A': 'Direction A (entry/exit mapping unconfirmed)', 'B': 'Direction B (entry/exit mapping unconfirmed)'}", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:55:27+05:30", "level": "info", "msg": "Loaded 9205 track states, 193 tracks; road axis [0.352, -0.936], 2 lanes", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:55:27+05:30", "level": "info", "msg": "Directional confirmed tracks by group: {'motor_vehicle': 122, 'unknown': 26, 'non_motorized': 17}; 122 motor vehicles analysed for headway", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:55:28+05:30", "level": "info", "msg": "122 vehicles in road coordinates, 4552 grid states, 928 pair samples, 0 lane changes", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:55:31+05:30", "level": "info", "msg": "Tailgating (preliminary): 134 pairs (70 simultaneous, 112 sequential), 14 sustained events, 2 crossing-only candidates", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:55:31+05:30", "level": "info", "msg": "Completed 14_tailgating_analysis.py in 4.1 s", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T12:56:27+05:30", "level": "info", "msg": "[A6] task T14 -> COMPLETED: Headway & tailgating analysis (14_tailgating_analysis.py) (PRELIMINARY: 122 motor vehicles, 134 following pairs, 14 sustained events (dir B), 2 candidates; entry/exit unconfirmed)", "source": "agent A6"}
+{"t": "2026-12-13T12:57:36+05:30", "level": "info", "msg": "Started 16_validate.py: Validation & QC of the whole pipeline + manual count verification", "source": "16_validate.py"}
+{"t": "2026-12-13T12:57:37+05:30", "level": "info", "msg": "Completed 16_validate.py in 1.1 s", "source": "16_validate.py"}
+{"t": "2026-12-13T12:57:42+05:30", "level": "info", "msg": "[A7] task T15 -> COMPLETED: Validation & manual count verification (16_validate.py) (14/14 QC checks pass; manual 61 vs auto 51 crossings (51 matched, 0 extra) over 4x30 s)", "source": "agent A7"}
+{"t": "2026-12-13T12:58:12+05:30", "level": "info", "msg": "Started 15_generate_report.py: Assembling the final technical report from pipeline outputs", "source": "15_generate_report.py"}
+{"t": "2026-12-13T12:58:13+05:30", "level": "info", "msg": "Completed 15_generate_report.py in 0.7 s", "source": "15_generate_report.py"}
+{"t": "2026-12-13T12:58:35+05:30", "level": "info", "msg": "Started 15_generate_report.py: Assembling the final technical report from pipeline outputs", "source": "15_generate_report.py"}
+{"t": "2026-12-13T12:58:36+05:30", "level": "info", "msg": "Completed 15_generate_report.py in 0.5 s", "source": "15_generate_report.py"}
+{"t": "2026-12-13T12:59:53+05:30", "level": "info", "msg": "Started 15_generate_report.py: Assembling the final technical report from pipeline outputs", "source": "15_generate_report.py"}
+{"t": "2026-12-13T12:59:54+05:30", "level": "info", "msg": "Completed 15_generate_report.py in 0.6 s", "source": "15_generate_report.py"}
+{"t": "2026-12-13T12:59:57+05:30", "level": "info", "msg": "[A7] task T16 -> COMPLETED: Final technical report (15_generate_report.py) (final report assembled from outputs (site, groups, entry/exit status, queues, tailgating, validation, agent reports))", "source": "agent A7"}
+{"t": "2026-12-13T13:00:18+05:30", "level": "info", "msg": "[ORCH] All agents done; starting full forced re-run (run_pipeline.py --force)", "source": "agent ORCH"}
+{"t": "2026-12-13T13:00:18+05:30", "level": "info", "msg": "Started 01_inspect_data.py: Streaming pcap scan: file integrity, flows, packet statistics", "source": "01_inspect_data.py"}
+{"t": "2026-12-13T13:00:24+05:30", "level": "info", "msg": "Completed 01_inspect_data.py in 6.0 s", "source": "01_inspect_data.py"}
+{"t": "2026-12-13T13:00:24+05:30", "level": "info", "msg": "Started 02_decompress.py: Detect compression; decompress if needed (original untouched)", "source": "02_decompress.py"}
+{"t": "2026-12-13T13:00:24+05:30", "level": "info", "msg": "Completed 02_decompress.py in 0.0 s", "source": "02_decompress.py"}
+{"t": "2026-12-13T13:00:25+05:30", "level": "info", "msg": "Started 03_identify_sensor.py: Sensor identification from packet signatures; pixel-grid characterisation", "source": "03_identify_sensor.py"}
+{"t": "2026-12-13T13:00:27+05:30", "level": "info", "msg": "Identified sensor: RoboSense E1R solid-state flash LiDAR (E1 family; rs_driver decoder 'RSE1') (confidence high)", "source": "03_identify_sensor.py"}
+{"t": "2026-12-13T13:00:27+05:30", "level": "info", "msg": "Completed 03_identify_sensor.py in 2.1 s", "source": "03_identify_sensor.py"}
+{"t": "2026-12-13T13:00:30+05:30", "level": "info", "msg": "Started 04_decode_packets.py: Decoding RoboSense E1R MSOP packets into timestamped frames", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T13:00:30+05:30", "level": "info", "msg": "Decoded first MSOP packet: seq=280, sensor_ts=946424.093579, return_mode=4, lidar_type=98, temp=53 C", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T13:00:32+05:30", "level": "info", "msg": "Generated first validated point-cloud frame (23514 pts) and Open3D render", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T13:00:33+05:30", "level": "info", "msg": "Full decode started: 863,961 MSOP packets -> 3001 frames", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T13:00:33+05:30", "level": "info", "msg": "Full decode: first 20,000 packets written to frame store", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T13:00:59+05:30", "level": "info", "msg": "Decoded 3001 frames (2999 usable, 2977 complete); 70,534,063 valid points", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T13:00:59+05:30", "level": "info", "msg": "Completed 04_decode_packets.py in 28.7 s", "source": "04_decode_packets.py"}
+{"t": "2026-12-13T13:01:02+05:30", "level": "info", "msg": "Started 04a_decoder_debug.py: Decoder debug record: timestamp model over all frames; independent re-decode of frame 1500", "source": "04a_decoder_debug.py"}
+{"t": "2026-12-13T13:01:05+05:30", "level": "info", "msg": "Decoder debug record saved; timestamp model holds in 2977/2977 frames; frame 1500 matches independent pcap decode", "source": "04a_decoder_debug.py"}
+{"t": "2026-12-13T13:01:05+05:30", "level": "info", "msg": "Completed 04a_decoder_debug.py in 3.3 s", "source": "04a_decoder_debug.py"}
+{"t": "2026-12-13T13:01:08+05:30", "level": "info", "msg": "Started 08_ground_segmentation.py: Ground-plane calibration + ground segmentation", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T13:01:09+05:30", "level": "info", "msg": "Background model: 300 frames, 23611 pixels with stable returns", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T13:01:12+05:30", "level": "info", "msg": "Ground calibration written: h=2.633 m pitch=20.62 roll=1.04 rmse=3.5 cm", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T13:01:12+05:30", "level": "info", "msg": "Ground height grid saved (819 observed 0.5 m cells, z -0.09..0.11 m wrt plane); single plane adequate=True (max bin bias 4.4 cm)", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T13:01:22+05:30", "level": "info", "msg": "Completed 08_ground_segmentation.py in 13.8 s", "source": "08_ground_segmentation.py"}
+{"t": "2026-12-13T13:01:26+05:30", "level": "info", "msg": "Started 05_generate_frames.py: Exporting frames to PCD/PLY/KITTI-bin (level frame)", "source": "05_generate_frames.py"}
+{"t": "2026-12-13T13:01:26+05:30", "level": "info", "msg": "Export: 22 representative + 300 window frames (t=172.7-202.7 s, max vehicle-like clusters in any 30 s window (462)) -> 320 unique frames", "source": "05_generate_frames.py"}
+{"t": "2026-12-13T13:01:27+05:30", "level": "info", "msg": "Completed 05_generate_frames.py in 1.1 s", "source": "05_generate_frames.py"}
+{"t": "2026-12-13T13:01:30+05:30", "level": "info", "msg": "Started 06_analyze_frames.py: Data-quality analysis + representative frame selection", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T13:01:31+05:30", "level": "info", "msg": "Background model from 300 frames saved (23611 stable pixels)", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T13:01:39+05:30", "level": "info", "msg": "Preliminary road axis -69.5 deg from +x (level frame), 2567 motion vectors", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T13:01:52+05:30", "level": "info", "msg": "Completed 06_analyze_frames.py in 21.9 s", "source": "06_analyze_frames.py"}
+{"t": "2026-12-13T13:01:55+05:30", "level": "info", "msg": "Started 07_preprocess.py: Point-cloud preprocessing (all usable frames)", "source": "07_preprocess.py"}
+{"t": "2026-12-13T13:02:01+05:30", "level": "info", "msg": "Completed 07_preprocess.py in 5.3 s", "source": "07_preprocess.py"}
+{"t": "2026-12-13T13:02:04+05:30", "level": "info", "msg": "Started 09_detect_objects.py: Classical 3D object detection (background subtraction)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T13:02:04+05:30", "level": "info", "msg": "Ground calibration: h=2.633 m pitch=20.62 deg (08_ground_segmentation.py)", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T13:02:04+05:30", "level": "info", "msg": "Loaded cached per-pixel background model", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T13:02:05+05:30", "level": "info", "msg": "Detection done: 8894 detections in 2999 frames", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T13:02:05+05:30", "level": "info", "msg": "Rendering visualisations for frames [737, 1460, 1526, 1915, 2575, 2810]", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T13:02:13+05:30", "level": "info", "msg": "Completed 09_detect_objects.py in 8.4 s", "source": "09_detect_objects.py"}
+{"t": "2026-12-13T13:02:15+05:30", "level": "info", "msg": "Started 10_track_objects.py: Multi-object tracking (CV Kalman + Hungarian, level frame)", "source": "10_track_objects.py"}
+{"t": "2026-12-13T13:02:15+05:30", "level": "info", "msg": "Loaded 8894 detections (2842 frames) from detections.csv", "source": "10_track_objects.py"}
+{"t": "2026-12-13T13:02:22+05:30", "level": "info", "msg": "Tracking done in 7.2 s: 193 tracks, 180 confirmed", "source": "10_track_objects.py"}
+{"t": "2026-12-13T13:02:22+05:30", "level": "info", "msg": "99.8 % of detections are assigned to confirmed tracks", "source": "10_track_objects.py"}
+{"t": "2026-12-13T13:02:26+05:30", "level": "info", "msg": "Completed 10_track_objects.py in 11.4 s", "source": "10_track_objects.py"}
+{"t": "2026-12-13T13:02:27+05:30", "level": "info", "msg": "Started 11_direction_classification.py: Deriving road axis/lanes and classifying track directions", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T13:02:30+05:30", "level": "info", "msg": "Road axis heading -69.4 deg (R=0.99, 160 tracks); 2 lanes; counting line s0=-6.5 m", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T13:02:31+05:30", "level": "info", "msg": "Gate zone: unavailable; entry/exit mapping unconfirmed", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T13:02:32+05:30", "level": "info", "msg": "Completed 11_direction_classification.py in 4.6 s", "source": "11_direction_classification.py"}
+{"t": "2026-12-13T13:02:33+05:30", "level": "info", "msg": "Started 12_vehicle_classification.py: Heuristic vehicle size classification from track dims", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T13:02:35+05:30", "level": "info", "msg": "Final group agrees with tracker group_hint for 66% of tracks", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T13:02:35+05:30", "level": "info", "msg": "Completed 12_vehicle_classification.py in 1.6 s", "source": "12_vehicle_classification.py"}
+{"t": "2026-12-13T13:02:36+05:30", "level": "info", "msg": "Started 13_vehicle_counting.py: Counting vehicles crossing the counting line by direction/category", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T13:02:37+05:30", "level": "info", "msg": "Counted 156 vehicles: A=32, B=124", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T13:02:37+05:30", "level": "info", "msg": "Completed 13_vehicle_counting.py in 0.7 s", "source": "13_vehicle_counting.py"}
+{"t": "2026-12-13T13:02:38+05:30", "level": "info", "msg": "Started 13b_traffic_analytics.py: Traffic analytics by direction and road-user group", "source": "13b_traffic_analytics.py"}
+{"t": "2026-12-13T13:02:46+05:30", "level": "info", "msg": "Completed 13b_traffic_analytics.py in 7.6 s", "source": "13b_traffic_analytics.py"}
+{"t": "2026-12-13T13:02:47+05:30", "level": "info", "msg": "Started 14_tailgating_analysis.py: Headway & tailgating analysis (preliminary)", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T13:02:47+05:30", "level": "info", "msg": "Scope: motor_vehicle only; gate zone: unavailable (no gate zone in road_model or site config) -> gate-zone exclusion inactive; queue intervals for 0 tracks; slow < 2.0 m/s = queued; {'A': 'Direction A (entry/exit mapping unconfirmed)', 'B': 'Direction B (entry/exit mapping unconfirmed)'}", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T13:02:47+05:30", "level": "info", "msg": "Loaded 9205 track states, 193 tracks; road axis [0.352, -0.936], 2 lanes", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T13:02:47+05:30", "level": "info", "msg": "Directional confirmed tracks by group: {'motor_vehicle': 122, 'unknown': 26, 'non_motorized': 17}; 122 motor vehicles analysed for headway", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T13:02:48+05:30", "level": "info", "msg": "122 vehicles in road coordinates, 4552 grid states, 928 pair samples, 0 lane changes", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T13:02:51+05:30", "level": "info", "msg": "Tailgating (preliminary): 134 pairs (70 simultaneous, 112 sequential), 14 sustained events, 2 crossing-only candidates", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T13:02:51+05:30", "level": "info", "msg": "Completed 14_tailgating_analysis.py in 4.0 s", "source": "14_tailgating_analysis.py"}
+{"t": "2026-12-13T13:02:53+05:30", "level": "info", "msg": "Started 16_validate.py: Validation & QC of the whole pipeline + manual count verification", "source": "16_validate.py"}
+{"t": "2026-12-13T13:02:54+05:30", "level": "info", "msg": "Completed 16_validate.py in 1.2 s", "source": "16_validate.py"}
+{"t": "2026-12-13T13:02:55+05:30", "level": "info", "msg": "Started 15_generate_report.py: Assembling the final technical report from pipeline outputs", "source": "15_generate_report.py"}
+{"t": "2026-12-13T13:02:55+05:30", "level": "info", "msg": "Completed 15_generate_report.py in 0.6 s", "source": "15_generate_report.py"}
+{"t": "2026-12-13T13:03:33+05:30", "level": "info", "msg": "[ORCH] task T18 -> COMPLETED: End-to-end pipeline runner + README/requirements + final integration run (Full forced re-run: 18/18 stages OK, 16/16 phases COMPLETED, 99 tests pass, results reproduced)", "source": "agent ORCH"}

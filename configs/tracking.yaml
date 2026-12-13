@@ -1,0 +1,100 @@
+# Phase 9 — multi-object tracking (scripts/10_track_objects.py, lidartg/track.py; owner A4)
+# All quantities in the LEVEL frame (metres, seconds, sensor clock).
+
+input:
+  detections: outputs/detections/detections.csv
+  min_points: 0            # drop detections with fewer points before tracking (0 = keep all)
+  min_score: 0.0           # drop detections below this score
+  exclude_classes: []      # e.g. ["noise"]; cls values as written by the detector
+  # time used for coasting predictions in frames where a track has no detection:
+  # frame header sensor_ts + mid-readout offset (readout spans 95.7 ms)
+  frame_mid_offset_s: 0.048
+
+kalman:
+  # constant-velocity model on the reference point, state [x, y, vx, vy]
+  sigma_accel: 3.0         # white-noise acceleration std (m/s^2)
+  sigma_meas: 0.35         # measurement std of the reference point (m), isotropic part
+  sigma_meas_trunc: 0.8    # measurement std used when the detection is flagged truncated
+  sigma_v0: 15.0           # initial velocity std of a new track (m/s); velocity unknown at birth
+  z_alpha: 0.3             # EMA factor for box-centre height z
+
+reference_point:
+  # "centre": raw box centre.  "size_compensated": shift the observed centre away from the
+  # sensor along the box long/short axes by half the deficit (track size p90 - observed size),
+  # i.e. anchor on the visible (near-sensor) faces, which removes most of the visible-side bias.
+  mode: size_compensated
+  min_hits_for_size: 3     # use compensation only once the track has this many size samples
+  max_shift_m: 2.5         # clip the per-axis compensation
+  sensor_xy: [0.0, 0.0]    # sensor position in the level frame (origin is below the sensor)
+
+association:
+  max_speed_mps: 40.0      # hard Euclidean gate = gate_base_m + max_speed * dt (+ coasting growth)
+  gate_base_m: 1.5
+  maha_gate: 13.8          # chi2(2 dof) 99.9 % gate on the Mahalanobis distance squared
+  size_weight: 0.5         # weight of the size-dissimilarity term (height + width, lower-bound aware)
+  size_scale_m: 0.6        # size differences are divided by this
+  tentative_size_gate_m: 1.6  # tentative tracks: reject pairs with |dh|+|dw| above this (m)
+  min_dt_s: 0.005
+
+management:
+  confirm_hits: 3          # N hits ...
+  confirm_window: 5        # ... within the last M frames => confirmed
+  max_coast_frames: 12     # confirmed tracks coast up to K frames (1.2 s) through occlusion, then die
+                           # (8 -> 12 cut heuristic fragment pairs 11 -> 7 on the real data; ~1 s occlusion gaps seen)
+  tentative_max_misses: 1  # tentative tracks die after this many consecutive misses (2 let one 1-hit
+                           # track jump 9 m in 0.3 s on the real data -> spurious 24 m/s pedestrian track)
+  # stop-and-go / queued vehicles near the gate: a confirmed track whose filtered speed is below
+  # stationary_speed_mps keeps coasting (at rest) for up to this many frames (3 s)
+  max_coast_frames_stationary: 30
+  stationary_speed_mps: 0.5
+  trim_trailing_coast: true  # drop the coasted rows after the last hit when a track terminates
+
+# Class-aware gating / process noise, keyed by the track's dominant SIZE-ONLY class (A3 `cls`;
+# needs class_gate.min_votes hits with >= min_share of the votes, otherwise the defaults above apply).
+# Speed caps stay loose for small classes because size-only classes are unreliable: a fast
+# "pedestrian" may be a motorcycle rider, a slow "two_wheeler" a bicycle (Gate 5 mixed traffic).
+class_params:
+  pedestrian:              # slow but turns sharply: keep sigma_accel high relative to its speed
+    sigma_accel: 3.0
+    max_speed_mps: 12.0
+    gate_base_m: 1.0
+  two_wheeler:             # agile, weaves between vehicles
+    sigma_accel: 3.5
+    max_speed_mps: 30.0
+    gate_base_m: 1.2
+  car:
+    sigma_accel: 3.0
+    max_speed_mps: 40.0
+  large_vehicle:
+    sigma_accel: 2.0
+    max_speed_mps: 30.0
+  unknown: {}
+
+class_gate:
+  # a clearly-pedestrian track never takes a non-truncated car/large_vehicle detection and vice versa,
+  # so a pedestrian walking beside a vehicle is not merged into the vehicle's track
+  min_votes: 3
+  min_share: 0.6
+  incompatible: [[pedestrian, car], [pedestrian, large_vehicle]]
+
+group_hint:
+  # tracks_summary.group_hint from per-frame size-only class votes: motor_vehicle if >= min_share of the
+  # votes are car/large_vehicle/two_wheeler, non_motorized if >= min_share pedestrian, else unknown.
+  # A5 assigns the final group using speed/behaviour.
+  min_share: 0.6
+
+output:
+  checkpoint_every: 500    # frames; checkpoints in outputs/tracking/checkpoints/
+  max_plausible_speed: 45.0  # check threshold for confirmed tracks (m/s)
+
+viz:
+  render_frames: 3
+  bev_xlim: [-2, 25]       # level-frame x range of BEV plots (detections span x 0.5-22 m)
+  bev_ylim: [-37, 14]
+
+stability:
+  # heuristic ID-switch / fragmentation analysis
+  occupancy_cell_m: 1.0    # grid of all detection centres = observed region
+  interior_margin_m: 4.0   # start/end farther than this from the region boundary = "mid-FOV"
+  frag_max_gap_s: 1.5      # track A ends, track B starts within this time ...
+  frag_max_dist_m: 4.0     # ... within this distance of A's extrapolated position => fragment pair

@@ -1,0 +1,2 @@
+lead_id,follow_id,direction,lane,t_first,duration_s,min_gap_m,median_gap_m,median_time_gap_s,median_follow_speed_mps,traffic_state,configuration
+69,74,B,B1,946555.0000,1.3000,3.4510,6.0735,1.0321,5.8847,queued,in_line

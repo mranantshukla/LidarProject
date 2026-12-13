@@ -1,0 +1,30 @@
+{
+  "categories_moving_tracks": {
+    "Two-wheeler": 108,
+    "Car": 8,
+    "SUV/MUV": 0,
+    "LCV": 0,
+    "Bus": 0,
+    "Truck": 1,
+    "Other-motor": 5,
+    "Bicycle": 7,
+    "Pedestrian": 10,
+    "Uncertain": 26
+  },
+  "groups_moving_tracks": {
+    "motor_vehicle": 122,
+    "non_motorized": 17,
+    "unknown": 26
+  },
+  "categories_all_confirmed": {
+    "Two-wheeler": 112,
+    "Uncertain": 32,
+    "Pedestrian": 12,
+    "Car": 9,
+    "Bicycle": 9,
+    "Other-motor": 5,
+    "Truck": 1
+  },
+  "n_tracks": 180,
+  "heuristic": true
+}

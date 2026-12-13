@@ -1,0 +1,618 @@
+{
+  "counted_by": "agent A7 (Claude), single annotator, visual reading of rendered images",
+  "date": "2026-12-13T12:54:45+05:30",
+  "counting_line_s_used": -6.5,
+  "road_model_axis_used": [
+    0.3519183475857769,
+    -0.9360307028257654
+  ],
+  "road_model_origin_used": [
+    6.584472551361682,
+    -5.1099465480171995
+  ],
+  "lanes_used": [
+    {
+      "id": "B1",
+      "direction": "B",
+      "d_min": -4.132590557043546,
+      "d_max": 0.6966205896070565,
+      "d_center": -1.1937750828372977,
+      "d_sd": 0.8780464581749011,
+      "n_tracks": 124
+    },
+    {
+      "id": "A1",
+      "direction": "A",
+      "d_min": 1.3466361273529017,
+      "d_max": 5.1791932859790615,
+      "d_center": 3.175923301524156,
+      "d_sd": 0.7757987030492487,
+      "n_tracks": 36
+    }
+  ],
+  "method": "For 4 fixed 30-s intervals (chosen in configs/report_viz.yaml before any automated counts existed) I rendered time-space diagrams (time vs position s along the data-derived road axis) of MOVING points only (per-pixel temporal-median background subtraction, z 0.3-5 m), one figure per direction lane band, with the counting line s0; no automated detections, tracks or boxes are drawn. Each road user appears as a streak; I read the time at which each streak's centre crosses s0 (precision ~0.2 s). Ambiguous cases (pairs travelling together, objects at window boundaries, possible split objects) were checked on zoomed BEV contact sheets (0.2-0.4 s steps, views/manual/zoom_*.png). Group (motor_vehicle / non_motorized / unknown) is my impression from streak slope and size: speed >= 5 m/s or car-sized body -> motor_vehicle; < 3 m/s and small -> non_motorized (pedestrian/bicycle); 3-5 m/s -> unknown (bicycle vs two-wheeler indistinguishable). Speeds are read from the streak slope (+-1 m/s).",
+  "blindness_note": "Counts were read without opening crossing_events.csv or any per-event automated output. A first reading at an earlier counting line (s0=-3.0, superseded when A5 moved the line to -6.5) was redone at the current line. I had seen the aggregate cumulative-crossings plot (views/06_counting.png, whole capture), not per-interval event times.",
+  "limitations": "single annotator; point-cloud images only (no video); group labels are judgments from speed/size; near-simultaneous side-by-side objects could also be one vehicle split by occlusion (flagged); boundary crossings flagged",
+  "intervals": [
+    {
+      "id": "I1",
+      "t_start_s": 20.0,
+      "t_end_s": 50.0,
+      "crossings": [
+        {
+          "t_s": 23.6,
+          "direction": "A",
+          "group": "unknown",
+          "speed_mps_est": 3.9,
+          "certain": true
+        },
+        {
+          "t_s": 48.75,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 8.0,
+          "certain": true
+        },
+        {
+          "t_s": 21.45,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 8.5,
+          "certain": true
+        },
+        {
+          "t_s": 23.6,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.6,
+          "certain": true
+        },
+        {
+          "t_s": 26.35,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.6,
+          "certain": true
+        },
+        {
+          "t_s": 36.6,
+          "direction": "B",
+          "group": "non_motorized",
+          "speed_mps_est": 2.5,
+          "certain": true,
+          "note": "slow small object (~9 km/h) near lane edge d~-2.5..-3: bicycle likely"
+        },
+        {
+          "t_s": 37.65,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.8,
+          "certain": true
+        },
+        {
+          "t_s": 40.8,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.0,
+          "certain": true,
+          "note": "speed borderline 5 m/s"
+        },
+        {
+          "t_s": 41.55,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.5,
+          "certain": true
+        },
+        {
+          "t_s": 42.4,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.6,
+          "certain": true
+        },
+        {
+          "t_s": 43.45,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.7,
+          "certain": true
+        },
+        {
+          "t_s": 44.5,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.1,
+          "certain": true
+        },
+        {
+          "t_s": 46.25,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 8.7,
+          "certain": true
+        },
+        {
+          "t_s": 46.75,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 7.4,
+          "certain": false,
+          "note": "second of two small objects travelling ~3 m apart, laterally offset ~1.2 m (zoom_45.4_47.0): counted as a separate two-wheeler"
+        },
+        {
+          "t_s": 49.4,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.7,
+          "certain": true
+        }
+      ],
+      "excluded": [
+        "A: object at s>9 at t=20 s had crossed before the window",
+        "B: object crossing at ~50.2 s (after window end)"
+      ],
+      "manual_counts": {
+        "A": 2,
+        "B": 13
+      },
+      "manual_counts_by_group": {
+        "A": {
+          "motor_vehicle": 1,
+          "non_motorized": 0,
+          "unknown": 1
+        },
+        "B": {
+          "motor_vehicle": 12,
+          "non_motorized": 1,
+          "unknown": 0
+        }
+      },
+      "n_uncertain": 1,
+      "images": [
+        "outputs/visualizations/views/manual/I1_timespace_A.png",
+        "outputs/visualizations/views/manual/I1_timespace_B.png",
+        "outputs/visualizations/views/manual/I1_sheet.png"
+      ]
+    },
+    {
+      "id": "I2",
+      "t_start_s": 95.0,
+      "t_end_s": 125.0,
+      "crossings": [
+        {
+          "t_s": 95.7,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.6,
+          "certain": true
+        },
+        {
+          "t_s": 106.8,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 7.2,
+          "certain": true
+        },
+        {
+          "t_s": 97.3,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 8.2,
+          "certain": true
+        },
+        {
+          "t_s": 97.5,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.8,
+          "certain": true,
+          "note": "two objects side by side (zoom_96.2_97.6), both counted"
+        },
+        {
+          "t_s": 108.55,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.7,
+          "certain": true
+        },
+        {
+          "t_s": 114.85,
+          "direction": "B",
+          "group": "non_motorized",
+          "speed_mps_est": 1.3,
+          "certain": true,
+          "note": "very slow (~1.3 m/s) small object at d~-3.5 (lane edge): pedestrian likely"
+        },
+        {
+          "t_s": 118.55,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 8.2,
+          "certain": true
+        },
+        {
+          "t_s": 121.0,
+          "direction": "B",
+          "group": "unknown",
+          "speed_mps_est": 3.4,
+          "certain": true
+        },
+        {
+          "t_s": 122.9,
+          "direction": "B",
+          "group": "unknown",
+          "speed_mps_est": 4.2,
+          "certain": true
+        },
+        {
+          "t_s": 124.95,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.2,
+          "certain": false,
+          "note": "crosses the line within ~0.05 s of the window end"
+        }
+      ],
+      "excluded": [
+        "A: one object crossed before 95 s"
+      ],
+      "manual_counts": {
+        "A": 2,
+        "B": 8
+      },
+      "manual_counts_by_group": {
+        "A": {
+          "motor_vehicle": 2,
+          "non_motorized": 0,
+          "unknown": 0
+        },
+        "B": {
+          "motor_vehicle": 5,
+          "non_motorized": 1,
+          "unknown": 2
+        }
+      },
+      "n_uncertain": 1,
+      "images": [
+        "outputs/visualizations/views/manual/I2_timespace_A.png",
+        "outputs/visualizations/views/manual/I2_timespace_B.png",
+        "outputs/visualizations/views/manual/I2_sheet.png"
+      ]
+    },
+    {
+      "id": "I3",
+      "t_start_s": 170.0,
+      "t_end_s": 200.0,
+      "crossings": [
+        {
+          "t_s": 178.15,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 7.0,
+          "certain": true
+        },
+        {
+          "t_s": 183.85,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.4,
+          "certain": true
+        },
+        {
+          "t_s": 189.05,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": null,
+          "certain": true,
+          "note": "large object (4-5 m long streak): car"
+        },
+        {
+          "t_s": 190.2,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.0,
+          "certain": true
+        },
+        {
+          "t_s": 190.8,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.0,
+          "certain": true,
+          "note": "two objects side by side in the A lane right behind the car (zoom_I3_A_189_192)"
+        },
+        {
+          "t_s": 170.05,
+          "direction": "B",
+          "group": "non_motorized",
+          "speed_mps_est": 2.2,
+          "certain": false,
+          "note": "slow object already at the line at window start; crossing time ambiguous (boundary)"
+        },
+        {
+          "t_s": 170.4,
+          "direction": "B",
+          "group": "non_motorized",
+          "speed_mps_est": 1.4,
+          "certain": true,
+          "note": "pedestrian likely (1.4 m/s, d~-3.5)"
+        },
+        {
+          "t_s": 174.7,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.0,
+          "certain": true
+        },
+        {
+          "t_s": 175.0,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.0,
+          "certain": true,
+          "note": "pair travelling together (zoom_173.8_178.0)"
+        },
+        {
+          "t_s": 176.1,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.4,
+          "certain": true
+        },
+        {
+          "t_s": 178.0,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.4,
+          "certain": true
+        },
+        {
+          "t_s": 178.3,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.4,
+          "certain": true,
+          "note": "pair travelling together"
+        },
+        {
+          "t_s": 183.1,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.8,
+          "certain": true
+        },
+        {
+          "t_s": 185.4,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": null,
+          "certain": true,
+          "note": "large object (~4 m streak): car"
+        },
+        {
+          "t_s": 186.45,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.4,
+          "certain": true
+        },
+        {
+          "t_s": 187.0,
+          "direction": "B",
+          "group": "unknown",
+          "speed_mps_est": 4.7,
+          "certain": true
+        },
+        {
+          "t_s": 189.0,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 7.0,
+          "certain": true
+        },
+        {
+          "t_s": 190.2,
+          "direction": "B",
+          "group": "unknown",
+          "speed_mps_est": 4.8,
+          "certain": true
+        },
+        {
+          "t_s": 191.6,
+          "direction": "B",
+          "group": "unknown",
+          "speed_mps_est": 3.5,
+          "certain": true,
+          "note": "first visible at s~0 (occluded before)"
+        },
+        {
+          "t_s": 194.45,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 7.4,
+          "certain": true
+        },
+        {
+          "t_s": 196.6,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 7.0,
+          "certain": true
+        },
+        {
+          "t_s": 197.15,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 7.8,
+          "certain": true
+        }
+      ],
+      "excluded": [
+        "B: two slow objects already past the line at 170 s except as listed",
+        "B: object crossing ~200.1 s (after window end)"
+      ],
+      "manual_counts": {
+        "A": 5,
+        "B": 17
+      },
+      "manual_counts_by_group": {
+        "A": {
+          "motor_vehicle": 5,
+          "non_motorized": 0,
+          "unknown": 0
+        },
+        "B": {
+          "motor_vehicle": 12,
+          "non_motorized": 2,
+          "unknown": 3
+        }
+      },
+      "n_uncertain": 1,
+      "images": [
+        "outputs/visualizations/views/manual/I3_timespace_A.png",
+        "outputs/visualizations/views/manual/I3_timespace_B.png",
+        "outputs/visualizations/views/manual/I3_sheet.png"
+      ]
+    },
+    {
+      "id": "I4",
+      "t_start_s": 245.0,
+      "t_end_s": 275.0,
+      "crossings": [
+        {
+          "t_s": 245.2,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.2,
+          "certain": true,
+          "note": "just after window start"
+        },
+        {
+          "t_s": 246.55,
+          "direction": "A",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.7,
+          "certain": true
+        },
+        {
+          "t_s": 256.95,
+          "direction": "A",
+          "group": "unknown",
+          "speed_mps_est": 4.8,
+          "certain": true
+        },
+        {
+          "t_s": 264.05,
+          "direction": "A",
+          "group": "unknown",
+          "speed_mps_est": 4.6,
+          "certain": true
+        },
+        {
+          "t_s": 246.95,
+          "direction": "B",
+          "group": "unknown",
+          "speed_mps_est": 3.0,
+          "certain": true,
+          "note": "bicycle or slow two-wheeler"
+        },
+        {
+          "t_s": 253.75,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.4,
+          "certain": true
+        },
+        {
+          "t_s": 253.85,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.4,
+          "certain": false,
+          "note": "two objects travelling together on the zoomed BEV, but at 253.7 s their moving points form one connected cluster 1.9 m x 1.9 m (808 pts; a car at 262.8 s gives ~1950 pts over 4.1 m): two side-by-side two-wheelers judged more likely than one car; uncertain"
+        },
+        {
+          "t_s": 255.95,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.5,
+          "certain": true
+        },
+        {
+          "t_s": 259.05,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 6.9,
+          "certain": true
+        },
+        {
+          "t_s": 262.8,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": null,
+          "certain": true,
+          "note": "large object (4-5 m streak): car/large vehicle"
+        },
+        {
+          "t_s": 266.45,
+          "direction": "B",
+          "group": "unknown",
+          "speed_mps_est": 4.9,
+          "certain": true
+        },
+        {
+          "t_s": 272.35,
+          "direction": "B",
+          "group": "non_motorized",
+          "speed_mps_est": 1.25,
+          "certain": true,
+          "note": "pedestrian likely (very slow, d~-2.3)"
+        },
+        {
+          "t_s": 273.75,
+          "direction": "B",
+          "group": "motor_vehicle",
+          "speed_mps_est": 5.8,
+          "certain": true
+        },
+        {
+          "t_s": 274.95,
+          "direction": "B",
+          "group": "unknown",
+          "speed_mps_est": 2.6,
+          "certain": false,
+          "note": "reaches the line at the window end (boundary)"
+        }
+      ],
+      "excluded": [
+        "A: one object and one slow far-side object (d~4.5, ~1 m/s) had crossed before 245 s",
+        "B: a small object stationary at s~-0.8, d~-3.5 from 246 s to 275 s (standing pedestrian / parked two-wheeler) never crosses",
+        "B: object at s<-8 at 245 s had already crossed"
+      ],
+      "manual_counts": {
+        "A": 4,
+        "B": 10
+      },
+      "manual_counts_by_group": {
+        "A": {
+          "motor_vehicle": 2,
+          "non_motorized": 0,
+          "unknown": 2
+        },
+        "B": {
+          "motor_vehicle": 6,
+          "non_motorized": 1,
+          "unknown": 3
+        }
+      },
+      "n_uncertain": 2,
+      "images": [
+        "outputs/visualizations/views/manual/I4_timespace_A.png",
+        "outputs/visualizations/views/manual/I4_timespace_B.png",
+        "outputs/visualizations/views/manual/I4_sheet.png"
+      ]
+    }
+  ],
+  "cluster_check_note": "Ambiguous pairs were additionally checked with a 0.5 m connected-component grouping of moving points (I3 174.7/175.0 s: two separate 1.5 m clusters; I4 253.75/253.85 s: one 1.9x1.9 m cluster -> flagged uncertain; I3 185.4 s: one 3.5 m, 2573-point cluster = car)."
+}

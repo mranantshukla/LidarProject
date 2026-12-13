@@ -1,0 +1,71 @@
+# Site-specific configuration: Gate No. 5, IIT Roorkee (mixed traffic, gate-controlled road)
+#
+# Policy: geometry (road axis, directions, lanes, zones) is DERIVED FROM THE POINT CLOUD
+# (tracks, occupancy, ground model) in the LEVEL frame (lidartg/geometry.py). The site photograph is
+# context only; image coordinates are NOT LiDAR coordinates. Parameters marked `manual` are null until
+# a person sets them after on-site / photo-assisted calibration. Modules must work with nulls and must
+# label anything that depends on an unset manual parameter as "unconfirmed".
+
+site:
+  name: "Gate No. 5, IIT Roorkee"
+  environment: mixed_traffic_gate_controlled     # cars, SUVs, motorcycles, bicycles, buses, trucks, pedestrians
+  traffic: bidirectional
+  timezone: Asia/Kolkata
+  capture: e1r_20261013_173500.pcap              # 2026-10-13 17:35:00-17:40:00 IST (pcap clock)
+  site_photo: data/raw/site_photo_gate5.png      # context only (user-annotated photo; image coords != LiDAR coords)
+  sensor_mounting:                               # measured from data (scripts 04/08), not assumed
+    source: data/processed/ground_calibration.json
+    surveyed_position: null                      # manual: e.g. GPS / distance from gate pillar, if measured
+
+# Road-user groups. Classifications must keep these groups separate in every count and analysis.
+road_user_groups:
+  motor_vehicle: [Two-wheeler, Car, SUV/MUV, LCV, Bus, Truck, Other-motor]
+  non_motorized: [Bicycle, Pedestrian]
+  unknown: [Uncertain]
+# Two-wheeler = motorcycle/scooter. Bicycle vs motorcycle and pedestrian vs stationary object are
+# separated by size + speed + track behaviour (heuristic); when evidence is weak -> Uncertain.
+class_speed_hints_mps:            # used only as soft evidence, configurable
+  pedestrian_max: 2.5
+  bicycle_max: 7.0
+  motor_min_typical: 3.0
+
+# Directions: A/B are defined from data (A = +road axis). Mapping to ENTRY/EXIT (into / out of campus)
+# cannot be determined from the point cloud alone unless the gate structure is identified in the data.
+direction_mapping:
+  entry_direction: null           # manual: "A" or "B" (which data direction enters campus); null -> unconfirmed
+  gate_side: null                 # manual: "+s" or "-s" (gate lies at the +axis or -axis end of the observed road)
+  # USER-CONFIRMED RULE (2026-12-13): moving TOWARD the gate = EXIT (leaving campus);
+  # moving AWAY from the gate = ENTRY. The photo viewpoint is inside the campus.
+  # Applying it needs the gate's side in LiDAR road coordinates (gate_side): derive it from data
+  # (gate structure across the road / where vehicles stop) or set it manually; until then the
+  # A/B -> entry/exit mapping stays "unconfirmed".
+  toward_gate_is: exit
+  evidence_note: "User: sensor is mounted near the circled lamp post left of the road on the campus side of Gate 5 (exact position not surveyed); toward gate = exit."
+
+# Zones along the road axis, in road coordinates (s = longitudinal m along road_model axis, d = lateral m).
+# "auto" -> derived by agent A5 from track coverage / ground visibility; numeric values override.
+zones:
+  observation: auto               # region where tracks are reliably observed (ground visible, not FOV edge)
+  counting_line_s: auto           # where crossings are counted
+  approach_A: auto                # upstream of counting line for direction A
+  approach_B: auto
+  gate:                           # gate zone (barrier / security check); manual unless identifiable in data
+    s_min: null
+    s_max: null
+    d_min: null
+    d_max: null
+    detect_from_data: true        # try: persistent static structure across road / where vehicles stop
+
+# Queue analysis near the gate
+queue:
+  stopped_speed_mps: 0.5          # below this a vehicle counts as stopped
+  slow_speed_mps: 2.0             # below this a vehicle counts as queued/crawling
+  max_gap_m: 8.0                  # vehicles within this bumper gap belong to the same queue
+  min_stopped_s: 2.0
+
+# Tailgating applies to MOTOR VEHICLES only, same direction and lane, moving (not queued at the gate).
+tailgating_scope:
+  road_user_group: motor_vehicle
+  exclude_in_gate_zone: true
+  exclude_when_queued: true
+  min_follower_speed_mps: 3.0

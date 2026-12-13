@@ -1,0 +1,110 @@
+{
+ "agents": {
+  "ORCH": {
+   "id": "ORCH",
+   "name": "Orchestrator (main Claude session)",
+   "role": "Planning, contracts, integration, end-to-end run, README",
+   "state": "DONE",
+   "reports": [],
+   "tasks_total": 1,
+   "tasks_completed": 1,
+   "last_seen": "2026-12-13T13:03:33+05:30",
+   "current": "End-to-end pipeline runner + README/requirements + final integration run",
+   "last_note": "Full forced re-run: 18/18 stages OK, 16/16 phases COMPLETED, 99 tests pass, results reproduced"
+  },
+  "A1": {
+   "id": "A1",
+   "name": "LiDAR Data & Decoding Engineer",
+   "role": "Packet decoding, frames, timestamps (executed by the orchestrator session)",
+   "state": "DONE",
+   "reports": [],
+   "tasks_total": 4,
+   "tasks_completed": 4,
+   "last_seen": "2026-12-13T03:40:42+05:30"
+  },
+  "A2": {
+   "id": "A2",
+   "name": "Point-Cloud Processing Engineer",
+   "role": "Exports, frame analysis, preprocessing, ground segmentation",
+   "state": "DONE",
+   "reports": [
+    "agents\\agent_reports\\A2_2026-12-13T124837_A2_completion.md"
+   ],
+   "tasks_total": 4,
+   "tasks_completed": 4,
+   "last_seen": "2026-12-13T12:47:56+05:30",
+   "current": "Point-cloud exports PCD/PLY/KITTI-BIN in batches (05_generate_frames.py)",
+   "last_note": "PCD/PLY/KITTI exports for representative frames + 30 s window"
+  },
+  "A3": {
+   "id": "A3",
+   "name": "3D Object Detection Engineer",
+   "role": "Model survey (OpenPCDet), detector, 3D boxes",
+   "state": "DONE",
+   "reports": [
+    "agents\\agent_reports\\A3_2026-12-13T035647_A3_completion.md"
+   ],
+   "tasks_total": 2,
+   "tasks_completed": 2,
+   "last_seen": "2026-12-13T03:56:47+05:30",
+   "current": "3D detection on all frames (09_detect_objects.py)",
+   "last_note": "classical detector: background subtraction + grid clustering"
+  },
+  "A4": {
+   "id": "A4",
+   "name": "Tracking Engineer",
+   "role": "Kalman + Hungarian multi-object tracking",
+   "state": "DONE",
+   "reports": [
+    "agents\\agent_reports\\A4_2026-12-13T124841_A4_completion.md"
+   ],
+   "tasks_total": 1,
+   "tasks_completed": 1,
+   "last_seen": "2026-12-13T12:48:18+05:30",
+   "current": "Multi-object tracking (10_track_objects.py)",
+   "last_note": "193 tracks, 180 confirmed (168 moving); 99.8% of dets in confirmed tracks; all checks pass; cls_votes+group_hint added (Gate 5)"
+  },
+  "A5": {
+   "id": "A5",
+   "name": "Traffic Analytics Engineer",
+   "role": "Road model, direction, size class, counting, analytics",
+   "state": "DONE",
+   "reports": [
+    "agents\\agent_reports\\A5_2026-12-13T125318_A5_completion.md"
+   ],
+   "tasks_total": 4,
+   "tasks_completed": 4,
+   "last_seen": "2026-12-13T12:52:52+05:30",
+   "current": "Traffic analytics (13b_traffic_analytics.py)",
+   "last_note": "analytics by direction/group; 0 queue events"
+  },
+  "A6": {
+   "id": "A6",
+   "name": "Tailgating Analysis Engineer",
+   "role": "Headway, gaps, relative speed, tailgating events",
+   "state": "DONE",
+   "reports": [
+    "agents\\agent_reports\\A6_2026-12-13T125627_A6_completion.md"
+   ],
+   "tasks_total": 1,
+   "tasks_completed": 1,
+   "last_seen": "2026-12-13T12:56:26+05:30",
+   "current": "Headway & tailgating analysis (14_tailgating_analysis.py)",
+   "last_note": "PRELIMINARY: 122 motor vehicles, 134 following pairs, 14 sustained events (dir B), 2 candidates; entry/exit unconfirmed"
+  },
+  "A7": {
+   "id": "A7",
+   "name": "Visualization & Reporting Engineer",
+   "role": "Viewers, validation, final technical report",
+   "state": "DONE",
+   "reports": [
+    "agents\\agent_reports\\A7_2026-12-13T125811_A7_completion.md"
+   ],
+   "tasks_total": 3,
+   "tasks_completed": 3,
+   "last_seen": "2026-12-13T12:59:57+05:30",
+   "current": "Validation & manual count verification (16_validate.py)",
+   "last_note": "final report assembled from outputs (site, groups, entry/exit status, queues, tailgating, validation, agent reports)"
+  }
+ }
+}

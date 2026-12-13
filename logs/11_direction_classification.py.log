@@ -1,0 +1,12 @@
+2026-12-13 13:02:27,943 INFO 11_direction_classification.py: log file: E:\BTPwork\lidar_tailgating\logs\11_direction_classification.py.log
+2026-12-13 13:02:27,984 INFO 11_direction_classification.py: tracks: 9205 states, 193 tracks (180 confirmed)
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: static structure spanning >= 60% of the carriageway width: none (max span 21% at s = 11.5)
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: 1 of 165 directional tracks stop (windowed speed < 0.5 m/s) at s = [-1.2]
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: traversal speed A along s: [-12,-9]=5.8, [-9,-6]=6.5, [-6,-3]=6.6, [-3,0]=6.8, [0,3]=6.9, [3,6]=6.9, [6,9]=7.2, [9,12]=7.3 m/s
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: traversal speed B along s: [-12,-9]=6.3, [-9,-6]=6.0, [-6,-3]=5.9, [-3,0]=6.1, [0,3]=6.3, [3,6]=6.6, [6,9]=7.3, [9,12]=7.7 m/s
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: no gate evidence: no static structure across the road and no consistent stopping location
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: sensor projects to s = -7.1 m, d = -4.4 m (beside the B lane); the user note 'sensor on the campus side of the gate' does not by itself fix whether the gate is at the +s or -s end, so it is not used as evidence
+2026-12-13 13:02:31,185 INFO 11_direction_classification.py: confirmed-track directions: {'B': 129, 'A': 36, 'uncertain': 13, 'stationary': 2}
+2026-12-13 13:02:31,186 INFO 11_direction_classification.py: uncertain reasons: {'displacement along axis too small': 6, 'reversal of 16.9 m': 1, 'reversal of 2.2 m': 1, 'reversal of 2.6 m': 1, 'motion not along road axis': 1, 'reversal of 22.0 m': 1, 'reversal of 30.0 m': 1, 'duration too short': 1}
+2026-12-13 13:02:32,544 INFO 11_direction_classification.py: road model: {'axis': [0.3519183475857769, -0.9360307028257654], 'origin': [6.584472551361682, -5.1099465480171995], 'counting_line_s': -6.5, 'observation_zone': {'s_min': -12.0, 's_max': 12.0, 'd_min': -4.132590557043546, 'd_max': 5.1791932859790615}}
+2026-12-13 13:02:32,544 INFO 11_direction_classification.py: labels: {'A': 'A: left -> right as seen from the sensor (toward -y), while moving away from the sensor; heading -69 deg in level XY', 'B': 'B: right -> left as seen from the sensor (toward +y), while approaching the sensor; heading +111 deg in level XY'}

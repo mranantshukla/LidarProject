@@ -1,0 +1,125 @@
+{
+  "frames": 3001,
+  "complete_frames": 2977,
+  "usable_frames": 2999,
+  "packets_missing": 327,
+  "duplicates": 0,
+  "direction_mismatch_packets": 0,
+  "toff_mismatch_packets": 0,
+  "incomplete_frames": [
+    {
+      "frame": 0,
+      "n_packets": 8
+    },
+    {
+      "frame": 3000,
+      "n_packets": 263
+    }
+  ],
+  "frames_with_missing_packets": [
+    {
+      "frame": 482,
+      "n_packets": 287
+    },
+    {
+      "frame": 516,
+      "n_packets": 287
+    },
+    {
+      "frame": 570,
+      "n_packets": 287
+    },
+    {
+      "frame": 673,
+      "n_packets": 287
+    },
+    {
+      "frame": 923,
+      "n_packets": 287
+    },
+    {
+      "frame": 941,
+      "n_packets": 287
+    },
+    {
+      "frame": 961,
+      "n_packets": 287
+    },
+    {
+      "frame": 966,
+      "n_packets": 287
+    },
+    {
+      "frame": 1138,
+      "n_packets": 287
+    },
+    {
+      "frame": 1324,
+      "n_packets": 287
+    },
+    {
+      "frame": 1466,
+      "n_packets": 287
+    },
+    {
+      "frame": 1551,
+      "n_packets": 287
+    },
+    {
+      "frame": 1679,
+      "n_packets": 287
+    },
+    {
+      "frame": 1717,
+      "n_packets": 287
+    },
+    {
+      "frame": 2181,
+      "n_packets": 287
+    },
+    {
+      "frame": 2476,
+      "n_packets": 287
+    },
+    {
+      "frame": 2591,
+      "n_packets": 287
+    },
+    {
+      "frame": 2629,
+      "n_packets": 287
+    },
+    {
+      "frame": 2650,
+      "n_packets": 287
+    },
+    {
+      "frame": 2740,
+      "n_packets": 287
+    },
+    {
+      "frame": 2892,
+      "n_packets": 287
+    },
+    {
+      "frame": 2988,
+      "n_packets": 287
+    }
+  ],
+  "valid_points_per_frame": {
+    "min": 22994,
+    "mean": 23511.690896965654,
+    "max": 23700
+  },
+  "total_valid_points": 70534063,
+  "frame_rate_hz": 10.000000002328306,
+  "storage": {
+    "frame_meta.csv": 316943,
+    "intensity_u8.npy": 82971776,
+    "pixel_dirs_raw.npy": 166016,
+    "pixel_toff_us.npy": 55424,
+    "pkt_mask.npy": 864416,
+    "pkt_ts.npy": 6914432,
+    "range_u16.npy": 165943424
+  }
+}

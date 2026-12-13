@@ -1,0 +1,569 @@
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+[01] running 01_inspect_data.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:00:18,536 INFO 01_inspect_data: log file: E:\BTPwork\lidar_tailgating\logs\01_inspect_data.log
+2026-12-13 13:00:18,538 INFO 01_inspect_data: input: E:\BTPwork\e1r_20261013_173500.pcap (1091572962 bytes)
+2026-12-13 13:00:18,544 INFO 01_inspect_data: container format by magic bytes: pcap
+2026-12-13 13:00:19,815 INFO 01_inspect_data: sha256 took 1.3 s
+2026-12-13 13:00:24,295 INFO 01_inspect_data: packet scan took 4.5 s
+2026-12-13 13:00:24,525 INFO 01_inspect_data: wrote E:\BTPwork\lidar_tailgating\outputs\reports\01_packet_stats.md
+[01] rc=0 OK (6.3 s)
+[02] running 02_decompress.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:00:24,843 INFO 02_decompress: log file: E:\BTPwork\lidar_tailgating\logs\02_decompress.log
+2026-12-13 13:00:24,845 INFO 02_decompress: Input is already an uncompressed classic pcap -> nothing to decompress.
+2026-12-13 13:00:24,846 INFO 02_decompress: {'input': 'E:\\BTPwork\\e1r_20261013_173500.pcap', 'detected_format': 'pcap', 'action': 'none; decoders read the original read-only'}
+[02] rc=0 OK (0.3 s)
+[03] running 03_identify_sensor.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:00:25,531 INFO 03_identify_sensor: log file: E:\BTPwork\lidar_tailgating\logs\03_identify_sensor.log
+2026-12-13 13:00:26,657 INFO 03_identify_sensor: direction stability: 99.9th pct deviation 0.00000 deg over 100 frames
+2026-12-13 13:00:26,659 INFO 03_identify_sensor: fixed pixel grid confirmed -> saved per-pixel direction table
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: points_per_frame: 27648
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: frames_used: 100
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: azimuth_range_deg: [-70.0645523071289, 70.8637466430664]
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: elevation_range_deg: [-44.24449920654297, 44.49576950073242]
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: valid_return_fraction: 0.8501432291666666
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: time_offset_us_range: [0.0, 2376.0]
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: approx_row_length_pixels: 192.0
+2026-12-13 13:00:27,590 INFO 03_identify_sensor: signature hits: {'Velodyne (HDL/VLP) data': 0, 'Hesai Pandar (v4.x)': 0, 'RoboSense mechanical (RS16/32/Helios/Bpearl)': 0, 'RoboSense M1/M2 (MEMS)': 0, 'RoboSense E1/E1R (flash)': 29097, 'Ouster OS (legacy lidar packet)': 0, 'Livox (SDK protocol)': 0}
+[03] rc=0 OK (2.9 s)
+[04] running 04_decode_packets.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:00:30,367 INFO 04_decode_packets: log file: E:\BTPwork\lidar_tailgating\logs\04_decode_packets.log
+2026-12-13 13:00:30,485 INFO 04_decode_packets: sample: 30 frames, 29 complete
+2026-12-13 13:00:32,977 INFO 04_decode_packets: stage A took 2.6 s
+2026-12-13 13:00:33,076 INFO 04_decode_packets: frames by seq rewind: 3001; group step 2667.0 us; start-time residual max 8.0 us
+2026-12-13 13:00:59,015 INFO 04_decode_packets: stage B took 26.0 s
+2026-12-13 13:00:59,081 INFO 04_decode_packets: {'frames': 3001, 'complete_frames': 2977, 'usable_frames': 2999, 'packets_missing': 327, 'duplicates': 0, 'direction_mismatch_packets': 0, 'toff_mismatch_packets': 0, 'incomplete_frames': [{'frame': 0, 'n_packets': 8}, {'frame': 3000, 'n_packets': 263}], 'valid_points_per_frame': {'min': 22994, 'mean': 23511.690896965654, 'max': 23700}, 'total_valid_points': 70534063, 'frame_rate_hz': 10.000000002328306, 'storage': {'frame_meta.csv': 316943, 'intensity_u8.npy': 82971776, 'pixel_dirs_raw.npy': 166016, 'pixel_toff_us.npy': 55424, 'pkt_mask.npy': 864416, 'pkt_ts.npy': 6914432, 'range_u16.npy': 165943424}}
+[04] rc=0 OK (31.8 s)
+[04a] running 04a_decoder_debug.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:01:02,279 INFO 04a_decoder_debug: log file: E:\BTPwork\lidar_tailgating\logs\04a_decoder_debug.log
+[04a] rc=0 OK (6.4 s)
+[08] running 08_ground_segmentation.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:01:08,721 INFO 08_ground_segmentation.py: log file: E:\BTPwork\lidar_tailgating\logs\08_ground_segmentation.py.log
+2026-12-13 13:01:09,328 INFO 08_ground_segmentation.py: RANSAC (background): n=[-0.3654  0.0127  0.9308] d=2.687 pitch=21.43 roll=0.73 inliers=13404/15931
+2026-12-13 13:01:09,442 INFO 08_ground_segmentation.py: Balanced plane: n=[-0.3521  0.0181  0.9358] d=2.633 pitch=20.62 roll=1.04 {'n_cells': 279, 'n_inlier_cells': 232, 'cell_inlier_frac': 0.8315412186379928, 'cell_rmse_m': 0.031104053554662888}
+2026-12-13 13:01:12,416 INFO 08_ground_segmentation.py: per-frame spread: {'bal_pitch': {'mean': 20.57038286348426, 'std': 0.09130116654785989, 'min': 20.406283467292226, 'max': 21.00353299017105}, 'bal_roll': {'mean': 1.0289290425323583, 'std': 0.035727831795215846, 'min': 0.8631537014682652, 'max': 1.086797253389054}, 'bal_height': {'mean': 2.62764802459674, 'std': 0.008585646009569839, 'min': 2.6055676974912183, 'max': 2.6593517630502803}, 'ransac_pitch': {'mean': 21.36286265626952, 'std': 0.1114276513017187, 'min': 21.185098946686637, 'max': 21.895317598461567}, 'ransac_roll': {'mean': 0.7438362258480358, 'std': 0.03234181332013641, 'min': 0.6006188116614833, 'max': 0.8073018686459474}, 'ransac_height': {'mean': 2.6836228866985747, 'std': 0.004927256258500645, 'min': 2.674214818215288, 'max': 2.7057636041315187}}
+2026-12-13 13:01:12,442 INFO 08_ground_segmentation.py: wrote E:\BTPwork\lidar_tailgating\data\processed\ground_calibration.json
+2026-12-13 13:01:12,753 INFO 08_ground_segmentation.py: plane residual max |bin median| 0.044 m -> adequate=True; grid cells 819, z range -0.135..0.201
+2026-12-13 13:01:12,772 INFO 08_ground_segmentation.py: residual sigma(r) = 0.0001 + 0.00131 r -> threshold {'base': 0.12, 'slope': 0.00525322953827374, 'max_thr': 0.35, 'below': -0.5}
+2026-12-13 13:01:18,404 INFO 08_ground_segmentation.py: segmented 2999 frames in 5.6 s
+[08] rc=0 OK (17.0 s)
+[05] running 05_generate_frames.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:01:26,025 INFO 05_generate_frames.py: log file: E:\BTPwork\lidar_tailgating\logs\05_generate_frames.py.log
+2026-12-13 13:01:26,294 INFO 05_generate_frames.py: 0 frames to export (320 already done)
+[05] rc=0 OK (4.5 s)
+[06] running 06_analyze_frames.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:01:30,518 INFO 06_analyze_frames.py: log file: E:\BTPwork\lidar_tailgating\logs\06_analyze_frames.py.log
+2026-12-13 13:01:31,345 INFO 06_analyze_frames.py: static range noise: {'static_pixels': 13255, 'range_sigma_median_m': 0.007413169369101524, 'range_sigma_p90_m': 0.044479016214609146, 'range_sigma_median_0_10m': 0.0, 'range_sigma_median_10_20m': 0.014826338738203049, 'range_sigma_median_20_40m': 0.04076889902353287, 'range_sigma_median_40_80m': 0.059305354952812195}
+2026-12-13 13:01:38,449 INFO 06_analyze_frames.py: analysed 2999 frames in 7.1 s
+2026-12-13 13:01:39,350 INFO 06_analyze_frames.py: road: {'method': 'frame-to-frame nearest-centroid displacements of vehicle-like foreground clusters (heuristic, preliminary); axis = doubled-angle mean of displacement directions', 'n_motion_vectors': 2567, 'axis_unit': [0.35093560970639637, -0.9363995930370751], 'lateral_unit': [0.9363995930370751, 0.35093560970639637], 'axis_angle_deg': -69.45544814157931, 'direction_concentration': 0.9664717571588172, 'speed_mps_median': 5.872841447829488, 'frac_moving_plus_axis': 0.2703544994156603, 'lateral_offset_plus_movers': {'median': 7.0780121206163455, 'p10': 6.191073859223878, 'p90': 7.759320694185354}, 'lateral_offset_minus_movers': {'median': 3.3377931781634183, 'p10': 2.52029962880329, 'p90': 4.067294408194096}, 'longitudinal_extent_m': [-4.2197177415879565, 14.077339577314167], 'lateral_extent_m': [1.4362833675608109, 7.89074873003391], 'moving_longitudinal_extent_m': [-4.29505784068819, 13.522073870462698], 'moving_lateral_extent_m': [2.4056190846937704, 7.517275197326258], 'note': 'lateral offset d = p . lateral_unit (level frame, origin below sensor); s = p . axis_unit'}
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[06] rc=0 OK (25.5 s)
+[07] running 07_preprocess.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:01:55,973 INFO 07_preprocess.py: log file: E:\BTPwork\lidar_tailgating\logs\07_preprocess.py.log
+[07] rc=0 OK (8.7 s)
+[09] running 09_detect_objects.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:04,699 INFO 09_detect_objects.py: log file: E:\BTPwork\lidar_tailgating\logs\09_detect_objects.py.log
+2026-12-13 13:02:04,780 INFO 09_detect_objects.py: detection loop: 2999 frames in 0.0 s
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+[Open3D WARNING] invalid color in PaintUniformColor, clipping to [0, 1]
+2026-12-13 13:02:13,078 INFO 09_detect_objects.py: report: {"frames_processed": 2999, "detections_total": 8894, "frames_with_detections": 2842, "by_class": {"two_wheeler": 4239, "pedestrian": 4022, "unknown": 383, "car": 194, "large_vehicle": 56}}
+[09] rc=0 OK (11.9 s)
+[10] running 10_track_objects.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:15,152 INFO 10_track_objects.py: log file: E:\BTPwork\lidar_tailgating\logs\10_track_objects.py.log
+2026-12-13 13:02:15,190 INFO 10_track_objects.py: detections: 8894 rows, 8894 kept after filters (0 non-finite dropped)
+2026-12-13 13:02:26,605 INFO 10_track_objects.py: report: {"tracks_total": 193, "tracks_confirmed": 180, "confirmed_moving": 168, "speed_moving_median_mps": {"median": 6.038306962298669, "p10": 2.8219652274772176, "p90": 8.102962197941295, "max": 10.825139150481757}, "detections_in_confirmed_tracks_frac": 0.9984}
+2026-12-13 13:02:26,605 INFO 10_track_objects.py: stability: {'region_cells': 289, 'interior_margin_m': 4.0, 'confirmed': 180, 'mid_fov_starts': 4, 'mid_fov_ends': 0, 'frac_mid_fov_starts': 0.022222222222222223, 'frac_mid_fov_ends': 0.0, 'fragment_pairs': 8, 'fragment_pair_examples': [{'track_end': 109, 'track_start': 117, 'gap_s': 0.101, 'dist_m': 1.73}, {'track_end': 27, 'track_start': 31, 'gap_s': 0.101, 'dist_m': 2.52}, {'track_end': 123, 'track_start': 126, 'gap_s': 0.101, 'dist_m': 2.75}, {'track_end': 181, 'track_start': 185, 'gap_s': 0.101, 'dist_m': 2.99}, {'track_end': 93, 'track_start': 100, 'gap_s': 0.113, 'dist_m': 3.1}, {'track_end': 188, 'track_start': 192, 'gap_s': 0.101, 'dist_m': 3.49}, {'track_end': 84, 'track_start': 88, 'gap_s': 1.0, 'dist_m': 3.51}, {'track_end': 71, 'track_start': 73, 'gap_s': 0.011, 'dist_m': 3.51}], 'duplicate_track_pairs': 13, 'duplicate_examples': [{'a': 7, 'b': 9, 'frames': 27}, {'a': 24, 'b': 28, 'frames': 11}, {'a': 43, 'b': 49, 'frames': 5}, {'a': 78, 'b': 79, 'frames': 10}, {'a': 106, 'b': 108, 'frames': 18}, {'a': 109, 'b': 115, 'frames': 6}, {'a': 112, 'b': 116, 'frames': 14}, {'a': 119, 'b': 127, 'frames': 5}, {'a': 163, 'b': 164, 'frames': 21}, {'a': 161, 'b': 172, 'frames': 12}, {'a': 161, 'b': 180, 'frames': 26}, {'a': 189, 'b': 190, 'frames': 28}, {'a': 183, 'b': 187, 'frames': 13}]}
+[10] rc=0 OK (13.3 s)
+[11] running 11_direction_classification.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:27,943 INFO 11_direction_classification.py: log file: E:\BTPwork\lidar_tailgating\logs\11_direction_classification.py.log
+2026-12-13 13:02:27,984 INFO 11_direction_classification.py: tracks: 9205 states, 193 tracks (180 confirmed)
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: static structure spanning >= 60% of the carriageway width: none (max span 21% at s = 11.5)
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: 1 of 165 directional tracks stop (windowed speed < 0.5 m/s) at s = [-1.2]
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: traversal speed A along s: [-12,-9]=5.8, [-9,-6]=6.5, [-6,-3]=6.6, [-3,0]=6.8, [0,3]=6.9, [3,6]=6.9, [6,9]=7.2, [9,12]=7.3 m/s
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: traversal speed B along s: [-12,-9]=6.3, [-9,-6]=6.0, [-6,-3]=5.9, [-3,0]=6.1, [0,3]=6.3, [3,6]=6.6, [6,9]=7.3, [9,12]=7.7 m/s
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: no gate evidence: no static structure across the road and no consistent stopping location
+2026-12-13 13:02:31,165 INFO 11_direction_classification.py: gate evidence: sensor projects to s = -7.1 m, d = -4.4 m (beside the B lane); the user note 'sensor on the campus side of the gate' does not by itself fix whether the gate is at the +s or -s end, so it is not used as evidence
+2026-12-13 13:02:31,185 INFO 11_direction_classification.py: confirmed-track directions: {'B': 129, 'A': 36, 'uncertain': 13, 'stationary': 2}
+2026-12-13 13:02:31,186 INFO 11_direction_classification.py: uncertain reasons: {'displacement along axis too small': 6, 'reversal of 16.9 m': 1, 'reversal of 2.2 m': 1, 'reversal of 2.6 m': 1, 'motion not along road axis': 1, 'reversal of 22.0 m': 1, 'reversal of 30.0 m': 1, 'duration too short': 1}
+2026-12-13 13:02:32,544 INFO 11_direction_classification.py: road model: {'axis': [0.3519183475857769, -0.9360307028257654], 'origin': [6.584472551361682, -5.1099465480171995], 'counting_line_s': -6.5, 'observation_zone': {'s_min': -12.0, 's_max': 12.0, 'd_min': -4.132590557043546, 'd_max': 5.1791932859790615}}
+2026-12-13 13:02:32,544 INFO 11_direction_classification.py: labels: {'A': 'A: left -> right as seen from the sensor (toward -y), while moving away from the sensor; heading -69 deg in level XY', 'B': 'B: right -> left as seen from the sensor (toward +y), while approaching the sensor; heading +111 deg in level XY'}
+[11] rc=0 OK (6.0 s)
+[12] running 12_vehicle_classification.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:33,958 INFO 12_vehicle_classification.py: log file: E:\BTPwork\lidar_tailgating\logs\12_vehicle_classification.py.log
+2026-12-13 13:02:34,003 INFO 12_vehicle_classification.py: joined 8894 detections for frame-quality info
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+E:\BTPwork\lidar_tailgating\lidartg\classify.py:49: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  good &= ~g["truncated"].fillna(True).astype(bool).to_numpy()
+2026-12-13 13:02:35,299 INFO 12_vehicle_classification.py: dimension quantiles (moving tracks):
+      l_used  w_used  h_used  n_good  speed_med
+0.05    0.72    0.42    1.44     2.6       1.31
+0.10    1.54    0.50    1.45    13.0       2.62
+0.25    1.63    0.57    1.49    20.0       4.64
+0.50    1.77    0.63    1.53    25.0       6.06
+0.75    1.85    0.67    1.58    31.0       7.21
+0.90    1.95    0.74    1.64    39.0       8.13
+0.95    2.43    1.40    1.69    49.4       8.67
+2026-12-13 13:02:35,535 INFO 12_vehicle_classification.py: categories (moving tracks):
+confidence   high  low  medium  none
+category                            
+Bicycle         0    7       0     0
+Car             2    4       2     0
+Other-motor     0    5       0     0
+Pedestrian      0    0      10     0
+Truck           0    1       0     0
+Two-wheeler    47    3      58     0
+Uncertain       0    0       0    26
+2026-12-13 13:02:35,554 INFO 12_vehicle_classification.py: agreement with A4 group_hint: 66.1%
+[12] rc=0 OK (2.8 s)
+[13] running 13_vehicle_counting.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:36,828 INFO 13_vehicle_counting.py: log file: E:\BTPwork\lidar_tailgating\logs\13_vehicle_counting.py.log
+2026-12-13 13:02:37,322 INFO 13_vehicle_counting.py: count table:
+| Group | Vehicle Category | Direction A | Direction B | Total |
+|---|---|---|---|---|
+| Motor vehicles | Two-wheeler | 24 | 80 | 104 |
+| Motor vehicles | Car | 1 | 7 | 8 |
+| Motor vehicles | SUV/MUV | 0 | 0 | 0 |
+| Motor vehicles | LCV | 0 | 0 | 0 |
+| Motor vehicles | Bus | 0 | 0 | 0 |
+| Motor vehicles | Truck | 0 | 0 | 0 |
+| Motor vehicles | Other-motor | 0 | 3 | 3 |
+| Motor vehicles | Subtotal motor vehicles | 25 | 90 | 115 |
+| Non-motorized | Bicycle | 1 | 6 | 7 |
+| Non-motorized | Pedestrian | 3 | 7 | 10 |
+| Non-motorized | Subtotal non-motorized | 4 | 13 | 17 |
+| Unknown | Uncertain | 3 | 21 | 24 |
+| All | Total | 32 | 124 | 156 |
+by group:
+| group | Direction A | Direction B | Total |
+|---|---|---|---|
+| motor_vehicle | 25 | 90 | 115 |
+| non_motorized | 4 | 13 | 17 |
+| unknown | 3 | 21 | 24 |
+| all | 32 | 124 | 156 |
+entry/exit:
+| group | Entry | Exit | Direction A (mapping unconfirmed) | Direction B (mapping unconfirmed) | Total | entry_direction | status |
+|---|---|---|---|---|---|---|---|
+| motor_vehicle | - | - | 25 | 90 | 115 | - | unconfirmed |
+| non_motorized | - | - | 4 | 13 | 17 | - | unconfirmed |
+| unknown | - | - | 3 | 21 | 24 | - | unconfirmed |
+| all | - | - | 32 | 124 | 156 | - | unconfirmed |
+[13] rc=0 OK (2.0 s)
+[13b] running 13b_traffic_analytics.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:38,794 INFO 13b_traffic_analytics.py: log file: E:\BTPwork\lidar_tailgating\logs\13b_traffic_analytics.py.log
+2026-12-13 13:02:46,434 INFO 13b_traffic_analytics.py: flow {'A': {'motor_vehicle': 300.20013292156375, 'non_motorized': 48.032021267450205, 'unknown': 36.02401595058765}, 'B': {'motor_vehicle': 1080.7204785176293, 'non_motorized': 156.10406911921314, 'unknown': 252.16811165411352}}; queues {'scope': "motor vehicles in each direction's approach zone (gate zone unavailable)", 'params': {'stopped_speed_mps': 0.5, 'slow_speed_mps': 2.0, 'max_gap_m': 8.0, 'min_stopped_s': 2.0}, 'n_events': 0, 'events_per_direction': {}, 'max_queue_length_m': {'A': 0.0, 'B': 0.0}, 'frac_time_with_queue': {'A': 0.0, 'B': 0.0}}
+[13b] rc=0 OK (8.9 s)
+[14] running 14_tailgating_analysis.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:47,723 INFO 14_tailgating_analysis: log file: E:\BTPwork\lidar_tailgating\logs\14_tailgating_analysis.log
+2026-12-13 13:02:47,784 INFO 14_tailgating_analysis: inputs: 9205 states, 193 tracks, 193 dir rows, 180 class rows, 156 crossings, detections=8894
+2026-12-13 13:02:47,787 WARNING 14_tailgating_analysis: queue file queue_events.csv: unrecognised columns ['direction', 'duration_s', 'max_queue_length_m', 'max_queue_vehicles', 'max_stopped', 't_end', 't_start'] -> not used (own speed rule only)
+C:\Users\Anant Shukla\AppData\Roaming\Python\Python313\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\Anant Shukla\AppData\Roaming\Python\Python313\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+2026-12-13 13:02:51,741 INFO 14_tailgating_analysis: summary: {"tracked_vehicles": 122, "n_pairs": 134, "n_events": 14, "n_candidates": 2}
+[14] rc=0 OK (5.3 s)
+[16] running 16_validate.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:53,013 INFO 16_validate: log file: E:\BTPwork\lidar_tailgating\logs\16_validate.log
+2026-12-13 13:02:54,274 INFO 16_validate: checks: [{'name': 'decoded: >= 99% of frames usable', 'ok': True, 'detail': '2999/3001'}, {'name': 'decoded: sensor timestamps strictly increasing at ~10 Hz', 'ok': True, 'detail': 'median dt 0.1000 s, min 0.1000'}, {'name': 'decoded: usable frames have >= 15k valid points (p1)', 'ok': True, 'detail': 'p1 = 23249'}, {'name': 'ground removal keeps vehicle points: <= 10% of moving points inside detection boxes labelled ground', 'ok': True, 'detail': '0.4%'}, {'name': 'boxes enclose their points: median fraction of footprint non-ground points inside the box >= 0.8', 'ok': True, 'detail': '1.00'}, {'name': 'detections consistent with tracks: median det-to-filtered residual <= 1.5 m', 'ok': True, 'detail': '0.09 m'}, {'name': 'road axis agrees with trajectories: median angle <= 12.0 deg', 'ok': True, 'detail': '1.5 deg over 165 tracks'}, {'name': 'direction labels agree with displacement along the axis (>= 0.95)', 'ok': True, 'detail': '1.000 of 165'}, {'name': 'no track counted more than once at the counting line', 'ok': True, 'detail': '0 tracks with >1 crossing'}, {'name': 'crossing speeds plausible (< 45.0 m/s for >= 99%)', 'ok': True, 'detail': 'p95 8.5 m/s'}, {'name': 'size plausibility: <= 5% implausible boxes', 'ok': True, 'detail': '0.0%'}, {'name': 'headway: in-line pairs never overlap (gap < -0.5 m for <= 1% of in-line samples)', 'ok': True, 'detail': '0.00% of 603 in-line samples'}, {'name': 'headway reference points: gap = front-to-front distance - leader length (rear of leader to front of follower) within 5 cm for 99% of samples', 'ok': True, 'detail': 'p99 |diff| 0.000 m'}, {'name': 'headway reference points: time gap = gap / follower speed (median relative diff <= 5%)', 'ok': True, 'detail': 'median rel diff -0.000, p90 |rel| 0.000'}]
+2026-12-13 13:02:54,274 INFO 16_validate: missing sections: []
+[16] rc=0 OK (2.5 s)
+[15] running 15_generate_report.py ...
+[lidartg] project root: E:\BTPwork\lidar_tailgating
+2026-12-13 13:02:55,138 INFO 15_generate_report: log file: E:\BTPwork\lidar_tailgating\logs\15_generate_report.log
+2026-12-13 13:02:55,729 INFO 15_generate_report: wrote outputs/reports/FINAL_REPORT.md (187791 chars) and outputs/reports/FINAL_REPORT.html (26 embedded images); missing: []
+[15] rc=0 OK (1.4 s)
+failed stages: none

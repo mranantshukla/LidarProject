@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiDAR Tailgating — Project Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◎</div>
+    <div>
+      <h1 id="proj-name">LiDAR Vehicle Detection and Tailgating Analysis</h1>
+      <div class="sub">Live project tracker · data from pipeline instrumentation (<code>project_status.json</code>) + live system probes</div>
+    </div>
+  </div>
+  <div class="refresh">
+    <span id="conn" class="pill pill-muted">connecting…</span>
+    <span class="muted">next refresh in <b id="countdown">60</b> s</span>
+    <button id="refresh-btn" type="button">Refresh now</button>
+  </div>
+</header>
+
+<main>
+  <!-- A. OVERVIEW -->
+  <section class="card overview" aria-labelledby="h-ov">
+    <h2 id="h-ov">Project overview</h2>
+    <div class="ov-grid">
+      <div class="tile big">
+        <div class="tile-label">Project status</div>
+        <div id="ov-status" class="status-badge">—</div>
+      </div>
+      <div class="tile big">
+        <div class="tile-label">Overall completion</div>
+        <div class="hero"><span id="ov-pct">—</span><small>%</small></div>
+        <div class="bar" role="progressbar" aria-label="overall completion"><div id="ov-bar" class="bar-fill"></div></div>
+        <div id="ov-basis" class="muted small"></div>
+      </div>
+      <div class="tile"><div class="tile-label">Current phase</div><div id="ov-phase" class="tile-val">—</div></div>
+      <div class="tile"><div class="tile-label">Project start</div><div id="ov-start" class="tile-val">—</div></div>
+      <div class="tile"><div class="tile-label">Last updated</div><div id="ov-updated" class="tile-val">—</div></div>
+      <div class="tile"><div class="tile-label">Elapsed processing time</div><div id="ov-elapsed" class="tile-val">—</div><div class="muted small">sum of recorded script run durations</div></div>
+      <div class="tile wide"><div class="tile-label">Last successful operation</div><div id="ov-last" class="tile-val">—</div></div>
+    </div>
+  </section>
+
+  <!-- B. CURRENTLY WORKING ON -->
+  <section class="card current" aria-labelledby="h-cur">
+    <div class="cur-head">
+      <h2 id="h-cur">Currently working on</h2>
+      <span id="cur-state" class="status-badge">—</span>
+    </div>
+    <div id="cur-body"></div>
+  </section>
+
+  <!-- AGENTS -->
+  <section class="card agents" aria-labelledby="h-ag">
+    <h2 id="h-ag">Agents &amp; task queue <span id="ag-meta" class="muted small"></span></h2>
+    <div id="ag-cards" class="tiles"></div>
+    <details open><summary>Task queue</summary>
+      <table class="tbl" id="task-table">
+        <thead><tr><th>Task</th><th>Agent</th><th>Title</th><th>Depends on</th><th>Status</th><th>Start</th><th>End</th><th>Note / error / next</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </section>
+
+  <div class="row2">
+    <!-- C. PHASES -->
+    <section class="card phases" aria-labelledby="h-ph">
+      <h2 id="h-ph">Phase-wise tracker</h2>
+      <div class="legend-row" id="ph-legend"></div>
+      <table class="tbl" id="ph-table">
+        <thead><tr><th>#</th><th>Phase</th><th>Status</th><th>Start</th><th>End</th><th>Duration</th><th>Outputs / checks</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- D. ACTIVITY -->
+    <section class="card activity" aria-labelledby="h-act">
+      <h2 id="h-act">Live activity log <span class="muted small">(latest 50, newest first)</span></h2>
+      <ol id="act-list" class="feed"></ol>
+    </section>
+  </div>
+
+  <!-- G + H RESULTS -->
+  <div class="row2">
+    <section class="card results" aria-labelledby="h-res">
+      <h2 id="h-res">Detection &amp; tracking results</h2>
+      <div id="res-tiles" class="tiles"></div>
+      <h3>Vehicle category distribution</h3>
+      <div id="res-cat" class="chart"></div>
+      <h3>Other recorded statistics</h3>
+      <div id="res-other"></div>
+    </section>
+    <section class="card tailgating" aria-labelledby="h-tg">
+      <h2 id="h-tg">Tailgating analytics</h2>
+      <div id="tg-body"></div>
+    </section>
+  </div>
+
+  <div class="row2">
+    <!-- F. PROCESS -->
+    <section class="card procs" aria-labelledby="h-proc">
+      <h2 id="h-proc">Process monitor</h2>
+      <table class="tbl" id="proc-table">
+        <thead><tr><th>PID</th><th>Role</th><th>Script</th><th>Status</th><th>Running</th><th>CPU</th><th>RAM</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3>GPU</h3>
+      <div id="gpu"></div>
+    </section>
+
+    <!-- I. ERRORS -->
+    <section class="card errors" aria-labelledby="h-err">
+      <h2 id="h-err">Errors &amp; blockers</h2>
+      <div id="err-body"></div>
+    </section>
+  </div>
+
+  <!-- E. FILES -->
+  <section class="card files" aria-labelledby="h-files">
+    <h2 id="h-files">File generation monitor <span id="files-meta" class="muted small"></span></h2>
+    <div class="filter-row" id="file-filters" role="toolbar" aria-label="file category filter"></div>
+    <table class="tbl" id="file-table">
+      <thead><tr><th>File</th><th>Location</th><th>Category</th><th>Modified</th><th class="num">Size</th><th>State</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<footer class="muted small">Localhost only · the tracker never starts/stops pipeline jobs · values shown only when produced by pipeline outputs</footer>
+<script>
+  /* Load app.js; if it fails (e.g. server restarting or file being replaced), retry every 5 s
+     instead of leaving a dead page that never polls. */
+  (function load(attempt) {
+    var s = document.createElement("script");
+    s.src = "app.js?v=" + Date.now();
+    s.onerror = function () {
+      var c = document.getElementById("conn");
+      c.className = "pill pill-bad";
+      c.textContent = "✖ app.js failed to load — retry " + (attempt + 1) + " in 5 s";
+      console.warn("app.js failed to load; retrying");
+      s.remove();
+      setTimeout(function () { load(attempt + 1); }, 5000);
+    };
+    document.body.appendChild(s);
+  })(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "file": {
+    "path": "E:\\BTPwork\\e1r_20261013_173500.pcap",
+    "size_bytes": 1091572962,
+    "sha256": "1f150300573b70159b8b8da6096bad4dd5fc5e6539a755fd0ddbc2178a8e5880",
+    "container": "pcap",
+    "compression": "none (classic libpcap; magic d4c3b2a1)",
+    "pcap_version": [
+      2,
+      4
+    ],
+    "linktype": 1,
+    "snaplen": 65535,
+    "timestamp_resolution_s": 1e-06,
+    "truncated_records": 0
+  },
+  "capture": {
+    "records": 878961,
+    "start_epoch": 1791893100.000465,
+    "end_epoch": 1791893399.997893,
+    "duration_s": 299.99742817878723,
+    "non_udp_records": 0,
+    "mean_record_rate_hz": 2929.8951172213788
+  },
+  "flows": [
+    {
+      "src": "192.168.1.200",
+      "dst": "192.168.1.102",
+      "sport": 6699,
+      "dport": 6699,
+      "payload_len": 1200,
+      "payload_magic": "55aa5aa5",
+      "packets": 863961,
+      "rate_hz": 2879.8946885808355
+    },
+    {
+      "src": "192.168.1.200",
+      "dst": "192.168.1.102",
+      "sport": 7788,
+      "dport": 7788,
+      "payload_len": 256,
+      "payload_magic": "a5ff005a",
+      "packets": 15000,
+      "rate_hz": 50.00042864054342
+    }
+  ],
+  "payload_lengths": {
+    "1200": 863961,
+    "256": 15000
+  },
+  "msop": {
+    "packets": 863961,
+    "header_variants(proto,return_mode,time_mode,lidar_type)": {
+      "(0, 4, 0, 98)": 863961
+    },
+    "seq_min": 0,
+    "seq_max": 287,
+    "seq_wraps(frames)": 3000,
+    "lost_packets_from_seq_gaps": 23,
+    "pcap_interarrival_median_s": 0.0,
+    "pcap_interarrival_p99_s": 0.002669095993041992,
+    "note_pcap_ts": "pcap timestamps are batched (many packets share a timestamp) -> sensor clock used for intra-frame timing",
+    "sensor_clock_start_s": 946424.093579,
+    "sensor_clock_end_s": 946724.085577,
+    "sensor_clock_span_s": 299.99199800007045,
+    "sensor_pkt_interval_median_us": 0.0,
+    "frame_period_median_s": 0.09999999997671694,
+    "frame_period_min_max_s": [
+      0.09999899996910244,
+      0.10000099998433143
+    ],
+    "temperature_c_range": [
+      53,
+      54
+    ]
+  },
+  "difop": {
+    "packets": 15000,
+    "rate_hz": 50.00042864054342,
+    "time_mode_values": [
+      0.0
+    ],
+    "time_sync_status_values": [
+      0.0
+    ],
+    "accel_mean_mps2": [
+      -0.2745094090451797,
+      9.25373013528188,
+      3.458084434477488
+    ],
+    "accel_norm": 9.882571769952081,
+    "accel_std": [
+      0.009032241336645073,
+      0.008525108045960588,
+      0.009458625955697776
+    ],
+    "gyro_mean": [
+      -0.018096906053523223,
+      -0.006466991065706437,
+      -0.0033780514320746685
+    ],
+    "gyro_std": [
+      0.0005919773787234455,
+      0.0006397656885910999,
+      0.0004474662521358928
+    ]
+  }
+}

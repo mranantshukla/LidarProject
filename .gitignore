@@ -1,0 +1,13 @@
+# Large regenerable data (rebuild with: python run_pipeline.py)
+data/extracted/
+data/pointclouds/
+*.pcap
+*.pcap.zst
+
+# Runtime / temp
+__pycache__/
+*.pyc
+.status_*.tmp
+*.lock
+project_status.lock
+.pytest_cache/

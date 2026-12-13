@@ -1,0 +1,3 @@
+2026-12-13 13:00:24,843 INFO 02_decompress: log file: E:\BTPwork\lidar_tailgating\logs\02_decompress.log
+2026-12-13 13:00:24,845 INFO 02_decompress: Input is already an uncompressed classic pcap -> nothing to decompress.
+2026-12-13 13:00:24,846 INFO 02_decompress: {'input': 'E:\\BTPwork\\e1r_20261013_173500.pcap', 'detected_format': 'pcap', 'action': 'none; decoders read the original read-only'}

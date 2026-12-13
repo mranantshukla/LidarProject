@@ -1,0 +1,87 @@
+{
+ "processed": [
+  [
+   1,
+   250
+  ],
+  [
+   251,
+   500
+  ],
+  [
+   501,
+   750
+  ],
+  [
+   751,
+   1000
+  ],
+  [
+   1001,
+   1250
+  ],
+  [
+   1251,
+   1500
+  ],
+  [
+   1501,
+   1750
+  ],
+  [
+   1751,
+   2000
+  ],
+  [
+   2001,
+   2250
+  ],
+  [
+   2251,
+   2500
+  ],
+  [
+   2501,
+   2750
+  ],
+  [
+   2751,
+   2999
+  ]
+ ],
+ "params": {
+  "min_range_m": 0.3,
+  "max_range_m": 200.0,
+  "roi": {
+   "x_range": [
+    -3.0,
+    32.0
+   ],
+   "y_range": [
+    -50.0,
+    20.0
+   ],
+   "h_range": [
+    -0.5,
+    4.5
+   ]
+  },
+  "statistical_outlier": {
+   "enabled": true,
+   "k": 8,
+   "std_ratio": 3.0,
+   "range_adaptive": true
+  },
+  "radius_outlier": {
+   "enabled": true,
+   "radius_m": 0.25,
+   "range_scale": 0.02,
+   "min_neighbors": 2
+  },
+  "voxel_m": 0.08,
+  "batch_frames": 250,
+  "fg_margin_m": 0.5,
+  "fg_margin_rel": 0.03,
+  "fg_min_height_m": 0.3
+ }
+}

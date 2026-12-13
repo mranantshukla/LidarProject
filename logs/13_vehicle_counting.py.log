@@ -1,0 +1,31 @@
+2026-12-13 13:02:36,828 INFO 13_vehicle_counting.py: log file: E:\BTPwork\lidar_tailgating\logs\13_vehicle_counting.py.log
+2026-12-13 13:02:37,322 INFO 13_vehicle_counting.py: count table:
+| Group | Vehicle Category | Direction A | Direction B | Total |
+|---|---|---|---|---|
+| Motor vehicles | Two-wheeler | 24 | 80 | 104 |
+| Motor vehicles | Car | 1 | 7 | 8 |
+| Motor vehicles | SUV/MUV | 0 | 0 | 0 |
+| Motor vehicles | LCV | 0 | 0 | 0 |
+| Motor vehicles | Bus | 0 | 0 | 0 |
+| Motor vehicles | Truck | 0 | 0 | 0 |
+| Motor vehicles | Other-motor | 0 | 3 | 3 |
+| Motor vehicles | Subtotal motor vehicles | 25 | 90 | 115 |
+| Non-motorized | Bicycle | 1 | 6 | 7 |
+| Non-motorized | Pedestrian | 3 | 7 | 10 |
+| Non-motorized | Subtotal non-motorized | 4 | 13 | 17 |
+| Unknown | Uncertain | 3 | 21 | 24 |
+| All | Total | 32 | 124 | 156 |
+by group:
+| group | Direction A | Direction B | Total |
+|---|---|---|---|
+| motor_vehicle | 25 | 90 | 115 |
+| non_motorized | 4 | 13 | 17 |
+| unknown | 3 | 21 | 24 |
+| all | 32 | 124 | 156 |
+entry/exit:
+| group | Entry | Exit | Direction A (mapping unconfirmed) | Direction B (mapping unconfirmed) | Total | entry_direction | status |
+|---|---|---|---|---|---|---|---|
+| motor_vehicle | - | - | 25 | 90 | 115 | - | unconfirmed |
+| non_motorized | - | - | 4 | 13 | 17 | - | unconfirmed |
+| unknown | - | - | 3 | 21 | 24 | - | unconfirmed |
+| all | - | - | 32 | 124 | 156 | - | unconfirmed |

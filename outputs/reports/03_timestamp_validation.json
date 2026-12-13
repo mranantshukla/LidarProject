@@ -1,0 +1,51 @@
+{
+  "frames_checked": 2977,
+  "frames_passing_model": 2977,
+  "failures_per_check": {
+    "header_ts_constant_within_8_packet_groups": 0,
+    "header_ts_uniform_group_step": 0,
+    "time_offset_non_decreasing_within_packet": 0,
+    "time_offset_pattern_identical_in_all_packets": 0,
+    "span_matches_model_within_10us": 0,
+    "span_less_than_frame_period": 0
+  },
+  "frames_monotonic_in_pixel_storage_order": 0,
+  "span_ms": {
+    "min": 95.73399997316301,
+    "median": 95.73400008957833,
+    "max": 95.73500009719282
+  },
+  "group_step_us": {
+    "min": 2667.371426442904,
+    "median": 2667.3714297690562,
+    "max": 2667.4000014151848
+  },
+  "frame_period_ms": {
+    "min": 99.99300097115338,
+    "median": 99.99999997671694,
+    "max": 100.00099986791611
+  },
+  "idle_between_frames_ms_median": 4.265999887138605,
+  "time_offset_steps_us": [
+    0,
+    216,
+    432,
+    648,
+    864,
+    1080,
+    1296,
+    1512,
+    1728,
+    1944,
+    2160,
+    2376
+  ],
+  "model": {
+    "header_timestamp": "per group of 8 packets (768 pixels = 4 image rows); 36 groups/frame",
+    "group_step_us": 2667.3714297690562,
+    "time_offset": "per block; 0..2376 us in 12 steps of 216 us over the 96 blocks of each packet (8 consecutive blocks share a step); identical pattern in all 288 packets",
+    "point_time": "pkt_header_ts + time_offset*1e-6 (same as rs_driver RSE1 decodeMsopPkt)",
+    "span": "35*step + 2376 us = 95.73 ms; frame period 100 ms -> ~4.27 ms idle"
+  },
+  "rs_driver_comparison": "rs_driver uses the same per-point formula. Its packet_duration constant (FRAME_DURATION/SINGLE_PKT_NUM = 0.1/288 s) only rolls back host time when use_lidar_clock is false; with lidar clock (this analysis) the header ts is used directly, so no discrepancy."
+}

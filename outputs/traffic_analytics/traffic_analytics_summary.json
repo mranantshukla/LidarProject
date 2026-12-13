@@ -1,0 +1,458 @@
+{
+  "observation_s": 299.8000005000504,
+  "direction_labels": {
+    "A": "A: left -> right as seen from the sensor (toward -y), while moving away from the sensor; heading -69 deg in level XY",
+    "B": "B: right -> left as seen from the sensor (toward +y), while approaching the sensor; heading +111 deg in level XY"
+  },
+  "direction_display": {
+    "A": "Direction A (entry/exit mapping unconfirmed)",
+    "B": "Direction B (entry/exit mapping unconfirmed)"
+  },
+  "entry_exit": {
+    "status": "unconfirmed",
+    "entry_direction": null,
+    "gate_side": null,
+    "rule": "toward the gate = EXIT, away from the gate = ENTRY"
+  },
+  "counts": {
+    "A": {
+      "motor_vehicle": 25,
+      "non_motorized": 4,
+      "unknown": 3
+    },
+    "B": {
+      "motor_vehicle": 90,
+      "non_motorized": 13,
+      "unknown": 21
+    }
+  },
+  "flow_veh_per_h": {
+    "A": {
+      "motor_vehicle": 300.20013292156375,
+      "non_motorized": 48.032021267450205,
+      "unknown": 36.02401595058765
+    },
+    "B": {
+      "motor_vehicle": 1080.7204785176293,
+      "non_motorized": 156.10406911921314,
+      "unknown": 252.16811165411352
+    }
+  },
+  "speed_mps_zone_reliable": {
+    "A": {
+      "motor_vehicle": {
+        "n": 27,
+        "mean": 6.9389704653571505,
+        "median": 6.878106936196381,
+        "std": 1.452660202966148,
+        "p10": 4.989606732409629,
+        "p90": 8.566639727554758,
+        "min": 4.003378572313908,
+        "max": 10.644771889099902
+      },
+      "non_motorized": {
+        "n": 4,
+        "mean": 1.4745313436963436,
+        "median": 1.1854293040515955,
+        "std": 0.6962381912528721,
+        "p10": 1.0584653019513355,
+        "p90": 2.1218790171571507,
+        "min": 1.0158326989500623,
+        "max": 2.5114340677321216
+      },
+      "unknown": {
+        "n": 3,
+        "mean": 3.7319922084680086,
+        "median": 3.668728219799334,
+        "std": 0.36033682062371303,
+        "p10": 3.4597271933779004,
+        "p90": 4.029562819025585,
+        "min": 3.407476936772542,
+        "max": 4.119771468832148
+      }
+    },
+    "B": {
+      "motor_vehicle": {
+        "n": 94,
+        "mean": 6.585212318247351,
+        "median": 6.5244323927828844,
+        "std": 1.3260002267930782,
+        "p10": 5.183869344548374,
+        "p90": 8.38496074457436,
+        "min": 2.5026367922375776,
+        "max": 9.210291845313236
+      },
+      "non_motorized": {
+        "n": 13,
+        "mean": 1.3945248328547726,
+        "median": 1.3044989175199606,
+        "std": 0.6861962190437462,
+        "p10": 0.9443419749665702,
+        "p90": 2.2024120983736157,
+        "min": 0.05688436298292811,
+        "max": 2.9480929536119684
+      },
+      "unknown": {
+        "n": 22,
+        "mean": 4.1211312347831806,
+        "median": 4.371859581648566,
+        "std": 0.6473435353969318,
+        "p10": 3.1335550241004473,
+        "p90": 4.811242366516917,
+        "min": 3.007739330410605,
+        "max": 4.855843130168994
+      }
+    }
+  },
+  "speed_mps_at_line": {
+    "A": {
+      "motor_vehicle": {
+        "n": 25,
+        "mean": 6.543769659659439,
+        "median": 6.507814020193605,
+        "std": 1.2527855218452333,
+        "p10": 4.946188887949001,
+        "p90": 7.980989819344983,
+        "min": 4.30476571332048,
+        "max": 9.659576038963223
+      },
+      "non_motorized": {
+        "n": 4,
+        "mean": 1.5035082173238874,
+        "median": 1.1684121003163392,
+        "std": 0.7614546879011452,
+        "p10": 1.0684560339582976,
+        "p90": 2.2066372942955166,
+        "min": 1.0357453045555114,
+        "max": 2.64146336410736
+      },
+      "unknown": {
+        "n": 3,
+        "mean": 3.738048422668777,
+        "median": 3.664603440365828,
+        "std": 0.3401744798291545,
+        "p10": 3.485397273058724,
+        "p90": 4.020077565200008,
+        "min": 3.440595731231948,
+        "max": 4.108946096408554
+      }
+    },
+    "B": {
+      "motor_vehicle": {
+        "n": 90,
+        "mean": 6.5164819788434025,
+        "median": 6.583494766264684,
+        "std": 1.2919941684329472,
+        "p10": 5.28080271135497,
+        "p90": 8.19907873251123,
+        "min": 0.8182729443409504,
+        "max": 8.974833168461215
+      },
+      "non_motorized": {
+        "n": 13,
+        "mean": 1.4891173118251615,
+        "median": 1.2920482804864208,
+        "std": 0.6043458546901775,
+        "p10": 1.016286306426809,
+        "p90": 2.3171468355272475,
+        "min": 0.921514019816338,
+        "max": 3.0027048751946657
+      },
+      "unknown": {
+        "n": 21,
+        "mean": 4.057308513672482,
+        "median": 4.292696247015762,
+        "std": 0.7746308273239219,
+        "p10": 3.0763641136334163,
+        "p90": 4.778983564447058,
+        "min": 2.272238711894781,
+        "max": 5.284853649164637
+      }
+    }
+  },
+  "speed_reliability": {
+    "n_tracks_ok": 163,
+    "n_tracks_low": 0,
+    "rule": "ok if >=3 obs and >=0.5 s in zone and filter speed agrees with displacement/time within max(1.5 m/s, 20%)"
+  },
+  "vehicles_in_zone_per_frame": {
+    "motor_vehicle": {
+      "A": {
+        "n": 2999,
+        "mean": 0.29509836612204066,
+        "median": 0.0,
+        "std": 0.5533083065061442,
+        "p10": 0.0,
+        "p90": 1.0,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "B": {
+        "n": 2999,
+        "mean": 1.0343447815938647,
+        "median": 1.0,
+        "std": 0.9354522309643724,
+        "p10": 0.0,
+        "p90": 2.0,
+        "min": 0.0,
+        "max": 5.0
+      }
+    },
+    "non_motorized": {
+      "A": {
+        "n": 2999,
+        "mean": 0.20273424474824941,
+        "median": 0.0,
+        "std": 0.4666094112061024,
+        "p10": 0.0,
+        "p90": 1.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "B": {
+        "n": 2999,
+        "mean": 0.5088362787595865,
+        "median": 0.0,
+        "std": 0.728600841106705,
+        "p10": 0.0,
+        "p90": 2.0,
+        "min": 0.0,
+        "max": 3.0
+      }
+    },
+    "unknown": {
+      "A": {
+        "n": 2999,
+        "mean": 0.06268756252084028,
+        "median": 0.0,
+        "std": 0.2424405721739894,
+        "p10": 0.0,
+        "p90": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "B": {
+        "n": 2999,
+        "mean": 0.3131043681227076,
+        "median": 0.0,
+        "std": 0.5847161089477251,
+        "p10": 0.0,
+        "p90": 1.0,
+        "min": 0.0,
+        "max": 3.0
+      }
+    },
+    "all": {
+      "A": {
+        "n": 2999,
+        "mean": 0.5605201733911304,
+        "median": 0.0,
+        "std": 0.7606845317307166,
+        "p10": 0.0,
+        "p90": 2.0,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "B": {
+        "n": 2999,
+        "mean": 1.8562854284761587,
+        "median": 2.0,
+        "std": 1.253289071026624,
+        "p10": 0.0,
+        "p90": 4.0,
+        "min": 0.0,
+        "max": 6.0
+      }
+    }
+  },
+  "zone_length_m": 24.0,
+  "headway_s_motor_vehicles": {
+    "A": {
+      "n": 24,
+      "mean": 11.776838285310077,
+      "median": 10.307388104964048,
+      "std": 9.363073406213235,
+      "p10": 1.613369572150987,
+      "p90": 27.120316389808426,
+      "min": 0.29510613600723445,
+      "max": 32.21263015677687
+    },
+    "B": {
+      "n": 89,
+      "mean": 3.300680722166219,
+      "median": 2.399937172885984,
+      "std": 2.7272696522452593,
+      "p10": 0.6527409470174462,
+      "p90": 7.136952886357905,
+      "min": 0.06542126752901822,
+      "max": 11.371765156160109
+    }
+  },
+  "headway_s_all_road_users": {
+    "A": {
+      "n": 31,
+      "mean": 9.249759050578088,
+      "median": 6.938954462995753,
+      "std": 8.24082160055373,
+      "p10": 0.9443383200559765,
+      "p90": 23.503412251127884,
+      "min": 0.29510613600723445,
+      "max": 29.63096476602368
+    },
+    "B": {
+      "n": 123,
+      "mean": 2.3882974331121423,
+      "median": 1.8771574922138825,
+      "std": 2.1005952230794627,
+      "p10": 0.40277066628914326,
+      "p90": 4.850923409545794,
+      "min": 0.028412928921170533,
+      "max": 10.990077615831979
+    }
+  },
+  "gap_m_approx_motor_pairs": {
+    "A": {
+      "n": 86,
+      "mean": 5.205971024223302,
+      "median": 4.4293360059982625,
+      "std": 4.330689309112439,
+      "p10": -0.601222438618382,
+      "p90": 10.945078022245106,
+      "min": -1.7586958566022162,
+      "max": 12.571693001803675
+    },
+    "B": {
+      "n": 727,
+      "mean": 5.070719334864287,
+      "median": 4.11150593617225,
+      "std": 4.961708744389846,
+      "p10": -0.821023418520798,
+      "p90": 13.148151150061176,
+      "min": -4.33430997354199,
+      "max": 17.839989100930925
+    }
+  },
+  "queues": {
+    "scope": "motor vehicles in each direction's approach zone (gate zone unavailable)",
+    "params": {
+      "stopped_speed_mps": 0.5,
+      "slow_speed_mps": 2.0,
+      "max_gap_m": 8.0,
+      "min_stopped_s": 2.0
+    },
+    "n_events": 0,
+    "events_per_direction": {},
+    "max_queue_length_m": {
+      "A": 0.0,
+      "B": 0.0
+    },
+    "frac_time_with_queue": {
+      "A": 0.0,
+      "B": 0.0
+    }
+  },
+  "dimensions_by_category": [
+    {
+      "group": "motor_vehicle",
+      "category": "Car",
+      "l_used_count": 8,
+      "l_used_median": 2.8005450000000005,
+      "l_used_min": 1.7758,
+      "l_used_max": 4.08835,
+      "w_used_count": 8,
+      "w_used_median": 1.72597,
+      "w_used_min": 1.4548,
+      "w_used_max": 1.8758,
+      "h_used_count": 8,
+      "h_used_median": 1.55883,
+      "h_used_min": 1.45668,
+      "h_used_max": 1.65358
+    },
+    {
+      "group": "motor_vehicle",
+      "category": "Other-motor",
+      "l_used_count": 3,
+      "l_used_median": 3.1016,
+      "l_used_min": 2.15792,
+      "l_used_max": 3.43265,
+      "w_used_count": 3,
+      "w_used_median": 0.9512,
+      "w_used_min": 0.9128,
+      "w_used_max": 1.1632600000000002,
+      "h_used_count": 3,
+      "h_used_median": 1.64005,
+      "h_used_min": 1.54925,
+      "h_used_max": 2.58534
+    },
+    {
+      "group": "motor_vehicle",
+      "category": "Two-wheeler",
+      "l_used_count": 104,
+      "l_used_median": 1.8000850000000002,
+      "l_used_min": 1.52706,
+      "l_used_max": 2.16912,
+      "w_used_count": 104,
+      "w_used_median": 0.62813,
+      "w_used_min": 0.47664,
+      "w_used_max": 0.7412,
+      "h_used_count": 104,
+      "h_used_median": 1.5229249999999999,
+      "h_used_min": 1.36202,
+      "h_used_max": 1.70172
+    },
+    {
+      "group": "non_motorized",
+      "category": "Bicycle",
+      "l_used_count": 7,
+      "l_used_median": 1.64006,
+      "l_used_min": 1.3366,
+      "l_used_max": 1.85781,
+      "w_used_count": 7,
+      "w_used_median": 0.63506,
+      "w_used_min": 0.49302,
+      "w_used_max": 0.98161,
+      "h_used_count": 7,
+      "h_used_median": 1.64294,
+      "h_used_min": 1.55984,
+      "h_used_max": 1.692
+    },
+    {
+      "group": "non_motorized",
+      "category": "Pedestrian",
+      "l_used_count": 10,
+      "l_used_median": 0.667855,
+      "l_used_min": 0.5815400000000001,
+      "l_used_max": 0.72577,
+      "w_used_count": 10,
+      "w_used_median": 0.40781999999999996,
+      "w_used_min": 0.30374,
+      "w_used_max": 0.4962,
+      "h_used_count": 10,
+      "h_used_median": 1.6359650000000001,
+      "h_used_min": 1.40389,
+      "h_used_max": 1.79301
+    },
+    {
+      "group": "unknown",
+      "category": "Uncertain",
+      "l_used_count": 24,
+      "l_used_median": 1.7012749999999999,
+      "l_used_min": 1.56114,
+      "l_used_max": 1.84827,
+      "w_used_count": 24,
+      "w_used_median": 0.59109,
+      "w_used_min": 0.41202,
+      "w_used_max": 0.66558,
+      "h_used_count": 24,
+      "h_used_median": 1.60202,
+      "h_used_min": 1.43904,
+      "h_used_max": 1.7026
+    }
+  ],
+  "notes": [
+    "categories and groups are HEURISTIC (size + speed)",
+    "speeds: tracker velocity projected on the road axis; queue speeds: +-1 s displacement",
+    "gap_m_approx uses LiDAR box lengths (lower bounds) -> gaps are upper bounds",
+    "entry/exit mapping unconfirmed: results are per data direction A/B"
+  ]
+}

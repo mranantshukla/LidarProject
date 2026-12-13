@@ -1,0 +1,75 @@
+{
+  "_frame": {
+    "frame": 741,
+    "frame_label": "level frame (ground_calibration.json)"
+  },
+  "00_occupancy": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/00_occupancy_heatmap.png"
+    ]
+  },
+  "01_raw": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/01_raw_o3d.png",
+      "outputs/visualizations/views/01_raw_bev.png"
+    ]
+  },
+  "02_preprocessed": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/02_preprocessed_o3d.png"
+    ],
+    "note": "visualization-level preprocessing (ROI crop, 0.1 m voxel, statistical outlier removal): 22702 -> 14762 points; pipeline preprocessing is A2's 07_preprocess"
+  },
+  "03_ground_removed": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/03_ground_removed_o3d.png",
+      "outputs/visualizations/views/03_ground_removed_bev.png"
+    ],
+    "note": "height threshold in level frame (ground_calibration.json) (visualization re-implementation)"
+  },
+  "04_detections": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/04_detections_o3d.png",
+      "outputs/visualizations/views/04_detections_bev.png"
+    ]
+  },
+  "05_tracking": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/05_tracking_bev.png",
+      "outputs/visualizations/views/05_tracking_o3d.png"
+    ]
+  },
+  "06_counting": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/06_counting.png",
+      "outputs/visualizations/views/06_counting_bev.png"
+    ]
+  },
+  "07_size": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/07_size_trajectories.png",
+      "outputs/visualizations/views/07_size_scatter.png"
+    ]
+  },
+  "08_direction": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/08_direction.png"
+    ]
+  },
+  "09_tailgating": {
+    "status": "ok",
+    "files": [
+      "outputs/visualizations/views/09_tailgating_bev.png",
+      "outputs/visualizations/views/09_tailgating_hist.png"
+    ]
+  }
+}

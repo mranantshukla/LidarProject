@@ -1,0 +1,4 @@
+2026-12-13 13:02:47,723 INFO 14_tailgating_analysis: log file: E:\BTPwork\lidar_tailgating\logs\14_tailgating_analysis.log
+2026-12-13 13:02:47,784 INFO 14_tailgating_analysis: inputs: 9205 states, 193 tracks, 193 dir rows, 180 class rows, 156 crossings, detections=8894
+2026-12-13 13:02:47,787 WARNING 14_tailgating_analysis: queue file queue_events.csv: unrecognised columns ['direction', 'duration_s', 'max_queue_length_m', 'max_queue_vehicles', 'max_stopped', 't_end', 't_start'] -> not used (own speed rule only)
+2026-12-13 13:02:51,741 INFO 14_tailgating_analysis: summary: {"tracked_vehicles": 122, "n_pairs": 134, "n_events": 14, "n_candidates": 2}

@@ -1,0 +1,492 @@
+{
+  "preliminary": true,
+  "note": "PRELIMINARY, motor vehicles only (pedestrians/bicycles excluded; queued and gate-zone pairs measured but never flagged; entry/exit unconfirmed/unconfirmed): no ground truth; ground visible only to ~10-15 m, observation zone ~24 m along the road -> vehicles are visible ~3.6 s and pairs are rarely seen together (39 pairs simultaneously tracked >= 1.0 s). Lengths are LiDAR lower bounds (gaps = upper bounds). Crossing-only low time gaps are candidates, not verified events.",
+  "thresholds": {
+    "time_gap_threshold_s": 1.0,
+    "min_duration_s": 1.0,
+    "min_samples": 8,
+    "min_observed_frac": 0.6,
+    "min_follower_speed_mps": 3.0,
+    "require_both_confirmed": true,
+    "severity": {
+      "critical": 0.5,
+      "high": 0.7,
+      "moderate": 1.0
+    }
+  },
+  "method": {
+    "coordinates": "road (s,d); direction-signed progress p = sigma*s",
+    "front_reference": "observed_edge",
+    "gap": "front-to-front - leader robust length",
+    "time_headway": "difference of FRONT-point crossing times of the counting line s0",
+    "timing": "per-object timestamps interpolated to a common 0.1 s grid",
+    "length": "p80 of along-road box extent (non-truncated, detected), clamped to classification-aware bounds (lower-bound bias)"
+  },
+  "scope": {
+    "road_user_group": "motor_vehicle",
+    "tracks_by_group_directional": {
+      "motor_vehicle": 122,
+      "unknown": 26,
+      "non_motorized": 17
+    },
+    "excluded_from_flags": [
+      "queued",
+      "gate_zone"
+    ],
+    "slow_speed_mps": 2.0,
+    "min_follower_speed_mps": 3.0,
+    "gate_zone": null,
+    "gate_zone_source": "unavailable (no gate zone in road_model or site config) -> gate-zone exclusion inactive",
+    "queue_intervals_tracks": 0,
+    "same_lane_lateral_tol_m": 0.8,
+    "stagger_lateral_min_m": 0.5,
+    "staggered_policy": "tag"
+  },
+  "entry_exit": {
+    "labels": {
+      "A": {
+        "role": null,
+        "status": "unconfirmed",
+        "label": "Direction A (entry/exit mapping unconfirmed)"
+      },
+      "B": {
+        "role": null,
+        "status": "unconfirmed",
+        "label": "Direction B (entry/exit mapping unconfirmed)"
+      }
+    },
+    "source_entry_exit": {
+      "entry_direction": null,
+      "exit_direction": null,
+      "gate_side": null,
+      "status": "unconfirmed",
+      "source": "unavailable",
+      "evidence": [
+        "static structure spanning >= 60% of the carriageway width: none (max span 21% at s = 11.5)",
+        "1 of 165 directional tracks stop (windowed speed < 0.5 m/s) at s = [-1.2]",
+        "traversal speed A along s: [-12,-9]=5.8, [-9,-6]=6.5, [-6,-3]=6.6, [-3,0]=6.8, [0,3]=6.9, [3,6]=6.9, [6,9]=7.2, [9,12]=7.3 m/s",
+        "traversal speed B along s: [-12,-9]=6.3, [-9,-6]=6.0, [-6,-3]=5.9, [-3,0]=6.1, [0,3]=6.3, [3,6]=6.6, [6,9]=7.3, [9,12]=7.7 m/s",
+        "no gate evidence: no static structure across the road and no consistent stopping location",
+        "sensor projects to s = -7.1 m, d = -4.4 m (beside the B lane); the user note 'sensor on the campus side of the gate' does not by itself fix whether the gate is at the +s or -s end, so it is not used as evidence"
+      ],
+      "rule": "toward the gate = EXIT, away from the gate = ENTRY"
+    },
+    "rule": "toward gate = EXIT (user)"
+  },
+  "direction_descriptions": {
+    "A": "A: left -> right as seen from the sensor (toward -y), while moving away from the sensor; heading -69 deg in level XY",
+    "B": "B: right -> left as seen from the sensor (toward +y), while approaching the sensor; heading +111 deg in level XY"
+  },
+  "per_direction": {
+    "A": {
+      "label": "Direction A (entry/exit mapping unconfirmed)",
+      "vehicles": 28,
+      "n_pairs_simultaneous": 10,
+      "n_pairs_sequential": 23,
+      "n_sequential_moving": 23,
+      "n_sequential_queued_or_gate": 0,
+      "frac_samples_moving": 0.9781021897810219,
+      "n_events": 0,
+      "n_candidates": 0,
+      "spacing_stats": {
+        "gap_m": {
+          "n": 131,
+          "p10": 5.256934224319743,
+          "median": 9.030880393425193,
+          "p90": 14.623959854044763,
+          "min": 3.770600969419097
+        },
+        "f2f_m": {
+          "n": 131,
+          "p10": 7.1864849217665885,
+          "median": 11.609388852105473,
+          "p90": 16.372530276302665,
+          "min": 5.700151666865942
+        },
+        "time_gap_s": {
+          "n": 131,
+          "p10": 1.0259510657452946,
+          "median": 1.39938426328235,
+          "p90": 2.7741139011485085,
+          "min": 0.9036279294657121
+        },
+        "rel_speed_mps": {
+          "n": 131,
+          "p10": -4.1917763181125895,
+          "median": -0.5403729648631783,
+          "p90": 1.0546762387738413,
+          "min": -5.164550652024961
+        },
+        "samples_basis": "simultaneous pair samples (0.1 s grid), moving, in_line or staggered (side-by-side/overlap excluded), follower speed >= min_follower_speed",
+        "time_headway_s": {
+          "n": 23,
+          "p10": 4.031133149471135,
+          "median": 12.052393980091438,
+          "p90": 34.150958800455555,
+          "min": 1.1193446604302153,
+          "frac_below_1s": 0.0,
+          "frac_below_2s": 0.043478260869565216
+        },
+        "time_gap_inferred_s": {
+          "n": 23,
+          "median": 11.740183383051475,
+          "min": 0.7604680520656054,
+          "frac_below_threshold": 0.043478260869565216
+        }
+      }
+    },
+    "B": {
+      "label": "Direction B (entry/exit mapping unconfirmed)",
+      "vehicles": 94,
+      "n_pairs_simultaneous": 64,
+      "n_pairs_sequential": 89,
+      "n_sequential_moving": 89,
+      "n_sequential_queued_or_gate": 0,
+      "frac_samples_moving": 0.9618421052631579,
+      "n_events": 14,
+      "n_candidates": 2,
+      "spacing_stats": {
+        "gap_m": {
+          "n": 713,
+          "p10": 3.3111792113400416,
+          "median": 8.073325968012389,
+          "p90": 15.338976235816071,
+          "min": 1.3345569769227164
+        },
+        "f2f_m": {
+          "n": 713,
+          "p10": 4.952208132295128,
+          "median": 10.11681758662209,
+          "p90": 17.49614990071212,
+          "min": 3.241701604758805
+        },
+        "time_gap_s": {
+          "n": 713,
+          "p10": 0.5305089684393415,
+          "median": 1.1891956692294616,
+          "p90": 2.3604023778586,
+          "min": 0.23369219554406548
+        },
+        "rel_speed_mps": {
+          "n": 713,
+          "p10": -1.3838071714420128,
+          "median": 0.4628150438643903,
+          "p90": 2.0016884153649666,
+          "min": -3.929695204437869
+        },
+        "samples_basis": "simultaneous pair samples (0.1 s grid), moving, in_line or staggered (side-by-side/overlap excluded), follower speed >= min_follower_speed",
+        "time_headway_s": {
+          "n": 89,
+          "p10": 1.0830433699535207,
+          "median": 3.26246603904292,
+          "p90": 9.391323174536229,
+          "min": 0.5854463829891756,
+          "frac_below_1s": 0.0898876404494382,
+          "frac_below_2s": 0.2808988764044944
+        },
+        "time_gap_inferred_s": {
+          "n": 89,
+          "median": 2.9782654950702425,
+          "min": 0.3742040209779758,
+          "frac_below_threshold": 0.14606741573033707
+        }
+      }
+    }
+  },
+  "context_motor_behind_bicycle": {
+    "n_pairs": 1,
+    "note": "context only, not in statistics"
+  },
+  "tracked_vehicles": 122,
+  "vehicles_per_direction": {
+    "Direction B (entry/exit mapping unconfirmed)": 94,
+    "Direction A (entry/exit mapping unconfirmed)": 28
+  },
+  "direction_labels": {
+    "A": "Direction A (entry/exit mapping unconfirmed)",
+    "B": "Direction B (entry/exit mapping unconfirmed)"
+  },
+  "n_pairs": 134,
+  "n_pairs_simultaneous": 70,
+  "n_pairs_sequential": 112,
+  "n_crossings": 118,
+  "excluded_not_following": {
+    "n_pairs": 101,
+    "by_direction_and_source": {
+      "A": {
+        "crossing_lateral_offset": 10,
+        "crossing_negative_gap": 0,
+        "simultaneous_lateral_offset": 9,
+        "simultaneous_negative_gap_overlap": 0,
+        "simultaneous_negative_gap_side_by_side": 0
+      },
+      "B": {
+        "crossing_lateral_offset": 32,
+        "crossing_negative_gap": 1,
+        "simultaneous_lateral_offset": 43,
+        "simultaneous_negative_gap_overlap": 3,
+        "simultaneous_negative_gap_side_by_side": 3
+      }
+    },
+    "rule": "following only if leader ahead, bumper gap > 0 and lateral offset <= 0.8 m; others listed in excluded_side_by_side.csv"
+  },
+  "n_events": 14,
+  "n_candidates": 2,
+  "n_lane_changes": 0,
+  "length_sources": {
+    "measured": 113,
+    "raised_to_class_min": 9
+  },
+  "headway_hist": {
+    "edges": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      15.0,
+      20.0,
+      30.0,
+      60.0
+    ],
+    "counts": [
+      0,
+      8,
+      10,
+      8,
+      15,
+      17,
+      12,
+      13,
+      6,
+      12,
+      4,
+      3,
+      4
+    ]
+  },
+  "spacing_stats": {
+    "gap_m": {
+      "n": 844,
+      "p10": 3.5066531492022444,
+      "median": 8.288176028304878,
+      "p90": 15.257176807214812,
+      "min": 1.3345569769227164
+    },
+    "f2f_m": {
+      "n": 844,
+      "p10": 5.2860754470030775,
+      "median": 10.292929287800726,
+      "p90": 17.379111061098406,
+      "min": 3.241701604758805
+    },
+    "time_gap_s": {
+      "n": 844,
+      "p10": 0.547924307625675,
+      "median": 1.2756578945236978,
+      "p90": 2.652290937650239,
+      "min": 0.23369219554406548
+    },
+    "rel_speed_mps": {
+      "n": 844,
+      "p10": -1.5093259102906056,
+      "median": 0.4247139970014686,
+      "p90": 1.9315256326119081,
+      "min": -5.164550652024961
+    },
+    "samples_basis": "simultaneous pair samples (0.1 s grid), moving, in_line or staggered (side-by-side/overlap excluded), follower speed >= min_follower_speed",
+    "time_headway_s": {
+      "n": 112,
+      "p10": 1.1443263411871158,
+      "median": 3.8212380032637157,
+      "p90": 14.552759340498602,
+      "min": 0.5854463829891756,
+      "frac_below_1s": 0.07142857142857142,
+      "frac_below_2s": 0.23214285714285715
+    },
+    "time_gap_inferred_s": {
+      "n": 112,
+      "median": 3.5151118561081227,
+      "min": 0.3742040209779758,
+      "frac_below_threshold": 0.125
+    }
+  },
+  "observation_zone": {
+    "zone_length_m": 24.0,
+    "zone_basis": "road_model.observation_zone",
+    "median_track_span_m": 24.08947114509586,
+    "median_visible_s": 3.571250000037253,
+    "median_speed_mps": 6.528133136667437,
+    "zone_needed_for_one_event_m": 22.056266273334874,
+    "n_pairs_simultaneous": 70,
+    "n_pairs_sim_ge_min": 39,
+    "max_sim_duration_s": 4.800000000000001,
+    "too_short": false,
+    "reason": "median track span 24.1 m vs ~22 m needed to see a follower at a 1.0 s time gap for 1.0 s at the median speed 6.5 m/s; 39 pairs simultaneously tracked >= 1.0 s"
+  },
+  "sensitivity": {
+    "leader_length": [
+      {
+        "length_delta_m": 0.0,
+        "n_events": 14,
+        "median_time_gap_shift_s": 0.0
+      },
+      {
+        "length_delta_m": -0.5,
+        "n_events": 13,
+        "median_time_gap_shift_s": 0.07697148438054202
+      },
+      {
+        "length_delta_m": 0.5,
+        "n_events": 16,
+        "median_time_gap_shift_s": -0.07697148438054202
+      },
+      {
+        "length_delta_m": 1.0,
+        "n_events": 18,
+        "median_time_gap_shift_s": -0.15394296876108404
+      },
+      {
+        "length_delta_m": 1.5,
+        "n_events": 19,
+        "median_time_gap_shift_s": -0.23091445314162606
+      }
+    ],
+    "leader_length_note": "LiDAR lengths are lower bounds: true gap <= reported gap; +1 m of leader length reduces the time gap by ~0.15 s at the median follower speed",
+    "reference_point": {
+      "median_abs_gap_vs_observed_rear_edge_m": 0.03297123829591442,
+      "median_abs_gap_vs_centre_based_m": 0.21904800789711132,
+      "n_events_observed_rear_edge": 14,
+      "n_events_centre_based": 15
+    },
+    "occlusion": {
+      "frac_samples_occluded": 0.05172413793103448,
+      "median_abs_gap_diff_occluded_m": 0.7975281831249212,
+      "median_abs_gap_diff_clear_m": 0.03089595518427135,
+      "median_follower_ext_occluded_m": null
+    },
+    "tracking": {
+      "gap_jitter_std_m": 0.05405362714394998,
+      "frac_samples_with_coasting": 0.057112068965517244
+    },
+    "timestamps": {
+      "basis": "per-object t vs frame mid-readout time",
+      "n_matched": 925,
+      "median_abs_gap_diff_m": 0.07003364230032627,
+      "p95_abs_gap_diff_m": 0.15514938265537875,
+      "n_events_frame_time": 14
+    },
+    "variable_speed": {
+      "n_pairs_compared": 11,
+      "median_abs_inferred_vs_direct_gap_m": 0.19820029294828512,
+      "follower_speed_cv_median": 0.18774423473612337
+    },
+    "thresholds": [
+      {
+        "threshold_s": 0.5,
+        "min_duration_s": 0.5,
+        "n_events": 5
+      },
+      {
+        "threshold_s": 0.5,
+        "min_duration_s": 1.0,
+        "n_events": 2
+      },
+      {
+        "threshold_s": 0.5,
+        "min_duration_s": 1.5,
+        "n_events": 1
+      },
+      {
+        "threshold_s": 0.5,
+        "min_duration_s": 2.0,
+        "n_events": 0
+      },
+      {
+        "threshold_s": 0.75,
+        "min_duration_s": 0.5,
+        "n_events": 15
+      },
+      {
+        "threshold_s": 0.75,
+        "min_duration_s": 1.0,
+        "n_events": 10
+      },
+      {
+        "threshold_s": 0.75,
+        "min_duration_s": 1.5,
+        "n_events": 5
+      },
+      {
+        "threshold_s": 0.75,
+        "min_duration_s": 2.0,
+        "n_events": 0
+      },
+      {
+        "threshold_s": 1.0,
+        "min_duration_s": 0.5,
+        "n_events": 21
+      },
+      {
+        "threshold_s": 1.0,
+        "min_duration_s": 1.0,
+        "n_events": 14
+      },
+      {
+        "threshold_s": 1.0,
+        "min_duration_s": 1.5,
+        "n_events": 10
+      },
+      {
+        "threshold_s": 1.0,
+        "min_duration_s": 2.0,
+        "n_events": 3
+      },
+      {
+        "threshold_s": 1.5,
+        "min_duration_s": 0.5,
+        "n_events": 35
+      },
+      {
+        "threshold_s": 1.5,
+        "min_duration_s": 1.0,
+        "n_events": 25
+      },
+      {
+        "threshold_s": 1.5,
+        "min_duration_s": 1.5,
+        "n_events": 17
+      },
+      {
+        "threshold_s": 1.5,
+        "min_duration_s": 2.0,
+        "n_events": 8
+      },
+      {
+        "threshold_s": 2.0,
+        "min_duration_s": 0.5,
+        "n_events": 43
+      },
+      {
+        "threshold_s": 2.0,
+        "min_duration_s": 1.0,
+        "n_events": 33
+      },
+      {
+        "threshold_s": 2.0,
+        "min_duration_s": 1.5,
+        "n_events": 23
+      },
+      {
+        "threshold_s": 2.0,
+        "min_duration_s": 2.0,
+        "n_events": 11
+      }
+    ]
+  }
+}

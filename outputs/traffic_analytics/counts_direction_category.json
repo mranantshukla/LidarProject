@@ -1,0 +1,182 @@
+{
+  "table": [
+    {
+      "Group": "Motor vehicles",
+      "Vehicle Category": "Two-wheeler",
+      "Direction A": 24,
+      "Direction B": 80,
+      "Total": 104
+    },
+    {
+      "Group": "Motor vehicles",
+      "Vehicle Category": "Car",
+      "Direction A": 1,
+      "Direction B": 7,
+      "Total": 8
+    },
+    {
+      "Group": "Motor vehicles",
+      "Vehicle Category": "SUV/MUV",
+      "Direction A": 0,
+      "Direction B": 0,
+      "Total": 0
+    },
+    {
+      "Group": "Motor vehicles",
+      "Vehicle Category": "LCV",
+      "Direction A": 0,
+      "Direction B": 0,
+      "Total": 0
+    },
+    {
+      "Group": "Motor vehicles",
+      "Vehicle Category": "Bus",
+      "Direction A": 0,
+      "Direction B": 0,
+      "Total": 0
+    },
+    {
+      "Group": "Motor vehicles",
+      "Vehicle Category": "Truck",
+      "Direction A": 0,
+      "Direction B": 0,
+      "Total": 0
+    },
+    {
+      "Group": "Motor vehicles",
+      "Vehicle Category": "Other-motor",
+      "Direction A": 0,
+      "Direction B": 3,
+      "Total": 3
+    },
+    {
+      "Group": "Motor vehicles",
+      "Vehicle Category": "Subtotal motor vehicles",
+      "Direction A": 25,
+      "Direction B": 90,
+      "Total": 115
+    },
+    {
+      "Group": "Non-motorized",
+      "Vehicle Category": "Bicycle",
+      "Direction A": 1,
+      "Direction B": 6,
+      "Total": 7
+    },
+    {
+      "Group": "Non-motorized",
+      "Vehicle Category": "Pedestrian",
+      "Direction A": 3,
+      "Direction B": 7,
+      "Total": 10
+    },
+    {
+      "Group": "Non-motorized",
+      "Vehicle Category": "Subtotal non-motorized",
+      "Direction A": 4,
+      "Direction B": 13,
+      "Total": 17
+    },
+    {
+      "Group": "Unknown",
+      "Vehicle Category": "Uncertain",
+      "Direction A": 3,
+      "Direction B": 21,
+      "Total": 24
+    },
+    {
+      "Group": "All",
+      "Vehicle Category": "Total",
+      "Direction A": 32,
+      "Direction B": 124,
+      "Total": 156
+    }
+  ],
+  "counts_by_group": [
+    {
+      "group": "motor_vehicle",
+      "Direction A": 25,
+      "Direction B": 90,
+      "Total": 115
+    },
+    {
+      "group": "non_motorized",
+      "Direction A": 4,
+      "Direction B": 13,
+      "Total": 17
+    },
+    {
+      "group": "unknown",
+      "Direction A": 3,
+      "Direction B": 21,
+      "Total": 24
+    },
+    {
+      "group": "all",
+      "Direction A": 32,
+      "Direction B": 124,
+      "Total": 156
+    }
+  ],
+  "counts_entry_exit": [
+    {
+      "group": "motor_vehicle",
+      "Entry": null,
+      "Exit": null,
+      "Direction A (mapping unconfirmed)": 25,
+      "Direction B (mapping unconfirmed)": 90,
+      "Total": 115,
+      "entry_direction": null,
+      "status": "unconfirmed"
+    },
+    {
+      "group": "non_motorized",
+      "Entry": null,
+      "Exit": null,
+      "Direction A (mapping unconfirmed)": 4,
+      "Direction B (mapping unconfirmed)": 13,
+      "Total": 17,
+      "entry_direction": null,
+      "status": "unconfirmed"
+    },
+    {
+      "group": "unknown",
+      "Entry": null,
+      "Exit": null,
+      "Direction A (mapping unconfirmed)": 3,
+      "Direction B (mapping unconfirmed)": 21,
+      "Total": 24,
+      "entry_direction": null,
+      "status": "unconfirmed"
+    },
+    {
+      "group": "all",
+      "Entry": null,
+      "Exit": null,
+      "Direction A (mapping unconfirmed)": 32,
+      "Direction B (mapping unconfirmed)": 124,
+      "Total": 156,
+      "entry_direction": null,
+      "status": "unconfirmed"
+    }
+  ],
+  "entry_exit_status": "unconfirmed",
+  "note": "groups (motor_vehicle / non_motorized / unknown) are kept in separate blocks",
+  "direction_labels": {
+    "A": "A: left -> right as seen from the sensor (toward -y), while moving away from the sensor; heading -69 deg in level XY",
+    "B": "B: right -> left as seen from the sensor (toward +y), while approaching the sensor; heading +111 deg in level XY"
+  },
+  "count_direction_A": 32,
+  "count_direction_B": 124,
+  "counting_line_s": -6.5,
+  "n_events": 156,
+  "n_events_from_merged_fragments": 0,
+  "ab_chains_not_counted": {
+    "n": 6,
+    "reasons": {
+      "starts after the line": 5,
+      "ends before the line": 1
+    }
+  },
+  "categories_heuristic": true
+}

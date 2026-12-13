@@ -1,0 +1,7 @@
+{
+ "frames": 2999,
+ "frame_stride": 1,
+ "percentile": 70,
+ "spread_dq": 30,
+ "min_valid_frac": 0.2
+}

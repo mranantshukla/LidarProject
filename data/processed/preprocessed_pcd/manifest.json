@@ -1,0 +1,399 @@
+{
+  "frame": "level (lidartg.geometry.to_level)",
+  "fields": [
+    "x",
+    "y",
+    "z",
+    "intensity",
+    "height_above_ground"
+  ],
+  "params": {
+    "min_range_m": 0.3,
+    "max_range_m": 200.0,
+    "roi": {
+      "x_range": [
+        -3.0,
+        32.0
+      ],
+      "y_range": [
+        -50.0,
+        20.0
+      ],
+      "h_range": [
+        -0.5,
+        4.5
+      ]
+    },
+    "statistical_outlier": {
+      "enabled": true,
+      "k": 8,
+      "std_ratio": 3.0,
+      "range_adaptive": true
+    },
+    "radius_outlier": {
+      "enabled": true,
+      "radius_m": 0.25,
+      "range_scale": 0.02,
+      "min_neighbors": 2
+    },
+    "voxel_m": 0.08,
+    "batch_frames": 250,
+    "fg_margin_m": 0.5,
+    "fg_margin_rel": 0.03,
+    "fg_min_height_m": 0.3
+  },
+  "frames": [
+    {
+      "frame": 315,
+      "category": "empty",
+      "file": "data\\processed\\preprocessed_pcd\\f0315.pcd",
+      "n_points": 13980,
+      "t_rel_s": 31.499993500998244,
+      "wall_ts": 1791893131.4092114,
+      "counts": {
+        "raw": 23538,
+        "valid": 23538,
+        "roi": 19267,
+        "sor": 19136,
+        "ror": 19116,
+        "voxel": 13980
+      }
+    },
+    {
+      "frame": 905,
+      "category": "empty",
+      "file": "data\\processed\\preprocessed_pcd\\f0905.pcd",
+      "n_points": 14018,
+      "t_rel_s": 90.49999300099444,
+      "wall_ts": 1791893190.408218,
+      "counts": {
+        "raw": 23585,
+        "valid": 23585,
+        "roi": 19302,
+        "sor": 19178,
+        "ror": 19153,
+        "voxel": 14018
+      }
+    },
+    {
+      "frame": 2033,
+      "category": "empty",
+      "file": "data\\processed\\preprocessed_pcd\\f2033.pcd",
+      "n_points": 14003,
+      "t_rel_s": 203.299993001041,
+      "wall_ts": 1791893303.210453,
+      "counts": {
+        "raw": 23563,
+        "valid": 23563,
+        "roi": 19290,
+        "sor": 19168,
+        "ror": 19146,
+        "voxel": 14003
+      }
+    },
+    {
+      "frame": 2261,
+      "category": "empty",
+      "file": "data\\processed\\preprocessed_pcd\\f2261.pcd",
+      "n_points": 14035,
+      "t_rel_s": 226.09999300097115,
+      "wall_ts": 1791893326.01097,
+      "counts": {
+        "raw": 23583,
+        "valid": 23583,
+        "roi": 19301,
+        "sor": 19195,
+        "ror": 19169,
+        "voxel": 14035
+      }
+    },
+    {
+      "frame": 688,
+      "category": "single_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f0688.pcd",
+      "n_points": 13975,
+      "t_rel_s": 68.79999400081579,
+      "wall_ts": 1791893168.708238,
+      "counts": {
+        "raw": 23602,
+        "valid": 23602,
+        "roi": 19301,
+        "sor": 19165,
+        "ror": 19131,
+        "voxel": 13975
+      }
+    },
+    {
+      "frame": 1066,
+      "category": "single_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f1066.pcd",
+      "n_points": 13968,
+      "t_rel_s": 106.59999350097496,
+      "wall_ts": 1791893206.5084555,
+      "counts": {
+        "raw": 23550,
+        "valid": 23550,
+        "roi": 19270,
+        "sor": 19142,
+        "ror": 19126,
+        "voxel": 13968
+      }
+    },
+    {
+      "frame": 2165,
+      "category": "single_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f2165.pcd",
+      "n_points": 13964,
+      "t_rel_s": 216.49999300099444,
+      "wall_ts": 1791893316.410739,
+      "counts": {
+        "raw": 23545,
+        "valid": 23545,
+        "roi": 19254,
+        "sor": 19141,
+        "ror": 19129,
+        "voxel": 13964
+      }
+    },
+    {
+      "frame": 2938,
+      "category": "single_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f2938.pcd",
+      "n_points": 13865,
+      "t_rel_s": 293.7999935009284,
+      "wall_ts": 1791893393.7121763,
+      "counts": {
+        "raw": 23499,
+        "valid": 23499,
+        "roi": 19198,
+        "sor": 19072,
+        "ror": 19058,
+        "voxel": 13865
+      }
+    },
+    {
+      "frame": 95,
+      "category": "multiple_vehicles",
+      "file": "data\\processed\\preprocessed_pcd\\f0095.pcd",
+      "n_points": 13638,
+      "t_rel_s": 9.499993500998244,
+      "wall_ts": 1791893109.4076457,
+      "counts": {
+        "raw": 23251,
+        "valid": 23251,
+        "roi": 18938,
+        "sor": 18749,
+        "ror": 18731,
+        "voxel": 13638
+      }
+    },
+    {
+      "frame": 1296,
+      "category": "multiple_vehicles",
+      "file": "data\\processed\\preprocessed_pcd\\f1296.pcd",
+      "n_points": 13630,
+      "t_rel_s": 129.59999400086235,
+      "wall_ts": 1791893229.5092108,
+      "counts": {
+        "raw": 23316,
+        "valid": 23316,
+        "roi": 19009,
+        "sor": 18853,
+        "ror": 18824,
+        "voxel": 13630
+      }
+    },
+    {
+      "frame": 1587,
+      "category": "multiple_vehicles",
+      "file": "data\\processed\\preprocessed_pcd\\f1587.pcd",
+      "n_points": 13552,
+      "t_rel_s": 158.69999350095168,
+      "wall_ts": 1791893258.6096604,
+      "counts": {
+        "raw": 23406,
+        "valid": 23406,
+        "roi": 19130,
+        "sor": 19002,
+        "ror": 18968,
+        "voxel": 13552
+      }
+    },
+    {
+      "frame": 2898,
+      "category": "multiple_vehicles",
+      "file": "data\\processed\\preprocessed_pcd\\f2898.pcd",
+      "n_points": 13466,
+      "t_rel_s": 289.7999935009284,
+      "wall_ts": 1791893389.7121303,
+      "counts": {
+        "raw": 23362,
+        "valid": 23362,
+        "roi": 19096,
+        "sor": 18945,
+        "ror": 18919,
+        "voxel": 13466
+      }
+    },
+    {
+      "frame": 1445,
+      "category": "large_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f1445.pcd",
+      "n_points": 13716,
+      "t_rel_s": 144.49999300099444,
+      "wall_ts": 1791893244.409624,
+      "counts": {
+        "raw": 23658,
+        "valid": 23658,
+        "roi": 19372,
+        "sor": 19245,
+        "ror": 19232,
+        "voxel": 13716
+      }
+    },
+    {
+      "frame": 1475,
+      "category": "large_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f1475.pcd",
+      "n_points": 13266,
+      "t_rel_s": 147.49999350099824,
+      "wall_ts": 1791893247.4098215,
+      "counts": {
+        "raw": 23434,
+        "valid": 23434,
+        "roi": 19163,
+        "sor": 19044,
+        "ror": 19012,
+        "voxel": 13266
+      }
+    },
+    {
+      "frame": 440,
+      "category": "entering_leaving_fov",
+      "file": "data\\processed\\preprocessed_pcd\\f0440.pcd",
+      "n_points": 13608,
+      "t_rel_s": 43.99999350088183,
+      "wall_ts": 1791893143.9077935,
+      "counts": {
+        "raw": 23523,
+        "valid": 23523,
+        "roi": 19215,
+        "sor": 19083,
+        "ror": 19060,
+        "voxel": 13608
+      }
+    },
+    {
+      "frame": 759,
+      "category": "entering_leaving_fov",
+      "file": "data\\processed\\preprocessed_pcd\\f0759.pcd",
+      "n_points": 13663,
+      "t_rel_s": 75.89999350090511,
+      "wall_ts": 1791893175.8081195,
+      "counts": {
+        "raw": 23534,
+        "valid": 23534,
+        "roi": 19229,
+        "sor": 19109,
+        "ror": 19078,
+        "voxel": 13663
+      }
+    },
+    {
+      "frame": 1864,
+      "category": "entering_leaving_fov",
+      "file": "data\\processed\\preprocessed_pcd\\f1864.pcd",
+      "n_points": 13432,
+      "t_rel_s": 186.3999940009089,
+      "wall_ts": 1791893286.310207,
+      "counts": {
+        "raw": 23239,
+        "valid": 23239,
+        "roi": 18948,
+        "sor": 18750,
+        "ror": 18729,
+        "voxel": 13432
+      }
+    },
+    {
+      "frame": 2631,
+      "category": "entering_leaving_fov",
+      "file": "data\\processed\\preprocessed_pcd\\f2631.pcd",
+      "n_points": 12766,
+      "t_rel_s": 263.09999350085855,
+      "wall_ts": 1791893363.0117035,
+      "counts": {
+        "raw": 23382,
+        "valid": 23382,
+        "roi": 19104,
+        "sor": 18977,
+        "ror": 18949,
+        "voxel": 12766
+      }
+    },
+    {
+      "frame": 161,
+      "category": "near_field_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f0161.pcd",
+      "n_points": 13604,
+      "t_rel_s": 16.099993000971153,
+      "wall_ts": 1791893116.007889,
+      "counts": {
+        "raw": 23419,
+        "valid": 23419,
+        "roi": 19121,
+        "sor": 18998,
+        "ror": 18976,
+        "voxel": 13604
+      }
+    },
+    {
+      "frame": 975,
+      "category": "near_field_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f0975.pcd",
+      "n_points": 13561,
+      "t_rel_s": 97.49999350099824,
+      "wall_ts": 1791893197.4085357,
+      "counts": {
+        "raw": 23416,
+        "valid": 23416,
+        "roi": 19149,
+        "sor": 19019,
+        "ror": 18989,
+        "voxel": 13561
+      }
+    },
+    {
+      "frame": 1895,
+      "category": "near_field_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f1895.pcd",
+      "n_points": 13603,
+      "t_rel_s": 189.49999350099824,
+      "wall_ts": 1791893289.4102705,
+      "counts": {
+        "raw": 23490,
+        "valid": 23490,
+        "roi": 19197,
+        "sor": 19064,
+        "ror": 19041,
+        "voxel": 13603
+      }
+    },
+    {
+      "frame": 2751,
+      "category": "near_field_vehicle",
+      "file": "data\\processed\\preprocessed_pcd\\f2751.pcd",
+      "n_points": 13668,
+      "t_rel_s": 275.09999350085855,
+      "wall_ts": 1791893375.0119283,
+      "counts": {
+        "raw": 23391,
+        "valid": 23391,
+        "roi": 19112,
+        "sor": 18986,
+        "ror": 18960,
+        "voxel": 13668
+      }
+    }
+  ]
+}

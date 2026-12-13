@@ -1,0 +1,1101 @@
+{
+  "decoded": {
+    "status": "ok",
+    "frames": 3001,
+    "usable_frames": 2999,
+    "valid_points_per_frame": {
+      "median": 23528.0,
+      "p1": 23248.88,
+      "min": 22994,
+      "max": 23700
+    },
+    "frame_interval_s": {
+      "median": 0.09999999997671694,
+      "min": 0.09999300097115338,
+      "max": 0.10000099986791611
+    },
+    "temperature_c": [
+      53,
+      54
+    ],
+    "duration_s": 299.99999300099444,
+    "packets_missing": 327,
+    "direction_mismatch_packets": 0,
+    "range_percentiles_m": {
+      "p1": 3.05,
+      "p50": 7.32,
+      "p95": 23.43,
+      "p99": 39.81,
+      "max": 67.15
+    }
+  },
+  "ground": {
+    "status": "ok",
+    "height_m": 2.6327443682961023,
+    "pitch_deg": 20.61633575749887,
+    "roll_deg": 1.0363936558909215,
+    "inlier_rmse_m": 0.0350265120722403,
+    "imu_pitch_diff_deg": 0.12633575749887171,
+    "segmentation_params": {
+      "base": 0.12,
+      "slope": 0.00525322953827374,
+      "max_thr": 0.35,
+      "below": -0.5
+    },
+    "bg_ground_recall": 0.9978256698855279,
+    "foreground_px_labelled_ground_median": 0.03674540682414698,
+    "upstream_checks_passed": "9/9"
+  },
+  "ground_preservation": {
+    "status": "ok",
+    "frame_label": "level frame (ground_calibration.json)",
+    "n_detections_sampled": 248,
+    "n_frames_sampled": 80,
+    "moving_points_in_boxes_labelled_ground": {
+      "median": 0.0,
+      "p90": 0.08787409700722394,
+      "mean_weighted": 0.004366606084924588
+    },
+    "footprint_points_near_ground_frac": {
+      "median": 0.3557072163981332,
+      "p90": 0.6247554410023187
+    },
+    "detections_mostly_ground_frac": 0.18951612903225806,
+    "note": "A2 ground segmentation (lidartg.ground.segment_ground with 08 params) applied to sampled frames; moving points = background-subtracted pixels (range < median background - drop)"
+  },
+  "box_fit": {
+    "status": "ok",
+    "n": 248,
+    "length_residual_m": {
+      "median": 0.10082513093948364,
+      "p10": 0.005424910783767705,
+      "p90": 0.2797700643539429
+    },
+    "width_residual_m": {
+      "median": 0.02710588276386261,
+      "p10": -0.03480947166681289,
+      "p90": 0.12023331522941594
+    },
+    "height_residual_m": {
+      "median": 0.0030733346939086914,
+      "p10": -9.894371032714502e-07,
+      "p90": 0.013413774967193608
+    },
+    "non_ground_points_inside_box_frac": {
+      "median": 1.0,
+      "p10": 0.9792626728110599
+    },
+    "definition": "residual = box extent - (p98 - p2) extent of non-ground points in the box footprint (+0.3 m margin) along the box axes; positive = box larger than points"
+  },
+  "detection_consistency": {
+    "status": "ok",
+    "detections_total": 8894,
+    "frames_with_detections": 2842,
+    "per_frame": {
+      "mean": 2.9656552184061353,
+      "median": 3.0,
+      "max": 9
+    },
+    "frame_to_frame_abs_change": {
+      "median": 0.0,
+      "p95": 1.0
+    },
+    "class_counts": {
+      "two_wheeler": 4239,
+      "pedestrian": 4022,
+      "unknown": 383,
+      "car": 194,
+      "large_vehicle": 56
+    },
+    "truncated_frac": 0.3358443894760513,
+    "detection_vs_track_filtered_residual_m": {
+      "median": 0.08521003460771542,
+      "p90": 0.4077211384219161,
+      "n": 8894
+    },
+    "per_track_length_cv": {
+      "median": 0.2651912990086093,
+      "p90": 0.3961328779254054,
+      "tracks": 181
+    }
+  },
+  "id_stability": {
+    "status": "ok",
+    "tracks_total": 193,
+    "tracks_confirmed": 180,
+    "confirmed_duration_s": {
+      "median": 3.7830500000000002,
+      "p10": 2.4741500000000003,
+      "p90": 8.72106
+    },
+    "confirmed_shorter_than_1s_frac": 0.022222222222222223,
+    "confirmed_disp_m": {
+      "median": 22.80205,
+      "p90": 33.12368
+    },
+    "fragmentation_candidates": 33,
+    "fragmentation_candidate_rate": 0.18333333333333332,
+    "fragmentation_examples": [
+      [
+        10,
+        12,
+        0.19819999998435378,
+        4.94820091952621
+      ],
+      [
+        21,
+        26,
+        1.2304000000003725,
+        8.39990332920564
+      ],
+      [
+        22,
+        26,
+        0.5226999999722466,
+        7.06998860678007
+      ],
+      [
+        23,
+        28,
+        1.2192999999970198,
+        6.123583781577582
+      ],
+      [
+        25,
+        28,
+        0.3229999999748543,
+        5.7672190499407945
+      ],
+      [
+        27,
+        31,
+        0.10110000008717179,
+        2.072183543994113
+      ],
+      [
+        29,
+        31,
+        0.9147000000812113,
+        3.1120169697480766
+      ],
+      [
+        53,
+        54,
+        1.2125999999698251,
+        4.077665676585073
+      ],
+      [
+        71,
+        73,
+        0.010899999993853271,
+        3.531349369575318
+      ],
+      [
+        77,
+        84,
+        0.8302999999141321,
+        3.9952052825856144
+      ],
+      [
+        77,
+        85,
+        0.935399999958463,
+        5.486464195636384
+      ],
+      [
+        78,
+        88,
+        0.6027000000467524,
+        3.240126309266354
+      ],
+      [
+        80,
+        89,
+        1.1969999999273568,
+        6.355417642452775
+      ],
+      [
+        84,
+        88,
+        1.0002999999560416,
+        2.3152832396922847
+      ],
+      [
+        93,
+        100,
+        0.1128000000026077,
+        3.3261609296604995
+      ]
+    ],
+    "definition": "candidate = confirmed track ending and another confirmed track starting within 1.5 s and within 4.0 m + speed*gap of its last position (possible ID switch/fragmentation; A5's linking step may merge these before counting)",
+    "linking_columns_in_track_direction": []
+  },
+  "road": {
+    "status": "ok",
+    "axis": [
+      0.3519183475857769,
+      -0.9360307028257654
+    ],
+    "axis_angle_deg_level_xy": -69.39530520562019,
+    "n_tracks_disp_gt_8m": 165,
+    "track_vs_axis_angle_deg": {
+      "median": 1.4577658741598318,
+      "p90": 4.303392894715762,
+      "within_20deg_frac": 0.9818181818181818
+    },
+    "counting_line_s": -6.5,
+    "lanes": [
+      {
+        "id": "B1",
+        "direction": "B",
+        "d_min": -4.132590557043546,
+        "d_max": 0.6966205896070565,
+        "d_center": -1.1937750828372977,
+        "d_sd": 0.8780464581749011,
+        "n_tracks": 124
+      },
+      {
+        "id": "A1",
+        "direction": "A",
+        "d_min": 1.3466361273529017,
+        "d_max": 5.1791932859790615,
+        "d_center": 3.175923301524156,
+        "d_sd": 0.7757987030492487,
+        "n_tracks": 36
+      }
+    ],
+    "direction_labels": {
+      "A": "A: left -> right as seen from the sensor (toward -y), while moving away from the sensor; heading -69 deg in level XY",
+      "B": "B: right -> left as seen from the sensor (toward +y), while approaching the sensor; heading +111 deg in level XY"
+    },
+    "entry_exit_status": "unconfirmed"
+  },
+  "direction": {
+    "status": "ok",
+    "direction_counts_tracks": {
+      "B": 129,
+      "A": 36,
+      "uncertain": 26,
+      "stationary": 2
+    },
+    "displacement_sign_consistency": 1.0,
+    "n_moving_classified": 165,
+    "lane_side_consistency": 1.0,
+    "lane_side_note": "fraction of A/B tracks whose mid-trajectory lateral offset lies in a lane of the same direction"
+  },
+  "counting": {
+    "status": "ok",
+    "crossings_total": 156,
+    "by_direction": {
+      "B": 124,
+      "A": 32
+    },
+    "by_direction_group": {
+      "A": {
+        "motor_vehicle": 25,
+        "non_motorized": 4,
+        "unknown": 3
+      },
+      "B": {
+        "motor_vehicle": 90,
+        "non_motorized": 13,
+        "unknown": 21
+      }
+    },
+    "by_direction_category": {
+      "A": {
+        "Bicycle": 1,
+        "Car": 1,
+        "Other-motor": 0,
+        "Pedestrian": 3,
+        "Two-wheeler": 24,
+        "Uncertain": 3
+      },
+      "B": {
+        "Bicycle": 6,
+        "Car": 7,
+        "Other-motor": 3,
+        "Pedestrian": 7,
+        "Two-wheeler": 80,
+        "Uncertain": 21
+      }
+    },
+    "tracks_counted_more_than_once": 0,
+    "near_simultaneous_same_lane_pairs_lt_0_5s": 18,
+    "near_simultaneous_note": "pairs of crossings in the same direction+lane < 0.5 s apart: physically implausible for distinct vehicles -> likely duplicates (reported, not removed)",
+    "crossing_speed_mps": {
+      "median": 6.02001575156525,
+      "p5": 1.1865946202290611,
+      "p95": 8.53613395452762,
+      "over_limit_frac": 0.0
+    },
+    "counts_json": {
+      "table": [
+        {
+          "Group": "Motor vehicles",
+          "Vehicle Category": "Two-wheeler",
+          "Direction A": 24,
+          "Direction B": 80,
+          "Total": 104
+        },
+        {
+          "Group": "Motor vehicles",
+          "Vehicle Category": "Car",
+          "Direction A": 1,
+          "Direction B": 7,
+          "Total": 8
+        },
+        {
+          "Group": "Motor vehicles",
+          "Vehicle Category": "SUV/MUV",
+          "Direction A": 0,
+          "Direction B": 0,
+          "Total": 0
+        },
+        {
+          "Group": "Motor vehicles",
+          "Vehicle Category": "LCV",
+          "Direction A": 0,
+          "Direction B": 0,
+          "Total": 0
+        },
+        {
+          "Group": "Motor vehicles",
+          "Vehicle Category": "Bus",
+          "Direction A": 0,
+          "Direction B": 0,
+          "Total": 0
+        },
+        {
+          "Group": "Motor vehicles",
+          "Vehicle Category": "Truck",
+          "Direction A": 0,
+          "Direction B": 0,
+          "Total": 0
+        },
+        {
+          "Group": "Motor vehicles",
+          "Vehicle Category": "Other-motor",
+          "Direction A": 0,
+          "Direction B": 3,
+          "Total": 3
+        },
+        {
+          "Group": "Motor vehicles",
+          "Vehicle Category": "Subtotal motor vehicles",
+          "Direction A": 25,
+          "Direction B": 90,
+          "Total": 115
+        },
+        {
+          "Group": "Non-motorized",
+          "Vehicle Category": "Bicycle",
+          "Direction A": 1,
+          "Direction B": 6,
+          "Total": 7
+        },
+        {
+          "Group": "Non-motorized",
+          "Vehicle Category": "Pedestrian",
+          "Direction A": 3,
+          "Direction B": 7,
+          "Total": 10
+        },
+        {
+          "Group": "Non-motorized",
+          "Vehicle Category": "Subtotal non-motorized",
+          "Direction A": 4,
+          "Direction B": 13,
+          "Total": 17
+        },
+        {
+          "Group": "Unknown",
+          "Vehicle Category": "Uncertain",
+          "Direction A": 3,
+          "Direction B": 21,
+          "Total": 24
+        },
+        {
+          "Group": "All",
+          "Vehicle Category": "Total",
+          "Direction A": 32,
+          "Direction B": 124,
+          "Total": 156
+        }
+      ],
+      "counts_by_group": [
+        {
+          "group": "motor_vehicle",
+          "Direction A": 25,
+          "Direction B": 90,
+          "Total": 115
+        },
+        {
+          "group": "non_motorized",
+          "Direction A": 4,
+          "Direction B": 13,
+          "Total": 17
+        },
+        {
+          "group": "unknown",
+          "Direction A": 3,
+          "Direction B": 21,
+          "Total": 24
+        },
+        {
+          "group": "all",
+          "Direction A": 32,
+          "Direction B": 124,
+          "Total": 156
+        }
+      ],
+      "counts_entry_exit": [
+        {
+          "group": "motor_vehicle",
+          "Entry": null,
+          "Exit": null,
+          "Direction A (mapping unconfirmed)": 25,
+          "Direction B (mapping unconfirmed)": 90,
+          "Total": 115,
+          "entry_direction": null,
+          "status": "unconfirmed"
+        },
+        {
+          "group": "non_motorized",
+          "Entry": null,
+          "Exit": null,
+          "Direction A (mapping unconfirmed)": 4,
+          "Direction B (mapping unconfirmed)": 13,
+          "Total": 17,
+          "entry_direction": null,
+          "status": "unconfirmed"
+        },
+        {
+          "group": "unknown",
+          "Entry": null,
+          "Exit": null,
+          "Direction A (mapping unconfirmed)": 3,
+          "Direction B (mapping unconfirmed)": 21,
+          "Total": 24,
+          "entry_direction": null,
+          "status": "unconfirmed"
+        },
+        {
+          "group": "all",
+          "Entry": null,
+          "Exit": null,
+          "Direction A (mapping unconfirmed)": 32,
+          "Direction B (mapping unconfirmed)": 124,
+          "Total": 156,
+          "entry_direction": null,
+          "status": "unconfirmed"
+        }
+      ],
+      "entry_exit_status": "unconfirmed",
+      "note": "groups (motor_vehicle / non_motorized / unknown) are kept in separate blocks",
+      "direction_labels": {
+        "A": "A: left -> right as seen from the sensor (toward -y), while moving away from the sensor; heading -69 deg in level XY",
+        "B": "B: right -> left as seen from the sensor (toward +y), while approaching the sensor; heading +111 deg in level XY"
+      },
+      "count_direction_A": 32,
+      "count_direction_B": 124,
+      "counting_line_s": -6.5,
+      "n_events": 156,
+      "n_events_from_merged_fragments": 0,
+      "ab_chains_not_counted": {
+        "n": 6,
+        "reasons": {
+          "starts after the line": 5,
+          "ends before the line": 1
+        }
+      },
+      "categories_heuristic": true
+    }
+  },
+  "size": {
+    "status": "ok",
+    "category_counts_tracks": {
+      "Two-wheeler": 112,
+      "Uncertain": 32,
+      "Pedestrian": 12,
+      "Car": 9,
+      "Bicycle": 9,
+      "Other-motor": 5,
+      "Truck": 1
+    },
+    "per_category": {
+      "Bicycle": {
+        "l_median": 1.64006,
+        "w_median": 0.5735,
+        "h_median": 1.627,
+        "l_p10_p90": [
+          1.2783200000000003,
+          2.036026
+        ],
+        "h_p10_p90": [
+          1.463632,
+          1.6790399999999999
+        ]
+      },
+      "Car": {
+        "l_median": 3.3914500000000003,
+        "w_median": 1.74532,
+        "h_median": 1.57436,
+        "l_p10_p90": [
+          1.916008,
+          3.929958
+        ],
+        "h_p10_p90": [
+          1.475432,
+          1.654524
+        ]
+      },
+      "Other-motor": {
+        "l_median": 2.8197,
+        "w_median": 0.9512,
+        "h_median": 1.64005,
+        "l_p10_p90": [
+          2.289732,
+          3.30023
+        ],
+        "h_p10_p90": [
+          1.57133,
+          2.580364
+        ]
+      },
+      "Pedestrian": {
+        "l_median": 0.667855,
+        "w_median": 0.402155,
+        "h_median": 1.6359650000000001,
+        "l_p10_p90": [
+          0.5826570000000001,
+          0.715066
+        ],
+        "h_p10_p90": [
+          1.418495,
+          1.725726
+        ]
+      },
+      "Truck": {
+        "l_median": 6.77094,
+        "w_median": 2.41445,
+        "h_median": 2.68546,
+        "l_p10_p90": [
+          6.77094,
+          6.77094
+        ],
+        "h_p10_p90": [
+          2.68546,
+          2.68546
+        ]
+      },
+      "Two-wheeler": {
+        "l_median": 1.80109,
+        "w_median": 0.62717,
+        "h_median": 1.52063,
+        "l_p10_p90": [
+          1.5931339999999998,
+          1.913272
+        ],
+        "h_p10_p90": [
+          1.449783,
+          1.573717
+        ]
+      },
+      "Uncertain": {
+        "l_median": 1.67009,
+        "w_median": 0.59109,
+        "h_median": 1.591955,
+        "l_p10_p90": [
+          1.436226,
+          1.84017
+        ],
+        "h_p10_p90": [
+          1.439316,
+          1.650762
+        ]
+      }
+    },
+    "implausible_size_frac": 0.0,
+    "implausible_definition": "l > 22.0 m or w > 3.5 m or h > 4.8 m or l/h < 0.3 m",
+    "confidence_levels": {
+      "medium": 76,
+      "high": 49,
+      "none": 32,
+      "low": 23
+    }
+  },
+  "headway": {
+    "status": "ok",
+    "summary_keys": [
+      "preliminary",
+      "note",
+      "thresholds",
+      "method",
+      "scope",
+      "entry_exit",
+      "direction_descriptions",
+      "per_direction",
+      "context_motor_behind_bicycle",
+      "tracked_vehicles",
+      "vehicles_per_direction",
+      "direction_labels",
+      "n_pairs",
+      "n_pairs_simultaneous",
+      "n_pairs_sequential",
+      "n_crossings",
+      "excluded_not_following",
+      "n_events",
+      "n_candidates",
+      "n_lane_changes",
+      "length_sources",
+      "headway_hist",
+      "spacing_stats",
+      "observation_zone",
+      "sensitivity"
+    ],
+    "preliminary": true,
+    "columns": [
+      "k",
+      "t",
+      "direction",
+      "lane",
+      "lead_id",
+      "follow_id",
+      "lead_p",
+      "follow_p",
+      "lead_front_p",
+      "follow_front_p",
+      "lead_v",
+      "follow_v",
+      "lead_len",
+      "follow_len",
+      "lead_d",
+      "follow_d",
+      "lead_observed",
+      "follow_observed",
+      "lead_truncated",
+      "follow_truncated",
+      "lateral_offset_m",
+      "f2f_m",
+      "space_headway_m",
+      "gap_m",
+      "gap_direct_m",
+      "gap_centre_m",
+      "rel_speed_mps",
+      "time_gap_s",
+      "inst_headway_s",
+      "ttc_s",
+      "configuration",
+      "traffic_state",
+      "occ_follow_frac",
+      "occ_lead_frac",
+      "both_confirmed",
+      "segment",
+      "pair_id",
+      "wall_time_ist"
+    ],
+    "n_rows": 928,
+    "negative_gap_frac_all": 0.0334051724137931,
+    "configuration_counts": {
+      "in_line": 603,
+      "staggered": 294,
+      "overlap": 17,
+      "side_by_side": 14
+    },
+    "negative_gap_frac_in_line": 0.0,
+    "negative_gap_note": "negative gaps are physically possible for staggered / side-by-side pairs (mixed traffic, two-wheelers) but not for in-line pairs",
+    "gap_minus_(front_to_front_minus_lead_length)_m": {
+      "median": 0.0,
+      "p99_abs": 0.0001000000000015433
+    },
+    "headway_vs_gap_over_follower_speed": {
+      "median_rel_diff": -1.5248940808044443e-06,
+      "p90_abs_rel_diff": 5.309422914981198e-05,
+      "n": 924
+    },
+    "reference_point_note": "headway compared with gap / follower speed at the same sample: agreement means gap and headway use the same reference points (rear of lead / front of follower)"
+  },
+  "manual": {
+    "status": "ok",
+    "counting_line_note": "manual counts read at s0 = -6.5 m; current road_model counting_line_s = -6.5 m",
+    "method": "For 4 fixed 30-s intervals (chosen in configs/report_viz.yaml before any automated counts existed) I rendered time-space diagrams (time vs position s along the data-derived road axis) of MOVING points only (per-pixel temporal-median background subtraction, z 0.3-5 m), one figure per direction lane band, with the counting line s0; no automated detections, tracks or boxes are drawn. Each road user appears as a streak; I read the time at which each streak's centre crosses s0 (precision ~0.2 s). Ambiguous cases (pairs travelling together, objects at window boundaries, possible split objects) were checked on zoomed BEV contact sheets (0.2-0.4 s steps, views/manual/zoom_*.png). Group (motor_vehicle / non_motorized / unknown) is my impression from streak slope and size: speed >= 5 m/s or car-sized body -> motor_vehicle; < 3 m/s and small -> non_motorized (pedestrian/bicycle); 3-5 m/s -> unknown (bicycle vs two-wheeler indistinguishable). Speeds are read from the streak slope (+-1 m/s).",
+    "counted_by": "agent A7 (Claude), single annotator, visual reading of rendered images",
+    "intervals": [
+      {
+        "interval": "I1",
+        "t_start_s": 20.0,
+        "t_end_s": 50.0,
+        "per_direction": {
+          "A": {
+            "manual": 2,
+            "manual_uncertain": 0,
+            "automatic": 2,
+            "matched": 2,
+            "missed_by_auto": [],
+            "extra_in_auto": [],
+            "abs_count_error": 0,
+            "by_group": {
+              "motor_vehicle": {
+                "manual": 1,
+                "automatic": 1
+              },
+              "non_motorized": {
+                "manual": 0,
+                "automatic": 0
+              },
+              "unknown": {
+                "manual": 1,
+                "automatic": 1
+              }
+            },
+            "matched_group_agreement": {
+              "n_compared": 2,
+              "same_group": 2
+            }
+          },
+          "B": {
+            "manual": 13,
+            "manual_uncertain": 1,
+            "automatic": 13,
+            "matched": 13,
+            "missed_by_auto": [],
+            "extra_in_auto": [],
+            "abs_count_error": 0,
+            "by_group": {
+              "motor_vehicle": {
+                "manual": 12,
+                "automatic": 12
+              },
+              "non_motorized": {
+                "manual": 1,
+                "automatic": 0
+              },
+              "unknown": {
+                "manual": 0,
+                "automatic": 1
+              }
+            },
+            "matched_group_agreement": {
+              "n_compared": 13,
+              "same_group": 12
+            }
+          }
+        }
+      },
+      {
+        "interval": "I2",
+        "t_start_s": 95.0,
+        "t_end_s": 125.0,
+        "per_direction": {
+          "A": {
+            "manual": 2,
+            "manual_uncertain": 0,
+            "automatic": 2,
+            "matched": 2,
+            "missed_by_auto": [],
+            "extra_in_auto": [],
+            "abs_count_error": 0,
+            "by_group": {
+              "motor_vehicle": {
+                "manual": 2,
+                "automatic": 2
+              },
+              "non_motorized": {
+                "manual": 0,
+                "automatic": 0
+              },
+              "unknown": {
+                "manual": 0,
+                "automatic": 0
+              }
+            },
+            "matched_group_agreement": {
+              "n_compared": 2,
+              "same_group": 2
+            }
+          },
+          "B": {
+            "manual": 8,
+            "manual_uncertain": 1,
+            "automatic": 7,
+            "matched": 7,
+            "missed_by_auto": [
+              125.0
+            ],
+            "extra_in_auto": [],
+            "abs_count_error": 1,
+            "by_group": {
+              "motor_vehicle": {
+                "manual": 5,
+                "automatic": 4
+              },
+              "non_motorized": {
+                "manual": 1,
+                "automatic": 1
+              },
+              "unknown": {
+                "manual": 2,
+                "automatic": 2
+              }
+            },
+            "matched_group_agreement": {
+              "n_compared": 7,
+              "same_group": 7
+            }
+          }
+        }
+      },
+      {
+        "interval": "I3",
+        "t_start_s": 170.0,
+        "t_end_s": 200.0,
+        "per_direction": {
+          "A": {
+            "manual": 5,
+            "manual_uncertain": 0,
+            "automatic": 2,
+            "matched": 2,
+            "missed_by_auto": [
+              178.2,
+              189.1,
+              190.2
+            ],
+            "extra_in_auto": [],
+            "abs_count_error": 3,
+            "by_group": {
+              "motor_vehicle": {
+                "manual": 5,
+                "automatic": 2
+              },
+              "non_motorized": {
+                "manual": 0,
+                "automatic": 0
+              },
+              "unknown": {
+                "manual": 0,
+                "automatic": 0
+              }
+            },
+            "matched_group_agreement": {
+              "n_compared": 2,
+              "same_group": 2
+            }
+          },
+          "B": {
+            "manual": 17,
+            "manual_uncertain": 1,
+            "automatic": 14,
+            "matched": 14,
+            "missed_by_auto": [
+              174.7,
+              185.4,
+              187.0
+            ],
+            "extra_in_auto": [],
+            "abs_count_error": 3,
+            "by_group": {
+              "motor_vehicle": {
+                "manual": 12,
+                "automatic": 8
+              },
+              "non_motorized": {
+                "manual": 2,
+                "automatic": 2
+              },
+              "unknown": {
+                "manual": 3,
+                "automatic": 4
+              }
+            },
+            "matched_group_agreement": {
+              "n_compared": 14,
+              "same_group": 12
+            }
+          }
+        }
+      },
+      {
+        "interval": "I4",
+        "t_start_s": 245.0,
+        "t_end_s": 275.0,
+        "per_direction": {
+          "A": {
+            "manual": 4,
+            "manual_uncertain": 0,
+            "automatic": 2,
+            "matched": 2,
+            "missed_by_auto": [
+              245.2,
+              256.9
+            ],
+            "extra_in_auto": [],
+            "abs_count_error": 2,
+            "by_group": {
+              "motor_vehicle": {
+                "manual": 2,
+                "automatic": 2
+              },
+              "non_motorized": {
+                "manual": 0,
+                "automatic": 0
+              },
+              "unknown": {
+                "manual": 2,
+                "automatic": 0
+              }
+            },
+            "matched_group_agreement": {
+              "n_compared": 2,
+              "same_group": 1
+            }
+          },
+          "B": {
+            "manual": 10,
+            "manual_uncertain": 2,
+            "automatic": 9,
+            "matched": 9,
+            "missed_by_auto": [
+              253.8
+            ],
+            "extra_in_auto": [],
+            "abs_count_error": 1,
+            "by_group": {
+              "motor_vehicle": {
+                "manual": 6,
+                "automatic": 6
+              },
+              "non_motorized": {
+                "manual": 1,
+                "automatic": 2
+              },
+              "unknown": {
+                "manual": 3,
+                "automatic": 1
+              }
+            },
+            "matched_group_agreement": {
+              "n_compared": 9,
+              "same_group": 7
+            }
+          }
+        }
+      }
+    ],
+    "summary": {
+      "manual": 61,
+      "automatic": 51,
+      "matched": 51,
+      "abs_count_error": 10,
+      "manual_uncertain": 5,
+      "manual_range_note": "manual count 61 includes 5 uncertain crossings; plausible manual range 56-61",
+      "by_group": {
+        "motor_vehicle": {
+          "manual": 45,
+          "automatic": 37
+        },
+        "non_motorized": {
+          "manual": 5,
+          "automatic": 5
+        },
+        "unknown": {
+          "manual": 11,
+          "automatic": 9
+        }
+      },
+      "count_accuracy_pct": 83.60655737704919,
+      "event_match_rate_manual_pct": 83.60655737704919,
+      "auto_events_confirmed_pct": 100.0,
+      "scope": "ONLY the manually verified intervals; not a dataset-wide accuracy"
+    },
+    "time_reference": "manual and automatic times are seconds since the first frame's sensor_ts",
+    "caveat": "manual counts come from visual inspection of rendered point-cloud images by one annotator; uncertain cases are flagged in data/processed/manual_counts.json"
+  },
+  "checks": [
+    {
+      "name": "decoded: >= 99% of frames usable",
+      "ok": true,
+      "detail": "2999/3001"
+    },
+    {
+      "name": "decoded: sensor timestamps strictly increasing at ~10 Hz",
+      "ok": true,
+      "detail": "median dt 0.1000 s, min 0.1000"
+    },
+    {
+      "name": "decoded: usable frames have >= 15k valid points (p1)",
+      "ok": true,
+      "detail": "p1 = 23249"
+    },
+    {
+      "name": "ground removal keeps vehicle points: <= 10% of moving points inside detection boxes labelled ground",
+      "ok": true,
+      "detail": "0.4%"
+    },
+    {
+      "name": "boxes enclose their points: median fraction of footprint non-ground points inside the box >= 0.8",
+      "ok": true,
+      "detail": "1.00"
+    },
+    {
+      "name": "detections consistent with tracks: median det-to-filtered residual <= 1.5 m",
+      "ok": true,
+      "detail": "0.09 m"
+    },
+    {
+      "name": "road axis agrees with trajectories: median angle <= 12.0 deg",
+      "ok": true,
+      "detail": "1.5 deg over 165 tracks"
+    },
+    {
+      "name": "direction labels agree with displacement along the axis (>= 0.95)",
+      "ok": true,
+      "detail": "1.000 of 165"
+    },
+    {
+      "name": "no track counted more than once at the counting line",
+      "ok": true,
+      "detail": "0 tracks with >1 crossing"
+    },
+    {
+      "name": "crossing speeds plausible (< 45.0 m/s for >= 99%)",
+      "ok": true,
+      "detail": "p95 8.5 m/s"
+    },
+    {
+      "name": "size plausibility: <= 5% implausible boxes",
+      "ok": true,
+      "detail": "0.0%"
+    },
+    {
+      "name": "headway: in-line pairs never overlap (gap < -0.5 m for <= 1% of in-line samples)",
+      "ok": true,
+      "detail": "0.00% of 603 in-line samples"
+    },
+    {
+      "name": "headway reference points: gap = front-to-front distance - leader length (rear of leader to front of follower) within 5 cm for 99% of samples",
+      "ok": true,
+      "detail": "p99 |diff| 0.000 m"
+    },
+    {
+      "name": "headway reference points: time gap = gap / follower speed (median relative diff <= 5%)",
+      "ok": true,
+      "detail": "median rel diff -0.000, p90 |rel| 0.000"
+    }
+  ],
+  "inputs_available": {
+    "detections": true,
+    "track_states": true,
+    "tracks_summary": true,
+    "track_direction": true,
+    "vehicle_classes": true,
+    "crossing_events": true,
+    "gap_timeseries": true,
+    "tg_pairs": true,
+    "tg_events": true,
+    "road_model": true,
+    "tg_summary": true,
+    "counts": true
+  },
+  "generated": "2026-12-13T13:02:54+05:30"
+}

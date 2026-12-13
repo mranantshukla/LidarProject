@@ -1,0 +1,160 @@
+{
+  "leader_length": [
+    {
+      "length_delta_m": 0.0,
+      "n_events": 14,
+      "median_time_gap_shift_s": 0.0
+    },
+    {
+      "length_delta_m": -0.5,
+      "n_events": 13,
+      "median_time_gap_shift_s": 0.07697148438054202
+    },
+    {
+      "length_delta_m": 0.5,
+      "n_events": 16,
+      "median_time_gap_shift_s": -0.07697148438054202
+    },
+    {
+      "length_delta_m": 1.0,
+      "n_events": 18,
+      "median_time_gap_shift_s": -0.15394296876108404
+    },
+    {
+      "length_delta_m": 1.5,
+      "n_events": 19,
+      "median_time_gap_shift_s": -0.23091445314162606
+    }
+  ],
+  "leader_length_note": "LiDAR lengths are lower bounds: true gap <= reported gap; +1 m of leader length reduces the time gap by ~0.15 s at the median follower speed",
+  "reference_point": {
+    "median_abs_gap_vs_observed_rear_edge_m": 0.03297123829591442,
+    "median_abs_gap_vs_centre_based_m": 0.21904800789711132,
+    "n_events_observed_rear_edge": 14,
+    "n_events_centre_based": 15
+  },
+  "occlusion": {
+    "frac_samples_occluded": 0.05172413793103448,
+    "median_abs_gap_diff_occluded_m": 0.7975281831249212,
+    "median_abs_gap_diff_clear_m": 0.03089595518427135,
+    "median_follower_ext_occluded_m": null
+  },
+  "tracking": {
+    "gap_jitter_std_m": 0.05405362714394998,
+    "frac_samples_with_coasting": 0.057112068965517244
+  },
+  "timestamps": {
+    "basis": "per-object t vs frame mid-readout time",
+    "n_matched": 925,
+    "median_abs_gap_diff_m": 0.07003364230032627,
+    "p95_abs_gap_diff_m": 0.15514938265537875,
+    "n_events_frame_time": 14
+  },
+  "variable_speed": {
+    "n_pairs_compared": 11,
+    "median_abs_inferred_vs_direct_gap_m": 0.19820029294828512,
+    "follower_speed_cv_median": 0.18774423473612337
+  },
+  "thresholds": [
+    {
+      "threshold_s": 0.5,
+      "min_duration_s": 0.5,
+      "n_events": 5
+    },
+    {
+      "threshold_s": 0.5,
+      "min_duration_s": 1.0,
+      "n_events": 2
+    },
+    {
+      "threshold_s": 0.5,
+      "min_duration_s": 1.5,
+      "n_events": 1
+    },
+    {
+      "threshold_s": 0.5,
+      "min_duration_s": 2.0,
+      "n_events": 0
+    },
+    {
+      "threshold_s": 0.75,
+      "min_duration_s": 0.5,
+      "n_events": 15
+    },
+    {
+      "threshold_s": 0.75,
+      "min_duration_s": 1.0,
+      "n_events": 10
+    },
+    {
+      "threshold_s": 0.75,
+      "min_duration_s": 1.5,
+      "n_events": 5
+    },
+    {
+      "threshold_s": 0.75,
+      "min_duration_s": 2.0,
+      "n_events": 0
+    },
+    {
+      "threshold_s": 1.0,
+      "min_duration_s": 0.5,
+      "n_events": 21
+    },
+    {
+      "threshold_s": 1.0,
+      "min_duration_s": 1.0,
+      "n_events": 14
+    },
+    {
+      "threshold_s": 1.0,
+      "min_duration_s": 1.5,
+      "n_events": 10
+    },
+    {
+      "threshold_s": 1.0,
+      "min_duration_s": 2.0,
+      "n_events": 3
+    },
+    {
+      "threshold_s": 1.5,
+      "min_duration_s": 0.5,
+      "n_events": 35
+    },
+    {
+      "threshold_s": 1.5,
+      "min_duration_s": 1.0,
+      "n_events": 25
+    },
+    {
+      "threshold_s": 1.5,
+      "min_duration_s": 1.5,
+      "n_events": 17
+    },
+    {
+      "threshold_s": 1.5,
+      "min_duration_s": 2.0,
+      "n_events": 8
+    },
+    {
+      "threshold_s": 2.0,
+      "min_duration_s": 0.5,
+      "n_events": 43
+    },
+    {
+      "threshold_s": 2.0,
+      "min_duration_s": 1.0,
+      "n_events": 33
+    },
+    {
+      "threshold_s": 2.0,
+      "min_duration_s": 1.5,
+      "n_events": 23
+    },
+    {
+      "threshold_s": 2.0,
+      "min_duration_s": 2.0,
+      "n_events": 11
+    }
+  ]
+}

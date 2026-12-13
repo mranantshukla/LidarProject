@@ -1,0 +1,147 @@
+{
+  "validation_frame": {
+    "sensor_ts": 946425.500221,
+    "wall_ts": 1791893101.407227,
+    "points_total": 27648,
+    "points_valid": 23514
+  },
+  "first_packet": {
+    "seq": 280,
+    "proto": 0,
+    "return_mode": 4,
+    "time_mode": 0,
+    "sensor_ts": 946424.093579,
+    "lidar_type": 98,
+    "temperature_c": 53,
+    "header_hex": "55aa5aa50118000004000000000e70f800016d8b000000000000000000006285"
+  },
+  "coordinate_convention": {
+    "x": "forward (optical axis direction projected; all points have x>0)",
+    "y": "lateral (left positive; azimuth = atan2(y,x) spans -70..+71 deg)",
+    "z": "up in sensor frame; sensor is pitched down so the ground rises with x in sensor coordinates",
+    "units": "metres (distance LSB 0.005 m; direction vectors Q15)"
+  },
+  "ground_plane_sensor_frame": {
+    "normal": [
+      -0.3545601184817079,
+      0.016903476299112024,
+      0.93488041741778
+    ],
+    "height_m": 2.6543253554140787,
+    "pitch_deg": 20.791165855595402,
+    "inlier_fraction": 0.5669813727991835
+  },
+  "imu_pitch_deg": 20.49052830620979,
+  "xyz_ranges_m": {
+    "x": [
+      1.6459619998931885,
+      57.963993072509766
+    ],
+    "y": [
+      -45.03364181518555,
+      36.23014450073242
+    ],
+    "z": [
+      -2.302899122238159,
+      25.136573791503906
+    ]
+  },
+  "range_percentiles_m": {
+    "p1": 3.05,
+    "p50": 7.32,
+    "p95": 23.43,
+    "p99": 39.81,
+    "max": 67.15
+  },
+  "intensity_percentiles": {
+    "p1": 2.0,
+    "p50": 10.0,
+    "p99": 84.0
+  },
+  "above_ground_clusters": 29,
+  "timing": {
+    "frame_acquisition_span_ms": 95.73399997316301,
+    "header_ts_groups_per_frame": 36,
+    "group_step_us": 2667.371426442904,
+    "note": "header timestamp is per group of 8 packets (768 pixels = 4 image rows); per-point time = packet header ts + block time_offset. Rows are read out sequentially over ~96 ms, so a vehicle at 15 m/s moves ~1.4 m during one frame: per-point times are kept and used downstream (motion distortion is NOT negligible across the frame, but small within one vehicle's few rows)."
+  },
+  "calibration": "E1R transmits a unit direction vector per point; rs_driver applies no further intrinsic correction and no extrinsic transform by default. Extrinsic (ground) levelling is derived from data in phase 7.",
+  "checks": [
+    {
+      "name": "direction vectors unit-norm (Q15 interpretation)",
+      "ok": true,
+      "detail": "|v| range 0.99995-1.00003"
+    },
+    {
+      "name": "ranges within sensor spec 0-200 m",
+      "ok": true,
+      "detail": "2.94-67.15 m"
+    },
+    {
+      "name": "valid-return fraction plausible (>50%)",
+      "ok": true,
+      "detail": "0.850"
+    },
+    {
+      "name": "all points in front of sensor (x>0, +-70 deg FOV)",
+      "ok": true,
+      "detail": "1.0000"
+    },
+    {
+      "name": "intensity spans a usable range",
+      "ok": true,
+      "detail": "min 1 median 10 max 255, 125 levels"
+    },
+    {
+      "name": "dominant ground plane found (RANSAC)",
+      "ok": true,
+      "detail": "13332/23514 inliers (0.57)"
+    },
+    {
+      "name": "ground below sensor; plausible mount height 1-10 m",
+      "ok": true,
+      "detail": "2.65 m"
+    },
+    {
+      "name": "ground-plane pitch agrees with DIFOP IMU (<2 deg)",
+      "ok": true,
+      "detail": "RANSAC 20.79 deg vs IMU 20.49 deg"
+    },
+    {
+      "name": "z axis points up (ground normal has +z)",
+      "ok": true,
+      "detail": "n=[-0.355, 0.017, 0.935]"
+    },
+    {
+      "name": "above-ground objects present (DBSCAN clusters)",
+      "ok": true,
+      "detail": "29 clusters, largest 746 pts"
+    },
+    {
+      "name": "header ts advances in uniform groups of 8 packets",
+      "ok": true,
+      "detail": "36 groups, step 2667.4 us"
+    },
+    {
+      "name": "readout timing matches E1R acquisition model (8-pkt ts groups, per-packet offset pattern)",
+      "ok": true,
+      "detail": "span 95.73 ms (model 95.73), 36 groups x 2667.4 us, idle 4.27 ms; failed: []"
+    },
+    {
+      "name": "pixel direction table identical across sample frames",
+      "ok": true,
+      "detail": "29 complete frames"
+    },
+    {
+      "name": "per-pixel time-offset table identical across sample frames",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "outputs": [
+    "E:\\BTPwork\\lidar_tailgating\\data\\pointclouds\\validation\\frame_validation.pcd",
+    "E:\\BTPwork\\lidar_tailgating\\outputs\\visualizations\\04_validation_frame_open3d.png",
+    "E:\\BTPwork\\lidar_tailgating\\outputs\\visualizations\\04_validation_frame_open3d_bev.png",
+    "E:\\BTPwork\\lidar_tailgating\\outputs\\visualizations\\04_validation_frame_diagnostics.png"
+  ]
+}

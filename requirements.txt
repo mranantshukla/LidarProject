@@ -1,0 +1,17 @@
+# Tested with Python 3.13.1 on Windows 11
+numpy>=2.2
+pandas>=2.2
+scipy>=1.15
+scikit-learn>=1.7
+matplotlib>=3.10
+open3d>=0.19
+PyYAML>=6.0
+# live project tracker
+Flask>=3.1
+psutil>=6.1
+# tests
+pytest>=8
+# optional: only needed for Zstandard-compressed captures (02_decompress.py)
+# zstandard>=0.23
+# optional: deep-learning detectors (not used by the default classical detector; see 09_detector_survey.md)
+# torch>=2.4

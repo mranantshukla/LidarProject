@@ -1,0 +1,433 @@
+{
+ "tasks": {
+  "T01": {
+   "id": "T01",
+   "agent": "A1",
+   "title": "Inspect pcap & packet statistics (01_inspect_data.py)",
+   "depends_on": [],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/reports/01_file_inspection.json",
+    "outputs/reports/01_packet_stats.md"
+   ],
+   "start": null,
+   "end": "2026-12-13T03:40:42+05:30",
+   "error": null,
+   "next_action": null,
+   "note": null,
+   "updated": "2026-12-13T03:40:42+05:30"
+  },
+  "T02": {
+   "id": "T02",
+   "agent": "A1",
+   "title": "Identify sensor (03_identify_sensor.py)",
+   "depends_on": [
+    "T01"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/reports/03_sensor_identification.json"
+   ],
+   "start": null,
+   "end": "2026-12-13T03:40:42+05:30",
+   "error": null,
+   "next_action": null,
+   "note": null,
+   "updated": "2026-12-13T03:40:42+05:30"
+  },
+  "T03": {
+   "id": "T03",
+   "agent": "A1",
+   "title": "Decode full pcap into frame store (04_decode_packets.py)",
+   "depends_on": [
+    "T02"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "data/extracted/frames/range_u16.npy",
+    "data/extracted/frames/frame_meta.csv",
+    "outputs/reports/04_decode_summary.json"
+   ],
+   "start": null,
+   "end": "2026-12-13T03:40:42+05:30",
+   "error": null,
+   "next_action": null,
+   "note": null,
+   "updated": "2026-12-13T03:40:42+05:30"
+  },
+  "T03a": {
+   "id": "T03a",
+   "agent": "A1",
+   "title": "Decoder debug record & timestamp model (04a_decoder_debug.py)",
+   "depends_on": [
+    "T03"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/reports/03_decoder_debug_report.md",
+    "outputs/reports/03_timestamp_validation.json",
+    "outputs/reports/03_frame_validation.json"
+   ],
+   "start": null,
+   "end": "2026-12-13T03:40:42+05:30",
+   "error": null,
+   "next_action": null,
+   "note": null,
+   "updated": "2026-12-13T03:40:42+05:30"
+  },
+  "T07": {
+   "id": "T07",
+   "agent": "A2",
+   "title": "Ground segmentation + level-frame calibration (08_ground_segmentation.py) [PRIORITY]",
+   "depends_on": [
+    "T03"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "data/processed/ground_calibration.json",
+    "data/processed/ground_height_grid.npz",
+    "data/processed/ground_seg_per_frame.csv",
+    "outputs/reports/08_ground_segmentation.json",
+    "outputs/reports/08_ground_segmentation.md"
+   ],
+   "start": "2026-12-13T03:43:38+05:30",
+   "end": "2026-12-13T03:49:04+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "Starting ground calibration (multi-frame background + RANSAC consensus)",
+   "updated": "2026-12-13T03:49:04+05:30"
+  },
+  "T04": {
+   "id": "T04",
+   "agent": "A2",
+   "title": "Point-cloud exports PCD/PLY/KITTI-BIN in batches (05_generate_frames.py)",
+   "depends_on": [
+    "T03",
+    "T07"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "data/pointclouds/manifest.json",
+    "data/pointclouds/frame_metadata.csv",
+    "data/pointclouds/README.md",
+    "outputs/reports/05_generate_frames.json"
+   ],
+   "start": "2026-12-13T04:00:26+05:30",
+   "end": "2026-12-13T12:47:56+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "PCD/PLY/KITTI exports for representative frames + 30 s window",
+   "updated": "2026-12-13T12:47:56+05:30"
+  },
+  "T05": {
+   "id": "T05",
+   "agent": "A2",
+   "title": "Representative frame & data-quality analysis (06_analyze_frames.py)",
+   "depends_on": [
+    "T07"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/reports/06_representative_frames.md",
+    "outputs/reports/06_representative_frames.json",
+    "outputs/visualizations/06_representative/overview.png",
+    "data/processed/frame_analysis.csv",
+    "data/processed/frame_clusters.csv",
+    "data/processed/background_range_median.npy"
+   ],
+   "start": "2026-12-13T03:49:04+05:30",
+   "end": "2026-12-13T03:57:35+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "Representative frames + data quality",
+   "updated": "2026-12-13T03:57:35+05:30"
+  },
+  "T06": {
+   "id": "T06",
+   "agent": "A2",
+   "title": "Preprocessing pipeline + stats (07_preprocess.py)",
+   "depends_on": [
+    "T07"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "data/processed/preprocess_counts.csv",
+    "data/processed/preprocessed_pcd/manifest.json",
+    "outputs/reports/07_preprocessing.json",
+    "outputs/reports/07_preprocessing.md",
+    "lidartg/preprocess.py"
+   ],
+   "start": "2026-12-13T03:57:36+05:30",
+   "end": "2026-12-13T12:46:54+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "preprocessing pipeline",
+   "updated": "2026-12-13T12:46:54+05:30"
+  },
+  "T08a": {
+   "id": "T08a",
+   "agent": "A3",
+   "title": "Detector survey: OpenPCDet/PointPillars compatibility report",
+   "depends_on": [],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/reports/09_detector_survey.md"
+   ],
+   "start": "2026-12-13T03:43:37+05:30",
+   "end": "2026-12-13T03:56:47+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "detector survey: checking spconv/OpenPCDet availability",
+   "updated": "2026-12-13T03:56:47+05:30"
+  },
+  "T08": {
+   "id": "T08",
+   "agent": "A3",
+   "title": "3D detection on all frames (09_detect_objects.py)",
+   "depends_on": [
+    "T07"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/detections/detections.csv",
+    "outputs/detections/manifest.json",
+    "outputs/reports/09_detection_report.md",
+    "outputs/reports/09_detection_report.json",
+    "outputs/visualizations/09_bev_representative.png",
+    "outputs/visualizations/09_bev_montage.png",
+    "outputs/visualizations/09_detection_sanity.png"
+   ],
+   "start": "2026-12-13T03:53:08+05:30",
+   "end": "2026-12-13T03:56:47+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "classical detector: background subtraction + grid clustering",
+   "updated": "2026-12-13T03:56:47+05:30"
+  },
+  "T09": {
+   "id": "T09",
+   "agent": "A4",
+   "title": "Multi-object tracking (10_track_objects.py)",
+   "depends_on": [
+    "T08"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/tracking/track_states.csv",
+    "outputs/tracking/tracks_summary.csv",
+    "outputs/reports/10_tracking_report.md",
+    "outputs/reports/10_tracking_report.json",
+    "outputs/visualizations/10_trajectories.png",
+    "outputs/visualizations/10_track_stats.png",
+    "outputs/visualizations/10_frames_with_ids.png",
+    "outputs/visualizations/10_track_timeline.png"
+   ],
+   "start": "2026-12-13T03:43:36+05:30",
+   "end": "2026-12-13T12:48:18+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "193 tracks, 180 confirmed (168 moving); 99.8% of dets in confirmed tracks; all checks pass; cls_votes+group_hint added (Gate 5)",
+   "updated": "2026-12-13T12:48:18+05:30"
+  },
+  "T10": {
+   "id": "T10",
+   "agent": "A5",
+   "title": "Road model + direction classification (11_direction_classification.py)",
+   "depends_on": [
+    "T09"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/traffic_analytics/road_model.json",
+    "outputs/traffic_analytics/track_direction.csv",
+    "outputs/visualizations/11_trajectories_by_direction.png",
+    "outputs/visualizations/11_gate_evidence.png",
+    "outputs/reports/11_road_model.md"
+   ],
+   "start": "2026-12-13T03:43:41+05:30",
+   "end": "2026-12-13T12:52:51+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "axis heading -69 deg (R=0.99), 1 lane/direction, line s0=-6.5 m; gate unavailable; entry/exit unconfirmed",
+   "updated": "2026-12-13T12:52:51+05:30"
+  },
+  "T11": {
+   "id": "T11",
+   "agent": "A5",
+   "title": "Vehicle size classification (12_vehicle_classification.py)",
+   "depends_on": [
+    "T09"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/traffic_analytics/vehicle_classes.csv",
+    "outputs/reports/12_classification_rules.md",
+    "outputs/visualizations/12_size_rules_l_vs_h.png"
+   ],
+   "start": "2026-12-13T03:43:41+05:30",
+   "end": "2026-12-13T12:52:51+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "heuristic size+speed classes with group column",
+   "updated": "2026-12-13T12:52:51+05:30"
+  },
+  "T12": {
+   "id": "T12",
+   "agent": "A5",
+   "title": "Direction-wise & size-wise counting (13_vehicle_counting.py)",
+   "depends_on": [
+    "T10",
+    "T11"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/traffic_analytics/counts_direction_category.csv",
+    "outputs/traffic_analytics/counts_direction_category.json",
+    "outputs/traffic_analytics/crossing_events.csv",
+    "outputs/traffic_analytics/counts_by_group.csv",
+    "outputs/traffic_analytics/counts_entry_exit.csv"
+   ],
+   "start": "2026-12-13T03:53:02+05:30",
+   "end": "2026-12-13T12:52:52+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "156 crossings: A=32, B=124",
+   "updated": "2026-12-13T12:52:52+05:30"
+  },
+  "T13": {
+   "id": "T13",
+   "agent": "A5",
+   "title": "Traffic analytics (13b_traffic_analytics.py)",
+   "depends_on": [
+    "T12"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/traffic_analytics/traffic_analytics_summary.json",
+    "outputs/traffic_analytics/queue_timeseries.csv",
+    "outputs/traffic_analytics/queue_events.csv",
+    "outputs/visualizations/13_volume_over_time.png",
+    "outputs/reports/13_traffic_analytics.md"
+   ],
+   "start": "2026-12-13T03:53:03+05:30",
+   "end": "2026-12-13T12:52:52+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "analytics by direction/group; 0 queue events",
+   "updated": "2026-12-13T12:52:52+05:30"
+  },
+  "T14": {
+   "id": "T14",
+   "agent": "A6",
+   "title": "Headway & tailgating analysis (14_tailgating_analysis.py)",
+   "depends_on": [
+    "T10",
+    "T11"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/tailgating_events/summary.json",
+    "outputs/tailgating_events/pairs.csv",
+    "outputs/tailgating_events/gap_timeseries.csv",
+    "outputs/tailgating_events/events.csv",
+    "outputs/tailgating_events/events.json",
+    "outputs/tailgating_events/excluded_side_by_side.csv",
+    "outputs/reports/14_tailgating_report.md",
+    "outputs/visualizations/14_gap_timeseries_top_pairs.png",
+    "outputs/visualizations/14_headway_distribution.png",
+    "outputs/visualizations/14_pairs_spatial.png",
+    "outputs/visualizations/14_sensitivity.png"
+   ],
+   "start": "2026-12-13T03:43:38+05:30",
+   "end": "2026-12-13T12:56:26+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "PRELIMINARY: 122 motor vehicles, 134 following pairs, 14 sustained events (dir B), 2 candidates; entry/exit unconfirmed",
+   "updated": "2026-12-13T12:56:26+05:30"
+  },
+  "T17": {
+   "id": "T17",
+   "agent": "A7",
+   "title": "Visualization tools: Open3D viewer, box/track renders (view_frames.py etc.)",
+   "depends_on": [
+    "T03"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "scripts/view_frames.py",
+    "lidartg/report_viz.py",
+    "outputs/visualizations/views/view_frames_741.png",
+    "outputs/visualizations/17_tracking_animation.gif",
+    "outputs/visualizations/views/manifest.json",
+    "outputs/visualizations/views/05_tracking_bev.png"
+   ],
+   "start": "2026-12-13T03:43:40+05:30",
+   "end": "2026-12-13T12:51:55+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "viewer (interactive + --render), BEV/O3D views 00-08, tracking GIF; view 09 re-rendered after A6 outputs",
+   "updated": "2026-12-13T12:51:55+05:30"
+  },
+  "T15": {
+   "id": "T15",
+   "agent": "A7",
+   "title": "Validation & manual count verification (16_validate.py)",
+   "depends_on": [
+    "T12",
+    "T14"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/reports/16_validation_report.md",
+    "outputs/reports/16_validation_report.json",
+    "data/processed/manual_counts.json",
+    "outputs/visualizations/views/manual/I1_timespace_B.png"
+   ],
+   "start": "2026-12-13T03:57:02+05:30",
+   "end": "2026-12-13T12:57:42+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "14/14 QC checks pass; manual 61 vs auto 51 crossings (51 matched, 0 extra) over 4x30 s",
+   "updated": "2026-12-13T12:57:42+05:30"
+  },
+  "T16": {
+   "id": "T16",
+   "agent": "A7",
+   "title": "Final technical report (15_generate_report.py)",
+   "depends_on": [
+    "T15"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "outputs/reports/FINAL_REPORT.md",
+    "outputs/reports/FINAL_REPORT.html"
+   ],
+   "start": null,
+   "end": "2026-12-13T12:59:57+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "final report assembled from outputs (site, groups, entry/exit status, queues, tailgating, validation, agent reports)",
+   "updated": "2026-12-13T12:59:57+05:30"
+  },
+  "T18": {
+   "id": "T18",
+   "agent": "ORCH",
+   "title": "End-to-end pipeline runner + README/requirements + final integration run",
+   "depends_on": [
+    "T16"
+   ],
+   "status": "COMPLETED",
+   "outputs": [
+    "README.md",
+    "outputs/reports/FINAL_REPORT.md",
+    "logs/full_rerun_console.log"
+   ],
+   "start": "2026-12-13T03:43:49+05:30",
+   "end": "2026-12-13T13:03:33+05:30",
+   "error": null,
+   "next_action": null,
+   "note": "Full forced re-run: 18/18 stages OK, 16/16 phases COMPLETED, 99 tests pass, results reproduced",
+   "updated": "2026-12-13T13:03:33+05:30"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+group,Entry,Exit,Direction A (mapping unconfirmed),Direction B (mapping unconfirmed),Total,entry_direction,status
+motor_vehicle,,,25,90,115,,unconfirmed
+non_motorized,,,4,13,17,,unconfirmed
+unknown,,,3,21,24,,unconfirmed
+all,,,32,124,156,,unconfirmed

@@ -1,0 +1,224 @@
+{
+  "frames_processed": 2999,
+  "detections_total": 8894,
+  "frames_with_detections": 2842,
+  "detections_per_frame": {
+    "mean": 2.9656552184061353,
+    "median": 3.0,
+    "max": 9
+  },
+  "by_class": {
+    "two_wheeler": 4239,
+    "pedestrian": 4022,
+    "unknown": 383,
+    "car": 194,
+    "large_vehicle": 56
+  },
+  "truncated_frac": 0.3358443894760513,
+  "score_median": 0.6671,
+  "dims_by_class": {
+    "car": {
+      "n": 194,
+      "truncated_frac": 0.34536082474226804,
+      "l_p10": 2.36786,
+      "l_p50": 3.3413,
+      "l_p90": 3.9333,
+      "w_p10": 1.26841,
+      "w_p50": 1.57275,
+      "w_p90": 1.83769,
+      "h_p10": 1.44742,
+      "h_p50": 1.5626,
+      "h_p90": 1.65614,
+      "n_points_p10": 90.9,
+      "n_points_p50": 592.0,
+      "n_points_p90": 2185.4,
+      "min_range_m_p10": 3.375,
+      "min_range_m_p50": 6.2524999999999995,
+      "min_range_m_p90": 12.2855
+    },
+    "large_vehicle": {
+      "n": 56,
+      "truncated_frac": 1.0,
+      "l_p10": 2.1936999999999998,
+      "l_p50": 5.4089,
+      "l_p90": 6.774699999999999,
+      "w_p10": 0.9924999999999999,
+      "w_p50": 2.23205,
+      "w_p90": 2.426,
+      "h_p10": 2.54725,
+      "h_p50": 2.6601,
+      "h_p90": 2.6881500000000003,
+      "n_points_p10": 41.5,
+      "n_points_p50": 1622.5,
+      "n_points_p90": 6786.0,
+      "min_range_m_p10": 2.9225,
+      "min_range_m_p50": 4.3025,
+      "min_range_m_p90": 14.895
+    },
+    "pedestrian": {
+      "n": 4022,
+      "truncated_frac": 0.43833913475882647,
+      "l_p10": 0.46414,
+      "l_p50": 0.7937,
+      "l_p90": 1.1229,
+      "w_p10": 0.19871,
+      "w_p50": 0.40645,
+      "w_p90": 0.62799,
+      "h_p10": 1.24254,
+      "h_p50": 1.4335,
+      "h_p90": 1.63807,
+      "n_points_p10": 13.0,
+      "n_points_p50": 39.0,
+      "n_points_p90": 241.9000000000001,
+      "min_range_m_p10": 3.73,
+      "min_range_m_p50": 11.11,
+      "min_range_m_p90": 22.599500000000003
+    },
+    "two_wheeler": {
+      "n": 4239,
+      "truncated_frac": 0.20334984666194858,
+      "l_p10": 1.2762,
+      "l_p50": 1.6052,
+      "l_p90": 1.84664,
+      "w_p10": 0.3753,
+      "w_p50": 0.5361,
+      "w_p90": 0.64114,
+      "h_p10": 1.34642,
+      "h_p50": 1.4869,
+      "h_p90": 1.59332,
+      "n_points_p10": 40.0,
+      "n_points_p50": 170.0,
+      "n_points_p90": 539.2000000000003,
+      "min_range_m_p10": 3.4,
+      "min_range_m_p50": 6.54,
+      "min_range_m_p90": 13.707000000000003
+    },
+    "unknown": {
+      "n": 383,
+      "truncated_frac": 0.6240208877284595,
+      "l_p10": 0.29748,
+      "l_p50": 1.15,
+      "l_p90": 3.0157000000000003,
+      "w_p10": 0.11246,
+      "w_p50": 0.358,
+      "w_p90": 1.5575200000000002,
+      "h_p10": 0.64952,
+      "h_p50": 0.8836,
+      "h_p90": 1.5636800000000002,
+      "n_points_p10": 13.200000000000003,
+      "n_points_p50": 54.0,
+      "n_points_p90": 805.0000000000002,
+      "min_range_m_p10": 3.3930000000000002,
+      "min_range_m_p50": 5.83,
+      "min_range_m_p90": 14.296000000000003
+    }
+  },
+  "validation": {
+    "frames_with_substantial_fg": 2488,
+    "det_rate_in_substantial_fg_frames": 1.0,
+    "static_hotspot_fraction": 0.0,
+    "static_hotspots": [],
+    "bg_pixels_with_background_range_frac": 0.97998687664042
+  },
+  "viz_frames": [
+    737,
+    1460,
+    1526,
+    1915,
+    2575,
+    2810
+  ],
+  "runtime_s": 8.333504438400269,
+  "detector": "classical background-subtraction + pixel-grid clustering",
+  "cls_source": "heuristic_size",
+  "calibration": {
+    "height_m": 2.6327443682961023,
+    "pitch_deg": 20.61633575749887,
+    "roll_deg": 1.0363936558909215,
+    "created_by": "08_ground_segmentation.py"
+  },
+  "config": {
+    "foreground": {
+      "abs_margin_m": 0.6,
+      "rel_margin": 0.06,
+      "k_spread": 3.0,
+      "min_range_m": 1.0,
+      "max_range_m": 60.0,
+      "no_bg_pixels_foreground": true
+    },
+    "height_filter": {
+      "min_z_m": 0.25,
+      "max_z_m": 5.0
+    },
+    "cluster": {
+      "grid_win": 2,
+      "d_abs_m": 0.35,
+      "d_rel": 0.035,
+      "merge_xy_m": 0.5,
+      "min_points": 10
+    },
+    "box": {
+      "criterion": "area",
+      "yaw_step_deg": 1.0,
+      "top_z_percentile": 98
+    },
+    "truncation": {
+      "occlusion_margin_m": 1.0,
+      "edge_rows": 1,
+      "edge_cols": 1
+    },
+    "filter": {
+      "min_height_m": 0.5,
+      "max_zmin_m": 1.5,
+      "max_l_m": 20.0,
+      "max_w_m": 4.0,
+      "max_h_m": 5.0
+    },
+    "classes": {
+      "pedestrian": {
+        "l_max": 1.2,
+        "w_max": 1.0,
+        "h_min": 1.0,
+        "h_max": 2.2
+      },
+      "two_wheeler": {
+        "l_max": 2.6,
+        "w_max": 1.2,
+        "h_min": 0.9,
+        "h_max": 2.2
+      },
+      "car": {
+        "l_min": 2.0,
+        "w_min": 1.0,
+        "h_min": 0.9,
+        "l_max": 6.0,
+        "w_max": 2.7,
+        "h_max": 2.4
+      },
+      "large_vehicle": {
+        "l_max": 20.0,
+        "w_max": 3.5,
+        "h_max": 5.0
+      }
+    },
+    "score": {
+      "n_sat": 60,
+      "truncated_factor": 0.8,
+      "unknown_factor": 0.5
+    },
+    "background": {
+      "frame_stride": 1,
+      "percentile": 70,
+      "spread_dq": 30,
+      "min_valid_frac": 0.2,
+      "chunk_pixels": 3456
+    },
+    "run": {
+      "batch_frames": 100,
+      "substantial_fg_points": 100,
+      "hotspot_cell_m": 1.0,
+      "hotspot_frac": 0.2,
+      "viz_frames": []
+    }
+  }
+}

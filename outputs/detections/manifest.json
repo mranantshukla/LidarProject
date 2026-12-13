@@ -1,0 +1,216 @@
+{
+ "processed": [
+  [
+   1,
+   100
+  ],
+  [
+   101,
+   200
+  ],
+  [
+   201,
+   300
+  ],
+  [
+   301,
+   400
+  ],
+  [
+   401,
+   500
+  ],
+  [
+   501,
+   600
+  ],
+  [
+   601,
+   700
+  ],
+  [
+   701,
+   800
+  ],
+  [
+   801,
+   900
+  ],
+  [
+   901,
+   1000
+  ],
+  [
+   1001,
+   1100
+  ],
+  [
+   1101,
+   1200
+  ],
+  [
+   1201,
+   1300
+  ],
+  [
+   1301,
+   1400
+  ],
+  [
+   1401,
+   1500
+  ],
+  [
+   1501,
+   1600
+  ],
+  [
+   1601,
+   1700
+  ],
+  [
+   1701,
+   1800
+  ],
+  [
+   1801,
+   1900
+  ],
+  [
+   1901,
+   2000
+  ],
+  [
+   2001,
+   2100
+  ],
+  [
+   2101,
+   2200
+  ],
+  [
+   2201,
+   2300
+  ],
+  [
+   2301,
+   2400
+  ],
+  [
+   2401,
+   2500
+  ],
+  [
+   2501,
+   2600
+  ],
+  [
+   2601,
+   2700
+  ],
+  [
+   2701,
+   2800
+  ],
+  [
+   2801,
+   2900
+  ],
+  [
+   2901,
+   2999
+  ]
+ ],
+ "params": {
+  "hash": "689e9dfb5c0e",
+  "config": {
+   "foreground": {
+    "abs_margin_m": 0.6,
+    "rel_margin": 0.06,
+    "k_spread": 3.0,
+    "min_range_m": 1.0,
+    "max_range_m": 60.0,
+    "no_bg_pixels_foreground": true
+   },
+   "height_filter": {
+    "min_z_m": 0.25,
+    "max_z_m": 5.0
+   },
+   "cluster": {
+    "grid_win": 2,
+    "d_abs_m": 0.35,
+    "d_rel": 0.035,
+    "merge_xy_m": 0.5,
+    "min_points": 10
+   },
+   "box": {
+    "criterion": "area",
+    "yaw_step_deg": 1.0,
+    "top_z_percentile": 98
+   },
+   "truncation": {
+    "occlusion_margin_m": 1.0,
+    "edge_rows": 1,
+    "edge_cols": 1
+   },
+   "filter": {
+    "min_height_m": 0.5,
+    "max_zmin_m": 1.5,
+    "max_l_m": 20.0,
+    "max_w_m": 4.0,
+    "max_h_m": 5.0
+   },
+   "classes": {
+    "pedestrian": {
+     "l_max": 1.2,
+     "w_max": 1.0,
+     "h_min": 1.0,
+     "h_max": 2.2
+    },
+    "two_wheeler": {
+     "l_max": 2.6,
+     "w_max": 1.2,
+     "h_min": 0.9,
+     "h_max": 2.2
+    },
+    "car": {
+     "l_min": 2.0,
+     "w_min": 1.0,
+     "h_min": 0.9,
+     "l_max": 6.0,
+     "w_max": 2.7,
+     "h_max": 2.4
+    },
+    "large_vehicle": {
+     "l_max": 20.0,
+     "w_max": 3.5,
+     "h_max": 5.0
+    }
+   },
+   "score": {
+    "n_sat": 60,
+    "truncated_factor": 0.8,
+    "unknown_factor": 0.5
+   },
+   "background": {
+    "frame_stride": 1,
+    "percentile": 70,
+    "spread_dq": 30,
+    "min_valid_frac": 0.2,
+    "chunk_pixels": 3456
+   },
+   "run": {
+    "batch_frames": 100,
+    "substantial_fg_points": 100,
+    "hotspot_cell_m": 1.0,
+    "hotspot_frac": 0.2,
+    "viz_frames": []
+   }
+  },
+  "calibration": {
+   "method": "per-pixel temporal median range over every 10-th usable frame (300 frames) -> static background cloud; IMU-gated RANSAC plane; area-balanced refinement (RANSAC+LSQ plane on 1.0 m cell median heights, 3 iterations). inlier_rmse_m = RMSE of background ground-band points with |residual| < 0.1 m.",
+   "height_m": 2.6327443682961023,
+   "pitch_deg": 20.61633575749887
+  }
+ }
+}

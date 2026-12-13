@@ -1,0 +1,14 @@
+Group,Vehicle Category,Direction A,Direction B,Total
+Motor vehicles,Two-wheeler,24,80,104
+Motor vehicles,Car,1,7,8
+Motor vehicles,SUV/MUV,0,0,0
+Motor vehicles,LCV,0,0,0
+Motor vehicles,Bus,0,0,0
+Motor vehicles,Truck,0,0,0
+Motor vehicles,Other-motor,0,3,3
+Motor vehicles,Subtotal motor vehicles,25,90,115
+Non-motorized,Bicycle,1,6,7
+Non-motorized,Pedestrian,3,7,10
+Non-motorized,Subtotal non-motorized,4,13,17
+Unknown,Uncertain,3,21,24
+All,Total,32,124,156

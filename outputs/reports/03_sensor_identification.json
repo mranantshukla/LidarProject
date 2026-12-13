@@ -1,0 +1,80 @@
+{
+  "signature_hits": {
+    "Velodyne (HDL/VLP) data": 0,
+    "Hesai Pandar (v4.x)": 0,
+    "RoboSense mechanical (RS16/32/Helios/Bpearl)": 0,
+    "RoboSense M1/M2 (MEMS)": 0,
+    "RoboSense E1/E1R (flash)": 29097,
+    "Ouster OS (legacy lidar packet)": 0,
+    "Livox (SDK protocol)": 0
+  },
+  "packets_sampled": 29603,
+  "conclusion": "RoboSense E1R solid-state flash LiDAR (E1 family; rs_driver decoder 'RSE1')",
+  "confidence": "high",
+  "evidence": [
+    "MSOP: 1200-byte UDP payload, port 6699, magic 55 AA 5A A5 = RoboSense MSOP id used by rs_driver RSE1 decoder",
+    "Packet arithmetic matches RSE1 layout exactly: 32 B header + 96 x 12 B blocks + 16 B reserved = 1200 B",
+    "DIFOP: 256 bytes on port 7788 with 8-byte id A5 FF 00 5A 11 11 55 55 (RSE1 DIFOP id) at 50 Hz with IMU accel/gyro",
+    "Decoded direction vectors are unit-norm (median 0.999988, 0.1-99.9 pct 0.99996-1.00003) -> Q15 vector interpretation is correct",
+    "Per-pixel directions are fixed across frames (99.9 pct deviation 0.0000 deg): flash/solid-state, not spinning",
+    "pkt_seq 0..287 per frame at 10 Hz -> 27,648 points/frame, consistent with RS-E1 spec (~120 x 90 deg FOV)",
+    "Capture filename prefix 'e1r' agrees with the packet-level identification",
+    "Mechanical RoboSense (1248 B), Velodyne (1206 B / FFEE), Hesai (EEFF), Ouster (7502), Livox (56000+) signatures absent"
+  ],
+  "decoder": "own NumPy implementation of RSE1 MSOP (lidartg/rse1.py), verified against rs_driver struct layout",
+  "dependencies": [
+    "numpy",
+    "open3d",
+    "pandas",
+    "matplotlib",
+    "scipy",
+    "pyyaml"
+  ],
+  "pixel_grid": {
+    "points_per_frame": 27648,
+    "frames_used": 100,
+    "azimuth_range_deg": [
+      -70.0645523071289,
+      70.8637466430664
+    ],
+    "elevation_range_deg": [
+      -44.24449920654297,
+      44.49576950073242
+    ],
+    "valid_return_fraction": 0.8501432291666666,
+    "time_offset_us_range": [
+      0.0,
+      2376.0
+    ],
+    "approx_row_length_pixels": 192.0
+  },
+  "difop_sample": {
+    "time_mode": 0,
+    "time_sync_status": 0,
+    "sensor_ts": 946424.104021,
+    "acc": [
+      -0.27054476737976074,
+      9.257180213928223,
+      3.4584240913391113
+    ],
+    "gyro": [
+      -0.017586523666977882,
+      -0.005062786862254143,
+      -0.003464012173935771
+    ],
+    "sensor_ip": "192.168.1.200",
+    "netmask": "255.255.0.0",
+    "mac": "08:48:57:1d:95:de",
+    "dest_ip": "192.168.1.102",
+    "msop_ports": [
+      6699,
+      6699
+    ],
+    "difop_ports": [
+      7788,
+      7788
+    ]
+  },
+  "imu_tilt_estimate_deg": 20.485370803928515,
+  "imu_note": "Gravity mostly along IMU +y; IMU axes differ from point-cloud axes; used only as a cross-check of the ground-plane pitch"
+}
